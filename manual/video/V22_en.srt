@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:13,934
+Enter the console as the Registrar, who manages accounts and backups.
+
+2
+00:00:13,934 --> 00:00:27,234
+Administration › Institution settings › Set-up: what a real installation needs.
+
+3
+00:00:27,234 --> 00:00:40,000
+The set-up checklist marks what is done, what needs IT and what needs the statutes.
+
+4
+00:00:40,000 --> 00:01:01,667
+Evidence corpus and AI gateway: where the evidence folder and the AI provider are bound.
+
+5
+00:01:01,667 --> 00:01:13,434
+Council and committee memberships: members and quorum, entered from the statutes.
+
+6
+00:01:13,434 --> 00:01:27,400
+Accounts and access › Accounts: who can change what, sign-ins and two-step status.
+
+7
+00:01:27,400 --> 00:01:39,867
+Export the review each quarter and keep the export as the record.
+
+8
+00:01:39,867 --> 00:01:50,334
+Close the reader. The installed console saves the file to the computer.
+
+9
+00:01:50,334 --> 00:02:03,800
+Accounts and access › Devices: every session with its device, address and last activity.
+
+10
+00:02:03,800 --> 00:02:14,867
+Imports and backups › Backups: a backup every night, the last ones kept.
+
+11
+00:02:14,867 --> 00:02:27,200
+Select Back up now before any large import or change.
+
+12
+00:02:27,200 --> 00:02:42,534
+Verify backup and restore end to end, step by step.
+
+13
+00:02:42,534 --> 00:02:55,500
+Keep the signing key offline, apart from the backups, on a sealed drive.
+
+14
+00:02:55,500 --> 00:03:06,334
+Imports and backups › Data health: checks run now, on this server.
+
+15
+00:03:06,334 --> 00:03:25,467
+Health overview: the signed ledger, the data checks and the automated tests.
+
+16
+00:03:25,467 --> 00:03:41,500
+Each finding names its severity, examples by code only, and a Fix link.
+
+17
+00:03:41,500 --> 00:03:54,134
+Records › Signed ledger › Security log: sign-ins, failures and refused attempts.
+
+18
+00:03:54,134 --> 00:04:00,067
+Search the log for one account.
+
+19
+00:04:00,067 --> 00:04:15,467
+Each event shows the user ID, the time in UTC, the address and the detail.

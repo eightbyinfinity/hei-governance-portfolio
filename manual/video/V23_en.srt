@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:08,734
+First desk: enter the console as the Registrar.
+
+2
+00:00:08,734 --> 00:00:20,234
+Governance › Resolutions and action taken › Action taken: reports not yet closed.
+
+3
+00:00:20,234 --> 00:00:29,834
+Open the earliest report's sitting and its Action taken tab.
+
+4
+00:00:29,834 --> 00:00:39,100
+Select Report action taken.
+
+5
+00:00:39,100 --> 00:00:49,200
+Write what was done, attach the evidence file, and Submit for closure.
+
+6
+00:00:49,200 --> 00:00:57,934
+The Registrar cannot close a report the Registrar filed: a second officer closes it.
+
+7
+00:00:57,934 --> 00:01:09,600
+Second desk: switch to the Vice-Chancellor, as Chair of Council.
+
+8
+00:01:09,600 --> 00:01:21,834
+Home › Leadership brief: trends, trust in the figures, standing and governance pace.
+
+9
+00:01:21,834 --> 00:01:31,034
+Governance and workload: action-taken reports opened and closed, and who carries what.
+
+10
+00:01:31,034 --> 00:01:39,234
+Can we trust the figures: contradictions and source checks, read before deciding.
+
+11
+00:01:39,234 --> 00:01:51,000
+The Chair reads the submitted report but cannot close it: the desk holds no approval right.
+
+12
+00:01:51,000 --> 00:02:02,834
+Third desk: switch to the Statutory auditor, who reads every record.
+
+13
+00:02:02,834 --> 00:02:13,900
+Records › Signed ledger: every entry signed, each linked to the one before.
+
+14
+00:02:13,900 --> 00:02:29,000
+Select Run both checks: the server's signatures, then every hash in this browser.
+
+15
+00:02:29,000 --> 00:02:39,000
+Two verdicts: all signatures valid on the server, and the latest entries intact here.
+
+16
+00:02:39,000 --> 00:02:47,067
+Search the ledger for the Registrar's entries.
+
+17
+00:02:47,067 --> 00:03:00,734
+Open an entry: officer, time, record, entry hash, previous hash and signature.
+
+18
+00:03:00,734 --> 00:03:14,334
+Verify Merkle inclusion: the entry is proved to sit under the published root.
+
+19
+00:03:14,334 --> 00:03:27,800
+Records › Evidence vault › Check a file: compare any copy with the vault.
+
+20
+00:03:27,800 --> 00:03:38,000
+Choose the copy the Registrar attached: it matches the file in the vault.
+
+21
+00:03:38,000 --> 00:03:50,534
+One desk files, another reads and decides, a third verifies. No desk does all three.

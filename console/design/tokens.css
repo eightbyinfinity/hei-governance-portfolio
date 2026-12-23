@@ -1,0 +1,159 @@
+/* Design tokens (v5, 12.15; v4 was 12.14, v3 12.13). The only place colours, type, spacing, depth and motion are defined.
+
+   Subject: the statutory record of a university, read by its Board, Vice-Chancellor, deans, officers and auditors
+   under audit deadlines. Two themes on the same tokens:
+   - Register (default, light): a grounded grey desk (#F1F3F5), white sheets with a hairline edge, Oxford navy ink,
+     a deep sapphire accent for "you are here" and the focus ring. Chosen by the university on 24 Nov 2026 for
+     daytime governance: it reads as a record, not a tool.
+   - Executive (dark): deep navy and slate with amber, for night work; one click away in the top bar.
+   Principle: every figure shows where it came from, and every screen answers "what needs me".
+
+   Contrast measured (WCAG 2.2, AAA target 7:1 for text). Register: ink 17.9:1 on white and 16.1:1 on the desk;
+   muted 8.7:1 and 7.9:1; accent 10.4:1; state text on its own tint: ok 9.2:1, warn 8.8:1, bad 9.2:1, info 9.5:1.
+   Control outlines #6B7785 reach 4.6:1 for non-text contrast; the hairline #DDE2E5 is a divider only.
+   Executive, on #0F172A: text 17.1:1, muted 7.0:1, accent 8.3:1, ok 7.0:1, warn 7.9:1, bad 6.5:1. */
+
+/* Fonts are bundled with the console (SIL Open Font Licence, see assets/fonts), so it works with no internet. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600 700; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans Devanagari"; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-devanagari-devanagari-400-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "IBM Plex Sans Devanagari"; font-weight: 500 700; font-display: swap; src: url("../assets/fonts/ibm-plex-sans-devanagari-devanagari-600-normal.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Noto Sans Gujarati"; font-weight: 400; font-display: swap; src: url("../assets/fonts/noto-sans-gujarati-gujarati-400-normal.woff2") format("woff2");
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC, U+A830-A839; }
+@font-face { font-family: "Noto Sans Gujarati"; font-weight: 500 700; font-display: swap; src: url("../assets/fonts/noto-sans-gujarati-gujarati-600-normal.woff2") format("woff2");
+  unicode-range: U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC, U+A830-A839; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500 700; font-display: swap; src: url("../assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  /* Register theme (default, light) */
+  --bg: #F1F3F5;          /* the desk */
+  --surface: #FFFFFF;     /* sheets: panels, tables */
+  --raised: #FFFFFF;      /* what floats: drawer, dialog, menus */
+  --ink: #0F172A;         /* Oxford navy text */
+  --muted: #3F4B5A;       /* secondary text, AAA on white and on the desk */
+  --seal: #4A3AA8;        /* violet (12.18): current place, focus ring, links; 8.5:1 on white */
+  --ok: #064E3B;          /* verified, approved, closed */
+  --warn: #78350F;        /* waiting, due soon, demonstration */
+  --bad: #7F1D1D;         /* overdue, mismatch, rejected */
+  --info: #4B3DA8;        /* neutral notices */
+  --rule: #DDE2E5;        /* panel edges and dividers */
+  --rule-soft: #ECEFF2;   /* light dividers, quiet fills */
+  --control: #6B7785;     /* outlines of inputs and buttons (4.6:1) */
+  --hover: #F7F9FB;
+  --chrome: #FFFFFF;      /* top bar */
+  --on-chrome: #0F172A;
+  --primary: #5B4BC4;
+  --on-primary: #FFFFFF;
+  --glass-blur: 0px;
+  --edge-light: none;
+  --scrim: color-mix(in srgb, #0F172A 40%, transparent);
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-raised: 0 12px 32px rgba(15, 23, 42, 0.14);
+  /* 12.14 depth: a sheet rests on the desk (elev-1) and lifts when it can be opened (elev-2); what floats is elev-3.
+     The top edge of a sheet catches the light (a 1px inner highlight), so white on grey reads as paper, not a box. */
+  --edge: #E2E8F0;        /* sheet edges */
+  --edge-strong: #CBD5E1; /* edges of wells, tiles and hovered sheets */
+  --well: #F8FAFC;        /* table heads, panel heads, recessed fills */
+  --beacon: #B4A8F5;      /* "you are here" mark on dark surfaces */
+  /* Chart status colours (12.15): tonal, checked with the palette validator on both surfaces. */
+  --chart-open: #2563EB; --chart-await: #B45309; --chart-overdue: #B91C1C; --chart-closed: #047857;
+  --chart-seal: #5B4BC4; --chart-below: #B45309; --chart-track: #EEF1F4;
+  /* Four tiers of depth (12.15): resting sheet, lifted on hover, frosted helm, and what floats over a dimmed page. */
+  --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px -1px rgba(15, 23, 42, 0.04), 0 12px 28px -6px rgba(15, 23, 42, 0.05);
+  --elev-2: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 12px -4px rgba(15, 23, 42, 0.08), 0 18px 36px -8px rgba(15, 23, 42, 0.12);
+  --elev-3: -12px 0 48px -8px rgba(15, 23, 42, 0.22);
+  --lift-edge: rgba(91, 75, 196, 0.26);
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --glide: cubic-bezier(0.25, 1, 0.5, 1);
+  /* State fills and edges, fixed so every badge clears 7:1 */
+  --seal-tint: #F3F1FD;  --seal-edge: #D9D3F7;
+  --brand-mark: linear-gradient(135deg, #0B74B0 0%, #6A4FB8 55%, #A8396B 100%);
+  --ok-tint: #ECFDF5;    --ok-edge: #A7F3D0;
+  --warn-tint: #FFFBEB;  --warn-edge: #FDE68A;
+  --bad-tint: #FEF2F2;   --bad-edge: #FECACA;
+  color-scheme: light;
+
+  /* Type: one family for English, Hindi and Gujarati; five sizes */
+  --font: "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Gujarati", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --t-sm: 13px;           /* captions, table headers, chips */
+  --t-md: 15px;           /* body, table cells */
+  --t-lg: 18px;           /* section headings */
+  --t-xl: 24px;           /* page title */
+  --t-fig: 28px;          /* summary figures */
+  --leading: 1.5;
+  /* 8px spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --s6: 48px;
+  --radius: 10px;
+  --bar-h: 52px;
+  --menu-w: 262px;
+  --page-max: 1240px;
+  --measure: 72ch;
+  /* Motion: one curve; quick out, gentle in. Switched off with reduce motion. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-quick: 140ms;
+  --t-panel: 240ms;
+}
+
+/* Executive theme (dark), chosen with the theme switch in the top bar or on the Account page. Never used for print. */
+:root[data-theme="dark"] {
+  --bg: #0B1120;          /* page */
+  --surface: #0F172A;     /* panels, tables */
+  --raised: #172033;      /* what floats: drawer, dialog, menus */
+  --ink: #F8FAFC;         /* text */
+  --muted: #94A3B8;       /* secondary text */
+  --seal: #B4A8F5;        /* light violet: current place, focus ring, the seal, the main action */
+  --ok: #10B981;          /* emerald: verified, approved, closed */
+  --warn: #FB923C;        /* waiting, due soon, demonstration */
+  --bad: #F87171;         /* overdue, mismatch, rejected */
+  --rule: #334155;        /* dividers and panel edges */
+  --rule-soft: #1E293B;   /* light dividers, quiet fills */
+  --control: #475569;     /* outlines of inputs and buttons (3:1) */
+  --hover: color-mix(in srgb, #FFFFFF 5%, transparent);
+  --chrome: color-mix(in srgb, #070B16 86%, transparent);   /* top bar, glass over the page */
+  --on-chrome: #F8FAFC;
+  --primary: #B4A8F5;
+  --on-primary: #0B1120;
+  --glass-blur: 14px;
+  --edge-light: inset 0 1px 0 color-mix(in srgb, #FFFFFF 5%, transparent);
+  --scrim: color-mix(in srgb, #020617 62%, transparent);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --edge: #24324A;
+  --edge-strong: #334155;
+  --well: #131D31;
+  --beacon: #B4A8F5;
+  --elev-1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --elev-2: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.45);
+  --elev-3: -12px 0 48px -8px rgba(0, 0, 0, 0.6);
+  --lift-edge: rgba(180, 168, 245, 0.35);
+  --chart-open: #4A8AE6; --chart-await: #C0821F; --chart-overdue: #DC5050; --chart-closed: #1F9C86;
+  --chart-seal: #B4A8F5; --chart-below: #C0821F; --chart-track: #1E293B;
+  color-scheme: dark;
+
+  /* Derived tints (mixes of the tokens above, not new colours) */
+  --seal-tint: color-mix(in srgb, var(--seal) 14%, var(--surface));
+  --ok-tint: color-mix(in srgb, var(--ok) 14%, var(--surface));
+  --warn-tint: color-mix(in srgb, var(--warn) 14%, var(--surface));
+  --bad-tint: color-mix(in srgb, var(--bad) 14%, var(--surface));
+
+
+
+
+
+  --info: #C7BEF8;
+  --seal-edge: color-mix(in srgb, var(--seal) 40%, var(--surface));
+  --ok-edge: color-mix(in srgb, var(--ok) 40%, var(--surface));
+  --warn-edge: color-mix(in srgb, var(--warn) 40%, var(--surface));
+  --bad-edge: color-mix(in srgb, var(--bad) 40%, var(--surface));
+}

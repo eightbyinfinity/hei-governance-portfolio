@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:17,900
+Enter the console as Director, IQAC to review institutional readiness.
+
+2
+00:00:17,900 --> 00:00:33,366
+Open Quality and accreditation, then select Readiness.
+
+3
+00:00:33,366 --> 00:00:46,733
+Inspect Readiness by school and criterion to spot missing school inputs.
+
+4
+00:00:46,733 --> 00:00:58,400
+Switch to By framework for NAAC, NIRF, NBA, and NABH side by side.
+
+5
+00:00:58,400 --> 00:01:12,566
+Under Disagreements, select Settle it to resolve conflicting figures.
+
+6
+00:01:12,566 --> 00:01:25,166
+Choose the authoritative source and enter a brief audit reason.
+
+7
+00:01:25,166 --> 00:01:37,466
+Seal this source so every connected return updates automatically.
+
+8
+00:01:37,466 --> 00:01:49,133
+Use Demonstration in the top bar to switch to the Chief AI Officer desk.
+
+9
+00:01:49,133 --> 00:02:03,966
+Select Enter as another desk and enter as Chief AI Officer.
+
+10
+00:02:03,966 --> 00:02:15,500
+Open NAAC Metrics by criterion to inspect all 125 metrics.
+
+11
+00:02:15,500 --> 00:02:28,466
+Select metric 1.2.1 to open its Summary and assignment controls.
+
+12
+00:02:28,466 --> 00:02:41,866
+Choose Dean of Academic Affairs, set High priority, and assign.
+
+13
+00:02:41,866 --> 00:02:57,133
+Switch desk to Dean of Academic Affairs to submit evidence for the directive.
+
+14
+00:02:57,133 --> 00:03:10,100
+Open Directives under Quality and accreditation; view Assigned to me.
+
+15
+00:03:10,100 --> 00:03:21,966
+Select Submit with evidence on the assigned directive.
+
+16
+00:03:21,966 --> 00:03:33,100
+Attach the evidence file and write what it proves for the reviewer.
+
+17
+00:03:33,100 --> 00:03:42,733
+Select Submit for review; the directive moves to an independent reviewer.
+
+18
+00:03:42,733 --> 00:04:00,200
+Switch desk back to Director, IQAC as the second reviewing officer.
+
+19
+00:04:00,200 --> 00:04:13,400
+Choose For my review and select Review to inspect the proof.
+
+20
+00:04:13,400 --> 00:04:24,666
+Select Approve to seal verification in the signed ledger.

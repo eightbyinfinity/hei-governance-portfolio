@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:12,534
+Enter as Head, Institutional Effectiveness, the data-custodian desk.
+
+2
+00:00:12,534 --> 00:00:26,034
+Open NAAC, then Metrics by criterion: every metric on the left, seven criteria on the right.
+
+3
+00:00:26,034 --> 00:00:37,667
+Read Ready, Verified from DVV and With evidence before assigning any work.
+
+4
+00:00:37,667 --> 00:00:49,467
+Filter Criteria to 3, Research, Innovations and Extension.
+
+5
+00:00:49,467 --> 00:01:03,700
+Select 3.2.2 to read its summary, Cycle 1 value, DVV history and owner.
+
+6
+00:01:03,700 --> 00:01:13,734
+Open Calculation: the rule, the value computed now, and the gap from Cycle 1.
+
+7
+00:01:13,734 --> 00:01:21,534
+Choose Faculty of Technology to see one school's contribution.
+
+8
+00:01:21,534 --> 00:01:29,634
+Enter the latest year's sanctioned amount; the metric recalculates at once.
+
+9
+00:01:29,634 --> 00:01:49,234
+Select Import a workbook and choose the school-wise grants file.
+
+10
+00:01:49,234 --> 00:01:57,900
+Read Rows with a problem, then store the rows; flagged rows stay marked.
+
+11
+00:01:57,900 --> 00:02:06,800
+Open Imported files to see each batch with its SHA-256 fingerprint.
+
+12
+00:02:06,800 --> 00:02:16,934
+Withdraw a wrong batch with a reason; its rows stop counting, the record stays.
+
+13
+00:02:16,934 --> 00:02:28,834
+Open SSR and DVV for a mock audit, ninety days before the peer team visit.
+
+14
+00:02:28,834 --> 00:02:36,867
+Filter Parts to Criterion 3 to audit the research items line by line.
+
+15
+00:02:36,867 --> 00:02:46,867
+Select 3.2.1 to read its five yearly values beside the Cycle 1 figure.
+
+16
+00:02:46,867 --> 00:02:55,934
+Open Evidence to confirm the files a DVV validator will ask for.
+
+17
+00:02:55,934 --> 00:03:06,267
+Select Open in Metrics: where SSR and DVV differ, the DVV figure stands.
+
+18
+00:03:06,267 --> 00:03:15,734
+Open Imports and backups, then Import, to load a register from a spreadsheet.
+
+19
+00:03:15,734 --> 00:03:24,134
+Choose the Research grants register and read the columns it expects.
+
+20
+00:03:24,134 --> 00:03:33,667
+Choose the file and select Check file: nothing is saved until you confirm.
+
+21
+00:03:33,667 --> 00:03:42,500
+Import the ready rows; duplicates and problem rows are skipped and named.

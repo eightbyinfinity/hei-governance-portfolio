@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:14,467
+Enter the console as Director, IQAC to open the Basic Accreditation bridge.
+
+2
+00:00:14,467 --> 00:00:29,267
+Open NAAC and select Basic Accreditation (draft) to inspect Coverage.
+
+3
+00:00:29,267 --> 00:00:42,267
+Inspect the ten draft attributes and their Cycle 1 mapping counts.
+
+4
+00:00:42,267 --> 00:00:52,867
+Select an attribute row to filter the sixty-eight draft metrics on the left.
+
+5
+00:00:52,867 --> 00:01:05,400
+Select draft metric 1.1, marked Carry over from Cycle 1.
+
+6
+00:01:05,400 --> 00:01:16,900
+Check Mapping: Cycle 1 metrics 1.1.1 and 2.6.1 supply this data.
+
+7
+00:01:16,900 --> 00:01:31,834
+Jump straight to Cycle 1 metric 1.1.1 to check or assign its record.
+
+8
+00:01:31,834 --> 00:01:41,800
+Return to Basic Accreditation (draft) to inspect a Partly held item.
+
+9
+00:01:41,800 --> 00:01:53,334
+Filter Relations to Partly held using the selector above the queue.
+
+10
+00:01:53,334 --> 00:02:06,934
+Open draft metric 1.2: Stakeholder participation in curriculum design.
+
+11
+00:02:06,934 --> 00:02:19,800
+Feedback is held in 1.4.1; add Board of Studies composition and minutes.
+
+12
+00:02:19,800 --> 00:02:33,500
+Filter Relations to New data for requirements not collected before.
+
+13
+00:02:33,500 --> 00:02:47,734
+Open draft metric 1.6 for SWAYAM and blended learning courses.
+
+14
+00:02:47,734 --> 00:02:57,800
+Review the three-year counting window before opening a new register.
+
+15
+00:02:57,800 --> 00:03:08,400
+Return to Overview, where every bridge group stays tracked together.
+
+16
+00:03:08,400 --> 00:03:21,700
+Open Not used (39): keep these Cycle 1 records active for AQAR.

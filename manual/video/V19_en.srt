@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:08,934
+Enter the console as the Head, Institutional Effectiveness and Digital Governance.
+
+2
+00:00:08,934 --> 00:00:19,934
+Students › Admissions for the Faculty of Technology: admitted against sanctioned seats.
+
+3
+00:00:19,934 --> 00:00:25,867
+Select Add record to enter a programme's 2026 intake.
+
+4
+00:00:25,867 --> 00:00:37,100
+Record 60 sanctioned seats and 41 admitted, then Save record.
+
+5
+00:00:37,100 --> 00:00:46,834
+Amber marks a programme below 80% of its seats: an early warning for the Dean.
+
+6
+00:00:46,834 --> 00:00:56,700
+Admissions › Enquiries for the Faculty of Management: from enquiry to admission.
+
+7
+00:00:56,700 --> 00:01:03,300
+Select Add record to log a new admission enquiry.
+
+8
+00:01:03,300 --> 00:01:18,100
+Enter the programme, the channel and the date received, then Save record.
+
+9
+00:01:18,100 --> 00:01:26,500
+Open the enquiry to move it along the funnel.
+
+10
+00:01:26,500 --> 00:01:36,034
+Select Mark as applied when the candidate submits an application.
+
+11
+00:01:36,034 --> 00:01:46,067
+The funnel now counts one more applicant for the Faculty of Management.
+
+12
+00:01:46,067 --> 00:01:58,267
+Admissions › Campaigns: log the outreach that will feed next year's enquiries.
+
+13
+00:01:58,267 --> 00:02:11,234
+Choose School visits, mark it Running, set the dates and save.
+
+14
+00:02:11,234 --> 00:02:22,534
+Incubation and events › Events: plan an institutional event.
+
+15
+00:02:22,534 --> 00:02:31,700
+Record a conference with its date, venue and expected participants.
+
+16
+00:02:31,700 --> 00:02:41,600
+Students › Placements: offers for the year, each from its offer letter.
+
+17
+00:02:41,600 --> 00:02:47,334
+Select Add record to enter a placement offer.
+
+18
+00:02:47,334 --> 00:02:58,534
+Enter the organisation, programme, annual pay in lakh and offer date, then save.
+
+19
+00:02:58,534 --> 00:03:10,067
+Each offer feeds NAAC 5.2.2 and the returns built from it. Nobody types the totals.
+
+20
+00:03:10,067 --> 00:03:18,800
+Students › Alumni: filter to graduates who agreed to be contacted.
+
+21
+00:03:18,800 --> 00:03:28,534
+No consent to contact: these graduates stay in the record but outside every mailing.
+
+22
+00:03:28,534 --> 00:03:41,134
+From seats to enquiries, offers and alumni: one record chain for criterion 5.

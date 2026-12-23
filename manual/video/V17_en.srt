@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:11,100
+Enter as Head, Institutional Effectiveness, the data-custodian desk.
+
+2
+00:00:11,100 --> 00:00:22,800
+Open Faculty and research, Research, Grants for the Faculty of Technology.
+
+3
+00:00:22,800 --> 00:00:32,200
+The overview shows grants by year, by status, and where they count in NAAC.
+
+4
+00:00:32,200 --> 00:00:40,934
+Select Add record and enter the grant from its sanction order.
+
+5
+00:00:40,934 --> 00:00:51,234
+Enter the agency, amount in lakh and sanction order, set Sanctioned, and save.
+
+6
+00:00:51,234 --> 00:00:59,500
+Select the grant to read its details and who recorded it.
+
+7
+00:00:59,500 --> 00:01:06,434
+Select Mark as ongoing when the first instalment is received.
+
+8
+00:01:06,434 --> 00:01:13,767
+Open Publications and select Add record for a new paper.
+
+9
+00:01:13,767 --> 00:01:25,334
+Enter the journal, year, Scopus indexing and DOI, then save.
+
+10
+00:01:25,334 --> 00:01:34,100
+Select the paper; it stays Entered until its proof is checked.
+
+11
+00:01:34,100 --> 00:01:45,400
+Select Mark as proof verified once the DOI has been checked.
+
+12
+00:01:45,400 --> 00:01:55,500
+Open Patents and select Add record for a new application.
+
+13
+00:01:55,500 --> 00:02:02,834
+Enter the application number and filing date; the status starts at Filed.
+
+14
+00:02:02,834 --> 00:02:15,100
+Open the patent and select Mark as published when the journal notice appears.
+
+15
+00:02:15,100 --> 00:02:26,100
+Open Incubation for the Faculty of Management.
+
+16
+00:02:26,100 --> 00:02:33,134
+Select Add record to admit a new student venture.
+
+17
+00:02:33,134 --> 00:02:42,600
+Enter the founders, sector and admission date, then save.
+
+18
+00:02:42,600 --> 00:02:53,500
+Open the venture and select Mark as incubated once the agreement is signed.
+
+19
+00:02:53,500 --> 00:03:05,734
+Return to Grants for the whole university to read the combined picture.
+
+20
+00:03:05,734 --> 00:03:20,934
+Where these records count links each register to its NAAC metrics.

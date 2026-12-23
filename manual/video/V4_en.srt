@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:09,800
+Enter the console as the Registrar to manage a statutory council sitting.
+
+2
+00:00:09,800 --> 00:00:18,900
+Open Governance and select Sittings to view the council pipeline.
+
+3
+00:00:18,900 --> 00:00:28,034
+Select Issue a sitting notice to schedule a new statutory sitting.
+
+4
+00:00:28,034 --> 00:00:35,900
+Select the Academic Council, enter the Date of sitting, and list agenda items.
+
+5
+00:00:35,900 --> 00:00:43,500
+Select Issue notice; dispatch and ledger entries are recorded together.
+
+6
+00:00:43,500 --> 00:00:52,300
+Before the sitting day, select Record confirmations to track quorum.
+
+7
+00:00:52,300 --> 00:01:00,167
+Record twelve confirmations; the sitting now shows Quorum assured.
+
+8
+00:01:00,167 --> 00:01:10,134
+On the sitting day, select Certify attendance before recording decisions.
+
+9
+00:01:10,134 --> 00:01:17,767
+Mark fourteen of twenty members present so quorum is met cleanly.
+
+10
+00:01:17,767 --> 00:01:26,800
+Certify attendance; resolution and minute buttons unlock right away.
+
+11
+00:01:26,800 --> 00:01:37,134
+Select Record a resolution to log a decision with its owning office.
+
+12
+00:01:37,134 --> 00:01:46,367
+Write the resolution text, proposer, seconder, and outcome.
+
+13
+00:01:46,367 --> 00:01:55,134
+Select Record resolution, then prepare to enter the sitting minutes.
+
+14
+00:01:55,134 --> 00:02:03,167
+Select Record the minutes myself to enter the minutes text.
+
+15
+00:02:03,167 --> 00:02:11,400
+Record the minutes; they move immediately to dual-key attestation.
+
+16
+00:02:11,400 --> 00:02:20,834
+As Registrar, open Signatures and select Sign the minutes.
+
+17
+00:02:20,834 --> 00:02:33,134
+Switch desk to the Vice-Chancellor as Chair of Council to countersign.
+
+18
+00:02:33,134 --> 00:02:44,034
+Select Countersign and gazette to seal the gazette fingerprint.
+
+19
+00:02:44,034 --> 00:02:55,500
+Switch back to Registrar to report action taken on a carried resolution.
+
+20
+00:02:55,500 --> 00:03:07,634
+Open Action taken under Governance and review carried items due.
+
+21
+00:03:07,634 --> 00:03:16,400
+Open a carried resolution report and view its Action taken tab.
+
+22
+00:03:16,400 --> 00:03:26,567
+Select Report action taken, attach proof, and submit for second-officer closure.

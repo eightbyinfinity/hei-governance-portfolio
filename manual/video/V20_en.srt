@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:13,266
+Enter the console as the Head, Institutional Effectiveness and Digital Governance.
+
+2
+00:00:13,266 --> 00:00:27,633
+Compliance › Disclosures: the mandatory public self-disclosure under the UGC guidelines.
+
+3
+00:00:27,633 --> 00:00:39,233
+Open Student support: grievance redressal, anti-ragging and the Internal Committee.
+
+4
+00:00:39,233 --> 00:00:47,800
+Open Grievance redressal: committee and Ombudsperson.
+
+5
+00:00:47,800 --> 00:00:57,900
+Enter the page address and a note, then Record as checked today.
+
+6
+00:00:57,900 --> 00:01:10,666
+Check every link now tests each recorded page from the console's server.
+
+7
+00:01:10,666 --> 00:01:22,900
+Governance › Statutes and policies: add a policy to the registry.
+
+8
+00:01:22,900 --> 00:01:34,633
+Record the POSH policy, version 2.0, with its approving body and review date.
+
+9
+00:01:34,633 --> 00:01:43,700
+Open the policy record to see its version, approving body and review date.
+
+10
+00:01:43,700 --> 00:01:53,000
+Select Mark as approved once the Board's resolution is recorded.
+
+11
+00:01:53,000 --> 00:02:01,700
+Filter Statuses to Approved: the policies currently in force.
+
+12
+00:02:01,700 --> 00:02:13,400
+Compliance › Grievances for the Faculty of Technology: the 15-day reply clock.
+
+13
+00:02:13,400 --> 00:02:19,966
+Select Add record to register a student grievance for the SGRC.
+
+14
+00:02:19,966 --> 00:02:32,466
+Category Examination, complainant Student, resolve by 15 days after receipt.
+
+15
+00:02:32,466 --> 00:02:40,900
+Each grievance shows the days left before its resolve-by date.
+
+16
+00:02:40,900 --> 00:02:48,000
+Select Mark as under inquiry when the SGRC takes it up.
+
+17
+00:02:48,000 --> 00:02:57,366
+Reopen it and select Mark as resolved once the reply is sent.
+
+18
+00:02:57,366 --> 00:03:08,766
+Open, due in three days, past their date, resolved within the date.
+
+19
+00:03:08,766 --> 00:03:19,966
+The register feeds NAAC 5.1.5: grievances, prevention of harassment and ragging.
+
+20
+00:03:19,966 --> 00:03:28,466
+Back in Disclosures, the grievance page now shows its address and today's check.
+
+21
+00:03:28,466 --> 00:03:39,433
+Next: record the Internal Committee page, so the POSH policy and its committee agree.

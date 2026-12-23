@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:12,233
+Enter the console as Data Custodian to inspect NEP 2020 compliance.
+
+2
+00:00:12,233 --> 00:00:26,000
+Open Academics and select Credits (NEP 2020) for the exit-milestone ladder.
+
+3
+00:00:26,000 --> 00:00:40,866
+Click Fill 4-year honours minimums to populate UGC NCrF credit norms.
+
+4
+00:00:40,866 --> 00:00:50,700
+Select Save structure to validate and record the programme credit map.
+
+5
+00:00:50,700 --> 00:01:01,366
+Open Indian Knowledge Systems to audit the mandatory 5% IKS credit gate.
+
+6
+00:01:01,366 --> 00:01:10,266
+Inspect a Faculty of Technology programme row for IKS credit share.
+
+7
+00:01:10,266 --> 00:01:19,400
+Open NEP return to track all 12 PRAMAAN thrust areas and NAAC links.
+
+8
+00:01:19,400 --> 00:01:29,366
+Filter Thrust area to Multidisciplinary and Holistic Education.
+
+9
+00:01:29,366 --> 00:01:37,900
+Open a parameter row to inspect its verified answer and NAAC evidence link.

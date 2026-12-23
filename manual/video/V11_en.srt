@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:12,600
+Enter the console as Data Custodian to inspect cryptographic audit trails.
+
+2
+00:00:12,600 --> 00:00:23,033
+Open Records and select Ledger to view the chained SHA-256 audit log.
+
+3
+00:00:23,033 --> 00:00:32,866
+Select the latest ledger entry to inspect its hash, actor, and payload.
+
+4
+00:00:32,866 --> 00:00:41,033
+Verify the entry's cryptographic chain and immutable timestamp.
+
+5
+00:00:41,033 --> 00:00:50,000
+Open Evidence vault to inspect every supporting PDF and its fingerprint.
+
+6
+00:00:50,000 --> 00:01:01,700
+Select a vaulted evidence record to inspect its hash and linked metrics.
+
+7
+00:01:01,700 --> 00:01:07,366
+Close the evidence drawer and open Check a file to verify a local PDF.
+
+8
+00:01:07,366 --> 00:01:19,300
+Select Check a file to verify any local PDF against the vault's hash.
+
+9
+00:01:19,300 --> 00:01:30,866
+Return to Evidence vault with full audit provenance intact.

@@ -1,0 +1,1029 @@
+{
+ "framework": "NAAC Basic (Binary) Accreditation, universities, draft",
+ "status_en": "Draft. The 10 attributes are stable across NAAC's consultation and later reports; the metric list is not final. Replace this file when NAAC publishes the final ISAR metric list.",
+ "status_gu": "ડ્રાફ્ટ. 10 ગુણધર્મો NAACના પરામર્શ અને પછીના અહેવાલોમાં સ્થિર છે; મેટ્રિક યાદી અંતિમ નથી. NAAC અંતિમ ISAR મેટ્રિક યાદી પ્રકાશિત કરે ત્યારે આ ફાઇલ બદલો.",
+ "source": "NAAC Reforms 2024, Binary Accreditation, stakeholder consultation for universities, 18 March 2024: 10 attributes, 68 metrics",
+ "method_en": "Each draft metric is matched to the Cycle 1 metrics that already collect its data. Carry over: the same data is held; recalculate for the new window or formula. Partly held: some data is held; at least one major element must be collected. New data: nothing held collects it. A working judgement from the metric wording, not an official NAAC mapping.",
+ "method_gu": "દરેક ડ્રાફ્ટ મેટ્રિકને તે Cycle 1 મેટ્રિક્સ સાથે જોડ્યું છે જે તેનો ડેટા પહેલેથી એકત્ર કરે છે. સીધું લઈ શકાય: એ જ ડેટા ઉપલબ્ધ છે; નવા સમયગાળા કે સૂત્ર મુજબ ફરી ગણો. આંશિક ઉપલબ્ધ: થોડો ડેટા છે; ઓછામાં ઓછો એક મુખ્ય ઘટક નવો એકત્ર કરવો પડે. નવો ડેટા: હાલનું કોઈ મેટ્રિક તે એકત્ર કરતું નથી. આ મેટ્રિકના શબ્દો પરથી કરેલું કાર્યકારી મૂલ્યાંકન છે, NAACનું સત્તાવાર મેપિંગ નથી.",
+ "later_draft_en": "A later draft reported with weights (1,000 marks) adds faculty qualification (Ph.D. share) and average experience. Keep collecting Cycle 1 metrics 2.4.2 and 2.4.3.",
+ "later_draft_gu": "ભારાંક (1,000 ગુણ) સાથેનો પછીનો ડ્રાફ્ટ અધ્યાપક લાયકાત (PhD ધરાવનારનું પ્રમાણ) અને સરેરાશ અનુભવ ઉમેરે છે. Cycle 1 મેટ્રિક 2.4.2 અને 2.4.3 નો ડેટા એકત્ર કરતા રહો.",
+ "attributes": [
+  {
+   "n": 1,
+   "en": "Curriculum Design",
+   "gu": "અભ્યાસક્રમ રચના",
+   "cat": "Input",
+   "cat_gu": "ઇનપુટ",
+   "counts": {
+    "D": 2,
+    "P": 4,
+    "N": 2
+   }
+  },
+  {
+   "n": 2,
+   "en": "Faculty Resources",
+   "gu": "અધ્યાપક સંસાધન",
+   "cat": "Input",
+   "cat_gu": "ઇનપુટ",
+   "counts": {
+    "D": 2,
+    "P": 2,
+    "N": 2
+   }
+  },
+  {
+   "n": 3,
+   "en": "Infrastructure",
+   "gu": "માળખાકીય સુવિધાઓ",
+   "cat": "Input",
+   "cat_gu": "ઇનપુટ",
+   "counts": {
+    "D": 4,
+    "P": 2,
+    "N": 0
+   }
+  },
+  {
+   "n": 4,
+   "en": "Financial Resources and Management",
+   "gu": "નાણાકીય સંસાધન અને વ્યવસ્થાપન",
+   "cat": "Input",
+   "cat_gu": "ઇનપુટ",
+   "counts": {
+    "D": 1,
+    "P": 5,
+    "N": 0
+   }
+  },
+  {
+   "n": 5,
+   "en": "Learning and Teaching",
+   "gu": "અધ્યયન અને અધ્યાપન",
+   "cat": "Process",
+   "cat_gu": "પ્રક્રિયા",
+   "counts": {
+    "D": 5,
+    "P": 2,
+    "N": 0
+   }
+  },
+  {
+   "n": 6,
+   "en": "Extended Curricular Engagements",
+   "gu": "વિસ્તૃત અભ્યાસપૂરક પ્રવૃત્તિઓ",
+   "cat": "Process",
+   "cat_gu": "પ્રક્રિયા",
+   "counts": {
+    "D": 0,
+    "P": 5,
+    "N": 1
+   }
+  },
+  {
+   "n": 7,
+   "en": "Governance and Administration",
+   "gu": "શાસન અને વહીવટ",
+   "cat": "Process",
+   "cat_gu": "પ્રક્રિયા",
+   "counts": {
+    "D": 5,
+    "P": 3,
+    "N": 0
+   }
+  },
+  {
+   "n": 8,
+   "en": "Student Outcomes",
+   "gu": "વિદ્યાર્થી પરિણામો",
+   "cat": "Outcome",
+   "cat_gu": "પરિણામ",
+   "counts": {
+    "D": 5,
+    "P": 3,
+    "N": 0
+   }
+  },
+  {
+   "n": 9,
+   "en": "Research and Innovation",
+   "gu": "સંશોધન અને નવીનતા",
+   "cat": "Outcome",
+   "cat_gu": "પરિણામ",
+   "counts": {
+    "D": 8,
+    "P": 0,
+    "N": 0
+   }
+  },
+  {
+   "n": 10,
+   "en": "Sustainability (including green initiatives)",
+   "gu": "ટકાઉપણું (હરિત પહેલ સહિત)",
+   "cat": "Outcome",
+   "cat_gu": "પરિણામ",
+   "counts": {
+    "D": 4,
+    "P": 1,
+    "N": 0
+   }
+  }
+ ],
+ "metrics": [
+  {
+   "code": "1.1",
+   "en": "Outcome-based curriculum (PO, PSO, CO)",
+   "gu": "પરિણામ આધારિત અભ્યાસક્રમ (PO, PSO, CO)",
+   "old": [
+    "1.1.1",
+    "2.6.1"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Use the PO, PSO and CO documents already filed; show how each course maps to its outcomes.",
+   "add_gu": "અગાઉ રજૂ કરેલા PO, PSO, CO દસ્તાવેજો વાપરો; દરેક કોર્સ તેના પરિણામો સાથે કેવી રીતે જોડાય છે તે દર્શાવો."
+  },
+  {
+   "code": "1.2",
+   "en": "Stakeholder participation in curriculum design",
+   "gu": "અભ્યાસક્રમ રચનામાં હિતધારકોની ભાગીદારી",
+   "old": [
+    "1.4.1",
+    "1.4.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Feedback exists; add who sat on Boards of Studies (students, employers, alumni, entrepreneurs) with minutes.",
+   "add_gu": "પ્રતિભાવ ઉપલબ્ધ છે; અભ્યાસ મંડળમાં કોણ હતા (વિદ્યાર્થી, નોકરીદાતા, પૂર્વવિદ્યાર્થી, ઉદ્યોગસાહસિક) તેની યાદી અને કાર્યવૃત્ત ઉમેરો."
+  },
+  {
+   "code": "1.3",
+   "en": "Curriculum flexibility",
+   "gu": "અભ્યાસક્રમમાં લવચીકતા",
+   "old": [
+    "1.2.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "CBCS and electives exist; add multiple entry and exit, ABC, dual degree, twinning, credit transfer, mother-tongue options.",
+   "add_gu": "CBCS અને ઇલેક્ટિવ ઉપલબ્ધ છે; મલ્ટિપલ એન્ટ્રી-એક્ઝિટ, ABC, ડ્યુઅલ ડિગ્રી, ટ્વિનિંગ, ક્રેડિટ ટ્રાન્સફર, માતૃભાષા વિકલ્પ ઉમેરો."
+  },
+  {
+   "code": "1.4",
+   "en": "Practical and industry focus",
+   "gu": "પ્રાયોગિક અને ઉદ્યોગલક્ષી અભ્યાસ",
+   "old": [
+    "1.3.4"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "The old metric counts students; the new one counts courses with projects, internships or fieldwork.",
+   "add_gu": "જૂનું મેટ્રિક વિદ્યાર્થીઓ ગણે છે; નવું મેટ્રિક પ્રોજેક્ટ, ઇન્ટર્નશિપ કે ફિલ્ડવર્ક ધરાવતા કોર્સ ગણે છે."
+  },
+  {
+   "code": "1.5",
+   "en": "Skill-oriented courses (NSQF)",
+   "gu": "કૌશલ્યલક્ષી અભ્યાસક્રમ (NSQF)",
+   "old": [
+    "1.1.3"
+   ],
+   "rel": "P",
+   "window": "3 years",
+   "add_en": "Skill courses are described; add the share of courses and their NSQF level, for three years.",
+   "add_gu": "કૌશલ્ય કોર્સનું વર્ણન છે; ત્રણ વર્ષ માટે કોર્સનું પ્રમાણ અને NSQF સ્તર ઉમેરો."
+  },
+  {
+   "code": "1.6",
+   "en": "Online and blended learning (SWAYAM)",
+   "gu": "ઓનલાઇન અને મિશ્રિત અધ્યયન (SWAYAM)",
+   "old": [],
+   "rel": "N",
+   "window": "3 years",
+   "add_en": "Record online courses credited into programmes (SWAYAM or other recognised platforms), by year.",
+   "add_gu": "કાર્યક્રમોમાં ક્રેડિટ તરીકે ગણાયેલા ઓનલાઇન કોર્સ (SWAYAM કે અન્ય માન્ય પ્લેટફોર્મ) વર્ષવાર નોંધો."
+  },
+  {
+   "code": "1.7",
+   "en": "Curriculum revision",
+   "gu": "અભ્યાસક્રમ સુધારણા",
+   "old": [
+    "1.1.2",
+    "1.2.2"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Recount revisions and new programmes over three years instead of five.",
+   "add_gu": "પાંચને બદલે ત્રણ વર્ષ માટે સુધારણા અને નવા કાર્યક્રમો ફરી ગણો."
+  },
+  {
+   "code": "1.8",
+   "en": "Indian Knowledge System",
+   "gu": "ભારતીય જ્ઞાન પરંપરા (IKS)",
+   "old": [],
+   "rel": "N",
+   "window": "",
+   "add_en": "Record IKS courses, components in core courses, workshops and student projects.",
+   "add_gu": "IKS કોર્સ, મુખ્ય કોર્સમાં IKS ઘટક, કાર્યશાળાઓ અને વિદ્યાર્થી પ્રોજેક્ટ નોંધો."
+  },
+  {
+   "code": "2.1",
+   "en": "Recruitment",
+   "gu": "અધ્યાપક ભરતી પ્રક્રિયા",
+   "old": [
+    "2.4.1",
+    "6.2.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Filled against sanctioned posts exists; add the selection process: shortlists, committees per UGC 2018, roster, appeals.",
+   "add_gu": "મંજૂર જગ્યા સામે ભરેલી જગ્યા ઉપલબ્ધ છે; પસંદગી પ્રક્રિયા ઉમેરો: શોર્ટલિસ્ટ, UGC 2018 મુજબ સમિતિ, રોસ્ટર, અપીલ."
+  },
+  {
+   "code": "2.2",
+   "en": "Pay and allowances (UGC or AICTE norms)",
+   "gu": "પગાર અને ભથ્થાં (UGC/AICTE ધોરણ)",
+   "old": [],
+   "rel": "N",
+   "window": "",
+   "add_en": "Record the pay scale applied to each cadre and the norm it follows.",
+   "add_gu": "દરેક સંવર્ગને લાગુ પગાર ધોરણ અને તે કયા નિયમને અનુસરે છે તે નોંધો."
+  },
+  {
+   "code": "2.3",
+   "en": "Faculty diversity (gender and region)",
+   "gu": "અધ્યાપકોમાં વૈવિધ્ય (લિંગ, પ્રદેશ)",
+   "old": [],
+   "rel": "N",
+   "window": "",
+   "add_en": "Add gender and state of origin to the faculty roster.",
+   "add_gu": "અધ્યાપક યાદીમાં લિંગ અને મૂળ રાજ્ય ઉમેરો."
+  },
+  {
+   "code": "2.4",
+   "en": "Faculty development",
+   "gu": "અધ્યાપક વિકાસ (તાલીમ, ફેલોશિપ)",
+   "old": [
+    "6.3.4",
+    "3.1.3",
+    "2.4.4"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Combine FDP, fellowship and e-content training records per teacher.",
+   "add_gu": "દરેક અધ્યાપક માટે FDP, ફેલોશિપ અને ઇ-કન્ટેન્ટ તાલીમના રેકોર્ડ એકત્ર કરો."
+  },
+  {
+   "code": "2.5",
+   "en": "Faculty retention",
+   "gu": "અધ્યાપકોની સાતત્યતા (રિટેન્શન)",
+   "old": [
+    "2.4.1"
+   ],
+   "rel": "P",
+   "window": "3 years",
+   "add_en": "Counts exist; retention needs each teacher's joining and leaving dates from the roster.",
+   "add_gu": "સંખ્યા ઉપલબ્ધ છે; રિટેન્શન માટે યાદીમાંથી દરેક અધ્યાપકની જોડાવાની અને છોડવાની તારીખ જોઈએ."
+  },
+  {
+   "code": "2.6",
+   "en": "Student-faculty ratio, cadre-wise",
+   "gu": "વિદ્યાર્થી-અધ્યાપક ગુણોત્તર, સંવર્ગ મુજબ",
+   "old": [
+    "2.2.2"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same ratio; split the full-time teachers by cadre from the roster.",
+   "add_gu": "એ જ ગુણોત્તર; યાદીમાંથી પૂર્ણકાલીન અધ્યાપકોને સંવર્ગ મુજબ વિભાજિત કરો."
+  },
+  {
+   "code": "3.1",
+   "en": "Physical infrastructure",
+   "gu": "ભૌતિક સુવિધાઓ",
+   "old": [
+    "4.1.1",
+    "4.1.2",
+    "4.1.3"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Turn the descriptive evidence into a facility list classified as academic, non-curricular and area.",
+   "add_gu": "વર્ણનાત્મક પુરાવાને શૈક્ષણિક, અભ્યાસેતર અને ક્ષેત્રફળ મુજબ વર્ગીકૃત સુવિધા યાદીમાં ફેરવો."
+  },
+  {
+   "code": "3.2",
+   "en": "Learning resources",
+   "gu": "અધ્યયન સંસાધન (પુસ્તકાલય, ઇ-સંસાધન)",
+   "old": [
+    "4.3.4",
+    "4.3.2",
+    "4.3.3"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Recalculate spending on books and e-resources over three years.",
+   "add_gu": "પુસ્તકો અને ઇ-સંસાધન પરનો ખર્ચ ત્રણ વર્ષ માટે ફરી ગણો."
+  },
+  {
+   "code": "3.3",
+   "en": "IT infrastructure",
+   "gu": "IT સુવિધાઓ",
+   "old": [
+    "4.4.1",
+    "4.4.2",
+    "4.4.3",
+    "4.4.4",
+    "2.3.3"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Most items exist; add virtual labs, licensed software and AR/VR facilities.",
+   "add_gu": "મોટાભાગની વિગતો ઉપલબ્ધ છે; વર્ચ્યુઅલ લેબ, લાઇસન્સવાળા સોફ્ટવેર અને AR/VR સુવિધા ઉમેરો."
+  },
+  {
+   "code": "3.4",
+   "en": "Research resources",
+   "gu": "સંશોધન સંસાધન",
+   "old": [
+    "4.3.3",
+    "3.4.1",
+    "3.1.5"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Add the list of statistical and simulation software to the existing e-library and plagiarism records.",
+   "add_gu": "હાલના ઇ-લાઇબ્રેરી અને પ્લેજરિઝમ રેકોર્ડમાં સ્ટેટિસ્ટિકલ અને સિમ્યુલેશન સોફ્ટવેરની યાદી ઉમેરો."
+  },
+  {
+   "code": "3.5",
+   "en": "Divyangjan-friendly facilities",
+   "gu": "દિવ્યાંગજન-મૈત્રીપૂર્ણ સુવિધાઓ",
+   "old": [
+    "7.1.7"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same evidence: ramps, lifts, washrooms, signage, assistive technology and support services.",
+   "add_gu": "એ જ પુરાવા: રેમ્પ, લિફ્ટ, શૌચાલય, સંકેતો, સહાયક ટેકનોલોજી અને સહાય સેવાઓ."
+  },
+  {
+   "code": "3.6",
+   "en": "Innovation resources",
+   "gu": "નવીનતા સંસાધન (ટિંકરિંગ લેબ, ઇન્ક્યુબેટર)",
+   "old": [
+    "3.3.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "The incubation centre is described; add tinkering and fabrication labs with their use.",
+   "add_gu": "ઇન્ક્યુબેશન સેન્ટરનું વર્ણન છે; ટિંકરિંગ અને ફેબ્રિકેશન લેબ અને તેનો ઉપયોગ ઉમેરો."
+  },
+  {
+   "code": "4.1",
+   "en": "Capital income",
+   "gu": "મૂડી આવક",
+   "old": [
+    "6.4.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Grants exist; add management contribution, loans and endowments, classified as capital receipts.",
+   "add_gu": "અનુદાન ઉપલબ્ધ છે; સંચાલક ફાળો, લોન અને દાનનિધિ મૂડી આવક તરીકે વર્ગીકૃત કરીને ઉમેરો."
+  },
+  {
+   "code": "4.2",
+   "en": "Revenue income",
+   "gu": "મહેસૂલી આવક",
+   "old": [
+    "3.2.1",
+    "3.2.2",
+    "3.5.2",
+    "5.4.2",
+    "6.4.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Research, consultancy and alumni income exist; add fee income and the revenue classification.",
+   "add_gu": "સંશોધન, કન્સલ્ટન્સી અને પૂર્વવિદ્યાર્થી આવક ઉપલબ્ધ છે; ફી આવક અને મહેસૂલી વર્ગીકરણ ઉમેરો."
+  },
+  {
+   "code": "4.3",
+   "en": "Capital expenditure",
+   "gu": "મૂડી ખર્ચ",
+   "old": [
+    "4.1.4"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same data: spending on infrastructure augmentation, from the audited accounts.",
+   "add_gu": "એ જ ડેટા: માળખાકીય વિસ્તરણ પરનો ખર્ચ, ઓડિટ થયેલા હિસાબોમાંથી."
+  },
+  {
+   "code": "4.4",
+   "en": "Revenue expenditure",
+   "gu": "મહેસૂલી ખર્ચ",
+   "old": [
+    "4.5.1",
+    "5.1.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Maintenance exists; add salaries, administration, utilities, transport and the other revenue heads.",
+   "add_gu": "જાળવણી ખર્ચ ઉપલબ્ધ છે; પગાર, વહીવટ, વીજળી-પાણી, પરિવહન અને અન્ય મહેસૂલી ખર્ચ ઉમેરો."
+  },
+  {
+   "code": "4.5",
+   "en": "Financial sustainability and growth",
+   "gu": "નાણાકીય ટકાઉપણું અને વૃદ્ધિ",
+   "old": [
+    "6.4.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "The strategy narrative exists; add corpus fund, investments and the growth plan in figures.",
+   "add_gu": "વ્યૂહરચનાનું વર્ણન ઉપલબ્ધ છે; કોર્પસ ફંડ, રોકાણ અને વૃદ્ધિ યોજના આંકડામાં ઉમેરો."
+  },
+  {
+   "code": "4.6",
+   "en": "Financial controls and risk management",
+   "gu": "નાણાકીય નિયંત્રણ અને જોખમ વ્યવસ્થાપન",
+   "old": [
+    "6.4.3"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Internal and external audits exist; add the risk register and how risks are reviewed.",
+   "add_gu": "આંતરિક અને બાહ્ય ઓડિટ ઉપલબ્ધ છે; જોખમ રજિસ્ટર અને તેની સમીક્ષાની રીત ઉમેરો."
+  },
+  {
+   "code": "5.1",
+   "en": "Pedagogical approaches",
+   "gu": "અધ્યાપન પદ્ધતિઓ",
+   "old": [
+    "2.3.1"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same evidence: student-centric methods, with examples by department.",
+   "add_gu": "એ જ પુરાવા: વિદ્યાર્થીકેન્દ્રી પદ્ધતિઓ, વિભાગવાર ઉદાહરણો સાથે."
+  },
+  {
+   "code": "5.2",
+   "en": "Internships and field projects",
+   "gu": "ઇન્ટર્નશિપ અને ફિલ્ડ પ્રોજેક્ટ",
+   "old": [
+    "1.3.4"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same count: students undertaking internships and field projects.",
+   "add_gu": "એ જ ગણતરી: ઇન્ટર્નશિપ અને ફિલ્ડ પ્રોજેક્ટ કરનાર વિદ્યાર્થીઓ."
+  },
+  {
+   "code": "5.3",
+   "en": "Continuous assessment",
+   "gu": "સતત મૂલ્યાંકન",
+   "old": [
+    "2.5.4"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same evidence: the methods of continuous internal assessment in use.",
+   "add_gu": "એ જ પુરાવા: સતત આંતરિક મૂલ્યાંકનની ઉપયોગમાં રહેલી પદ્ધતિઓ."
+  },
+  {
+   "code": "5.4",
+   "en": "Academic grievance redressal",
+   "gu": "શૈક્ષણિક ફરિયાદ નિવારણ",
+   "old": [
+    "2.5.2",
+    "2.5.3"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same mechanism; list each route (answer-script view, re-totalling, re-evaluation) with its use.",
+   "add_gu": "એ જ તંત્ર; દરેક માર્ગ (ઉત્તરવહી જોવી, પુનઃગણતરી, પુનર્મૂલ્યાંકન) અને તેનો ઉપયોગ દર્શાવો."
+  },
+  {
+   "code": "5.5",
+   "en": "Catering to diverse learners",
+   "gu": "વિવિધ અધ્યયન જરૂરિયાતોની પૂર્તિ",
+   "old": [
+    "2.2.1"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same programmes for slow and advanced learners; add language-barrier support if offered.",
+   "add_gu": "ધીમા અને ઝડપી શીખનારાઓ માટેના એ જ કાર્યક્રમો; ભાષા અવરોધ માટે સહાય હોય તો ઉમેરો."
+  },
+  {
+   "code": "5.6",
+   "en": "Learning management system",
+   "gu": "લર્નિંગ મેનેજમેન્ટ સિસ્ટમ (LMS)",
+   "old": [
+    "2.3.3"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "ICT use exists; add the LMS features actually used, with usage figures.",
+   "add_gu": "ICT ઉપયોગ ઉપલબ્ધ છે; LMSની ખરેખર વપરાતી સુવિધાઓ અને ઉપયોગના આંકડા ઉમેરો."
+  },
+  {
+   "code": "5.7",
+   "en": "Industry-academia linkage",
+   "gu": "ઉદ્યોગ-શિક્ષણ જોડાણ",
+   "old": [
+    "3.7.1",
+    "3.7.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "MoUs and internships exist; add expert lectures, industry visits and joint workshops.",
+   "add_gu": "MoU અને ઇન્ટર્નશિપ ઉપલબ્ધ છે; નિષ્ણાત વ્યાખ્યાન, ઉદ્યોગ મુલાકાત અને સંયુક્ત કાર્યશાળા ઉમેરો."
+  },
+  {
+   "code": "6.1",
+   "en": "Technical and domain clubs and festivals",
+   "gu": "ટેકનિકલ ક્લબ અને ઉત્સવ",
+   "old": [],
+   "rel": "N",
+   "window": "",
+   "add_en": "Record clubs, members, activities, technical festivals and professional-body chapters.",
+   "add_gu": "ક્લબ, સભ્યો, પ્રવૃત્તિઓ, ટેકનિકલ ઉત્સવો અને વ્યાવસાયિક સંસ્થાના ચેપ્ટર નોંધો."
+  },
+  {
+   "code": "6.2",
+   "en": "Hackathons and ideation workshops",
+   "gu": "હેકાથોન અને વિચાર-કાર્યશાળા",
+   "old": [
+    "3.3.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "IPR and entrepreneurship workshops exist; add hackathons attended and hosted.",
+   "add_gu": "IPR અને ઉદ્યમિતા કાર્યશાળાઓ ઉપલબ્ધ છે; ભાગ લીધેલા અને યોજેલા હેકાથોન ઉમેરો."
+  },
+  {
+   "code": "6.3",
+   "en": "Cultural clubs and festivals",
+   "gu": "સાંસ્કૃતિક ક્લબ અને ઉત્સવ",
+   "old": [
+    "5.3.3",
+    "5.3.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Events and awards exist; add clubs and member counts.",
+   "add_gu": "કાર્યક્રમો અને પુરસ્કારો ઉપલબ્ધ છે; ક્લબ અને સભ્ય સંખ્યા ઉમેરો."
+  },
+  {
+   "code": "6.4",
+   "en": "Mental well-being activities",
+   "gu": "માનસિક સુખાકારી પ્રવૃત્તિઓ",
+   "old": [
+    "5.1.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Capability schemes exist; add counselling, yoga and meditation activities with participation.",
+   "add_gu": "ક્ષમતા વિકાસ યોજનાઓ ઉપલબ્ધ છે; કાઉન્સેલિંગ, યોગ અને ધ્યાન પ્રવૃત્તિઓ સહભાગિતા સાથે ઉમેરો."
+  },
+  {
+   "code": "6.5",
+   "en": "Sports clubs and activities",
+   "gu": "રમતગમત ક્લબ અને પ્રવૃત્તિઓ",
+   "old": [
+    "5.3.1",
+    "5.3.3"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Awards and events exist; add students who took part in outside state and national events.",
+   "add_gu": "પુરસ્કારો અને કાર્યક્રમો ઉપલબ્ધ છે; બહારના રાજ્ય અને રાષ્ટ્રીય કાર્યક્રમોમાં ભાગ લેનાર વિદ્યાર્થીઓ ઉમેરો."
+  },
+  {
+   "code": "6.6",
+   "en": "Community activities, including Unnat Bharat Abhiyan",
+   "gu": "સમુદાય પ્રવૃત્તિઓ (ઉન્નત ભારત અભિયાન સહિત)",
+   "old": [
+    "3.6.1",
+    "3.6.2",
+    "3.6.4"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Extension activities exist; add village adoption and the social-impact indicators NAAC lists.",
+   "add_gu": "વિસ્તરણ પ્રવૃત્તિઓ ઉપલબ્ધ છે; ગામ દત્તક અને NAAC દ્વારા જણાવેલા સામાજિક અસરના સૂચકો ઉમેરો."
+  },
+  {
+   "code": "7.1",
+   "en": "Statutory compliance and public disclosure",
+   "gu": "વૈધાનિક પાલન અને જાહેર પ્રકટીકરણ",
+   "old": [
+    "6.2.1",
+    "6.2.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Bodies and rules exist; add the website disclosure checklist: acts, statutes, committees, minutes, reports.",
+   "add_gu": "સંસ્થાઓ અને નિયમો ઉપલબ્ધ છે; વેબસાઇટ પ્રકટીકરણની યાદી ઉમેરો: અધિનિયમ, પરિનિયમ, સમિતિઓ, કાર્યવૃત્ત, અહેવાલ."
+  },
+  {
+   "code": "7.2",
+   "en": "Institutional development plan",
+   "gu": "સંસ્થાકીય વિકાસ યોજના (IDP)",
+   "old": [
+    "6.1.1",
+    "6.2.1"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same evidence: the perspective plan, its milestones and the resolutions that deploy it.",
+   "add_gu": "એ જ પુરાવા: દીર્ઘદૃષ્ટિ યોજના, તેના લક્ષ્યો અને તેને અમલમાં મૂકતા ઠરાવો."
+  },
+  {
+   "code": "7.3",
+   "en": "e-Governance",
+   "gu": "ઇ-ગવર્નન્સ",
+   "old": [
+    "6.2.3"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same areas; add ABC and NAD use and the complaint-management system.",
+   "add_gu": "એ જ ક્ષેત્રો; ABC અને NADનો ઉપયોગ અને ફરિયાદ વ્યવસ્થાપન પ્રણાલી ઉમેરો."
+  },
+  {
+   "code": "7.4",
+   "en": "Student and employee welfare",
+   "gu": "વિદ્યાર્થી અને કર્મચારી કલ્યાણ",
+   "old": [
+    "6.3.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Staff welfare exists; add student welfare measures and campus safety audits.",
+   "add_gu": "કર્મચારી કલ્યાણ ઉપલબ્ધ છે; વિદ્યાર્થી કલ્યાણનાં પગલાં અને કેમ્પસ સલામતી ઓડિટ ઉમેરો."
+  },
+  {
+   "code": "7.5",
+   "en": "Grievance mechanisms",
+   "gu": "ફરિયાદ નિવારણ તંત્ર",
+   "old": [
+    "5.1.5"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same cells: sexual harassment, ragging, grievance; add the ombudsperson.",
+   "add_gu": "એ જ સમિતિઓ: જાતીય સતામણી, રેગિંગ, ફરિયાદ; લોકપાલ (ઓમ્બુડ્સપર્સન) ઉમેરો."
+  },
+  {
+   "code": "7.6",
+   "en": "Quality assurance system",
+   "gu": "ગુણવત્તા ખાતરી તંત્ર (IQAC)",
+   "old": [
+    "6.5.1",
+    "6.5.2",
+    "6.5.3"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "IQAC, audits and rankings exist; add a rolling stakeholder satisfaction survey with an index.",
+   "add_gu": "IQAC, ઓડિટ અને રેન્કિંગ ઉપલબ્ધ છે; સતત ચાલતો હિતધારક સંતોષ સર્વે અને તેનો સૂચકાંક ઉમેરો."
+  },
+  {
+   "code": "7.7",
+   "en": "Effective leadership",
+   "gu": "અસરકારક નેતૃત્વ",
+   "old": [
+    "6.1.2"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same evidence: delegation, participative management, approval and escalation levels.",
+   "add_gu": "એ જ પુરાવા: સત્તા સોંપણી, સહભાગી વ્યવસ્થાપન, મંજૂરી અને ઉપર મોકલવાના સ્તર."
+  },
+  {
+   "code": "7.8",
+   "en": "Inter-university collaborations",
+   "gu": "આંતર-યુનિવર્સિટી સહયોગ",
+   "old": [
+    "3.7.1",
+    "3.7.2"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same records: collaborative activities and functional MoUs.",
+   "add_gu": "એ જ રેકોર્ડ: સહયોગી પ્રવૃત્તિઓ અને કાર્યરત MoU."
+  },
+  {
+   "code": "8.1",
+   "en": "Placement and employment, with median salary",
+   "gu": "પ્લેસમેન્ટ અને રોજગાર (મધ્યક પગાર સહિત)",
+   "old": [
+    "5.2.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Placement exists; add each graduate's salary to compute the median (NIRF already asks for it).",
+   "add_gu": "પ્લેસમેન્ટ ઉપલબ્ધ છે; મધ્યક ગણવા દરેક સ્નાતકનો પગાર ઉમેરો (NIRF આ પહેલેથી માંગે છે)."
+  },
+  {
+   "code": "8.2",
+   "en": "Progression to higher education",
+   "gu": "ઉચ્ચ અભ્યાસમાં પ્રગતિ",
+   "old": [
+    "5.2.3"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same count of graduates who went on to higher studies.",
+   "add_gu": "ઉચ્ચ અભ્યાસમાં ગયેલા સ્નાતકોની એ જ ગણતરી."
+  },
+  {
+   "code": "8.3",
+   "en": "Self-employment and entrepreneurship",
+   "gu": "સ્વરોજગાર અને ઉદ્યમિતા",
+   "old": [
+    "5.2.2"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Split self-employed graduates out of the old combined placement count.",
+   "add_gu": "જૂની સંયુક્ત પ્લેસમેન્ટ ગણતરીમાંથી સ્વરોજગારી સ્નાતકો અલગ કરો."
+  },
+  {
+   "code": "8.4",
+   "en": "Competitive examinations",
+   "gu": "સ્પર્ધાત્મક પરીક્ષાઓ",
+   "old": [
+    "5.2.1"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Same count over three years instead of five.",
+   "add_gu": "પાંચને બદલે ત્રણ વર્ષ માટે એ જ ગણતરી."
+  },
+  {
+   "code": "8.5",
+   "en": "Awards and recognitions",
+   "gu": "પુરસ્કાર અને સન્માન",
+   "old": [
+    "5.3.1",
+    "3.3.3"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Merge sports, cultural and innovation awards; add academic awards to students.",
+   "add_gu": "રમતગમત, સાંસ્કૃતિક અને નવીનતા પુરસ્કારો ભેગા કરો; વિદ્યાર્થીઓના શૈક્ષણિક પુરસ્કાર ઉમેરો."
+  },
+  {
+   "code": "8.6",
+   "en": "Enrolment against sanctioned intake",
+   "gu": "પ્રવેશ ગુણોત્તર (મંજૂર બેઠકો સામે)",
+   "old": [
+    "2.1.2",
+    "2.1.1"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Seats and admissions are already held for the demand ratio; divide first-year admissions by intake.",
+   "add_gu": "માંગ ગુણોત્તર માટે બેઠકો અને પ્રવેશ ઉપલબ્ધ છે; પ્રથમ વર્ષના પ્રવેશને મંજૂર બેઠકોથી ભાગો."
+  },
+  {
+   "code": "8.7",
+   "en": "Graduation rate",
+   "gu": "નિર્ધારિત સમયમાં સ્નાતક થવાનો દર",
+   "old": [
+    "2.6.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Pass percentages exist; the rate needs each admitted batch tracked to completion.",
+   "add_gu": "પાસ ટકાવારી ઉપલબ્ધ છે; દર માટે દરેક પ્રવેશ બેચને પૂર્ણતા સુધી ટ્રેક કરવી પડે."
+  },
+  {
+   "code": "8.8",
+   "en": "Student and alumni learning experience survey",
+   "gu": "વિદ્યાર્થી/પૂર્વવિદ્યાર્થી અધ્યયન અનુભવ સર્વે",
+   "old": [
+    "1.4.1"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Curriculum feedback exists; the survey itself must be run (NAAC is expected to run it online).",
+   "add_gu": "અભ્યાસક્રમ પ્રતિભાવ ઉપલબ્ધ છે; સર્વે નવેસરથી કરવો પડશે (NAAC તે ઓનલાઇન કરે તેવી અપેક્ષા છે)."
+  },
+  {
+   "code": "9.1",
+   "en": "External research grants",
+   "gu": "બાહ્ય સંશોધન અનુદાન",
+   "old": [
+    "3.2.1",
+    "3.2.2",
+    "3.2.3"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Same grants; express per teacher over three years.",
+   "add_gu": "એ જ અનુદાન; ત્રણ વર્ષ માટે અધ્યાપક દીઠ દર્શાવો."
+  },
+  {
+   "code": "9.2",
+   "en": "Research publications (weighted)",
+   "gu": "સંશોધન પ્રકાશનો (ભારાંકિત)",
+   "old": [
+    "3.4.5",
+    "3.4.6"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same paper lists; apply NAAC's weighting once it is final, and add books and chapters.",
+   "add_gu": "એ જ પેપર યાદી; NAACનું ભારાંકન અંતિમ થાય ત્યારે લાગુ કરો, અને પુસ્તકો-પ્રકરણો ઉમેરો."
+  },
+  {
+   "code": "9.3",
+   "en": "Research quality (h-index, citations)",
+   "gu": "સંશોધન ગુણવત્તા (h-index, સંદર્ભ)",
+   "old": [
+    "3.4.7",
+    "3.4.8",
+    "3.4.9"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same bibliometrics from Scopus and Web of Science.",
+   "add_gu": "Scopus અને Web of Scienceમાંથી એ જ બિબ્લિયોમેટ્રિક્સ."
+  },
+  {
+   "code": "9.4",
+   "en": "Ph.D.s awarded per teacher",
+   "gu": "અધ્યાપક દીઠ એનાયત PhD",
+   "old": [
+    "3.4.4"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Count Ph.D.s only and divide by full-time teachers, over three years.",
+   "add_gu": "ફક્ત PhD ગણો અને ત્રણ વર્ષ માટે પૂર્ણકાલીન અધ્યાપકોથી ભાગો."
+  },
+  {
+   "code": "9.5",
+   "en": "Research fellowships (JRF, SRF)",
+   "gu": "સંશોધન ફેલોશિપ (JRF/SRF)",
+   "old": [
+    "3.1.4"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Same fellows list over three years.",
+   "add_gu": "ત્રણ વર્ષ માટે એ જ ફેલો યાદી."
+  },
+  {
+   "code": "9.6",
+   "en": "Intellectual property",
+   "gu": "બૌદ્ધિક સંપદા (પેટન્ટ, કોપીરાઇટ, ટ્રેડમાર્ક)",
+   "old": [
+    "3.4.3"
+   ],
+   "rel": "D",
+   "window": "3 years",
+   "add_en": "Count granted items only; add trademarks.",
+   "add_gu": "ફક્ત મંજૂર થયેલ ગણો; ટ્રેડમાર્ક ઉમેરો."
+  },
+  {
+   "code": "9.7",
+   "en": "Research collaboration",
+   "gu": "સંશોધન સહયોગ",
+   "old": [
+    "3.7.1"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same collaborative research and exchange records.",
+   "add_gu": "સહયોગી સંશોધન અને આદાનપ્રદાનના એ જ રેકોર્ડ."
+  },
+  {
+   "code": "9.8",
+   "en": "Student start-ups incubated",
+   "gu": "વિદ્યાર્થી સ્ટાર્ટઅપ",
+   "old": [
+    "3.3.4"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same start-up list; mark which were student start-ups and which came through a TBI.",
+   "add_gu": "એ જ સ્ટાર્ટઅપ યાદી; કયા વિદ્યાર્થીઓના છે અને કયા TBI મારફતે આવ્યા તે દર્શાવો."
+  },
+  {
+   "code": "10.1",
+   "en": "Community camps (NSS, NCC)",
+   "gu": "સમુદાય શિબિર (NSS/NCC)",
+   "old": [
+    "3.6.1",
+    "3.6.2"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same camps and student participation.",
+   "add_gu": "એ જ શિબિરો અને વિદ્યાર્થી સહભાગિતા."
+  },
+  {
+   "code": "10.2",
+   "en": "Waste and water management",
+   "gu": "કચરો અને પાણી વ્યવસ્થાપન",
+   "old": [
+    "7.1.3",
+    "7.1.4"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same facilities and evidence.",
+   "add_gu": "એ જ સુવિધાઓ અને પુરાવા."
+  },
+  {
+   "code": "10.3",
+   "en": "Progress towards net zero",
+   "gu": "નેટ-ઝીરો તરફ પ્રગતિ",
+   "old": [
+    "7.1.2"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same energy measures; add generation and saving figures if available.",
+   "add_gu": "એ જ ઊર્જા પગલાં; ઉત્પાદન અને બચતના આંકડા હોય તો ઉમેરો."
+  },
+  {
+   "code": "10.4",
+   "en": "Green audits and initiatives",
+   "gu": "હરિત ઓડિટ અને પહેલ",
+   "old": [
+    "7.1.6",
+    "7.1.5"
+   ],
+   "rel": "D",
+   "window": "",
+   "add_en": "Same audits; add carbon sequestration and water budgeting if measured.",
+   "add_gu": "એ જ ઓડિટ; કાર્બન શોષણ અને પાણીનું બજેટ માપ્યું હોય તો ઉમેરો."
+  },
+  {
+   "code": "10.5",
+   "en": "Collaborations with industry and NGOs",
+   "gu": "ઉદ્યોગ/NGO સાથે સહયોગ",
+   "old": [
+    "3.6.4",
+    "3.7.2"
+   ],
+   "rel": "P",
+   "window": "",
+   "add_en": "Social responsibility activities exist; add NSS and NCC units and CSR partnerships.",
+   "add_gu": "સામાજિક જવાબદારી પ્રવૃત્તિઓ ઉપલબ્ધ છે; NSS, NCC એકમો અને CSR ભાગીદારી ઉમેરો."
+  }
+ ],
+ "totals": {
+  "D": 36,
+  "P": 27,
+  "N": 5
+ },
+ "old_unused": [
+  "1.2.3",
+  "1.3.1",
+  "1.3.2",
+  "1.3.3",
+  "2.1.3",
+  "2.3.2",
+  "2.3.4",
+  "2.4.2",
+  "2.4.3",
+  "2.4.5",
+  "2.5.1",
+  "2.5.5",
+  "3.1.1",
+  "3.1.2",
+  "3.1.6",
+  "3.4.2",
+  "3.5.1",
+  "3.6.3",
+  "4.2.1",
+  "4.2.2",
+  "4.2.3",
+  "4.2.4",
+  "4.3.1",
+  "4.3.5",
+  "4.5.2",
+  "5.1.3",
+  "5.1.4",
+  "5.3.2",
+  "5.4.1",
+  "6.3.2",
+  "6.3.3",
+  "6.3.5",
+  "7.1.1",
+  "7.1.8",
+  "7.1.9",
+  "7.1.10",
+  "7.1.11",
+  "7.2.1",
+  "7.3.1"
+ ]
+}

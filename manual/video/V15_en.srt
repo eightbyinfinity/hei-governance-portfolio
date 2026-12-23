@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:11,266
+Enter as Head, Institutional Effectiveness, the data-custodian desk.
+
+2
+00:00:11,266 --> 00:00:21,600
+Open Compliance, Data protection, then Requests and breaches.
+
+3
+00:00:21,600 --> 00:00:33,000
+Read What the law asks: a detailed breach report reaches the Board within 72 hours.
+
+4
+00:00:33,000 --> 00:00:42,266
+Select Add to personal data breach log to record a breach the day it is found.
+
+5
+00:00:42,266 --> 00:00:51,900
+Enter the breach, the date detected, records affected and the system, then save.
+
+6
+00:00:51,900 --> 00:00:59,566
+The overview now states the date the Board's 72-hour report is due.
+
+7
+00:00:59,566 --> 00:01:09,533
+Select the breach to read its details and the status moves allowed.
+
+8
+00:01:09,533 --> 00:01:19,466
+Select Mark as contained once the exposure is stopped.
+
+9
+00:01:19,466 --> 00:01:26,600
+Select Add to data principal requests to log a request with its reply date.
+
+10
+00:01:26,600 --> 00:01:36,200
+Choose Erasure and Alumni, set Received on and a three-day Respond by, then save.
+
+11
+00:01:36,200 --> 00:01:45,100
+Filter Register to requests: each row carries its own reply clock.
+
+12
+00:01:45,100 --> 00:01:53,766
+Open Consent: the privacy notice in force and consents by purpose.
+
+13
+00:01:53,766 --> 00:02:02,566
+Select Publish a new version: the console drafts the plain-language notice.
+
+14
+00:02:02,566 --> 00:02:11,333
+After DPO and legal review, publish; the ledger keeps the notice's fingerprint.
+
+15
+00:02:11,333 --> 00:02:22,966
+Read What the law asks: verified parental consent for anyone under 18.
+
+16
+00:02:22,966 --> 00:02:32,900
+Open Retention: records flagged for erasure, each with Erase or Hold.
+
+17
+00:02:32,900 --> 00:02:44,666
+Open Retention schedule: degrees are kept permanently, contact details are not.
+
+18
+00:02:44,666 --> 00:02:56,366
+Open Data custody, Access and DPDP: who may read, change and approve what.
+
+19
+00:02:56,366 --> 00:03:06,300
+Open Roles to compare reading, approving and student-record rights by role.
+
+20
+00:03:06,300 --> 00:03:14,533
+Open Erasure due: personal data past its retention period, in one list.
+
+21
+00:03:14,533 --> 00:03:24,700
+Open Refused two-key attempts: every refused attempt to act as both keys.

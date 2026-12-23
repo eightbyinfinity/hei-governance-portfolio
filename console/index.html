@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statutory Executive Console, live demonstration</title>
+<meta name="claude:search" content="A live, working demonstration of the Statutory Executive Console, a university administration system for councils, accreditation, returns, students and data custody. Its own server code runs inside the browser on sample records, so a visitor can sign in by role, open every screen and try real actions. It resembles an enterprise ERP or governance dashboard.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="design/components.css">
+<style>
+#boot{position:fixed;inset:0;z-index:2000;background:var(--bg,#F1F3F5);color:var(--ink,#0F172A);overflow:auto;font-family:"IBM Plex Sans",system-ui,sans-serif;transition:opacity .35s}
+#boot.gone{opacity:0}
+.bw{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;max-width:1120px;margin:0 auto;padding:48px 32px}
+@media(max-width:880px){.bw{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 18px}}
+.bi .mark{width:44px;height:44px}
+.bi .inst{margin:20px 0 4px;color:var(--muted,#3F4B5A);font-size:15px}
+.bi h1{font-size:40px;line-height:1.08;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+.bi .lead{font-size:17px;line-height:1.55;margin:0 0 26px;max-width:52ch;color:var(--ink)}
+.bi ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
+.bi li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.5}
+.bi li b{display:block;font-weight:600}
+.bi li span{color:var(--muted)}
+.bi li svg{width:22px;height:22px;color:var(--seal,#4A3AA8);margin-top:2px}
+.bi .by{font-size:14px;color:var(--muted);border-top:1px solid var(--rule,#DDE2E5);padding-top:16px;margin:0}
+.card{background:var(--surface,#fff);border:1px solid var(--edge,#E2E8F0);border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.10);padding:28px}
+.card h2{font-size:20px;margin:0 0 6px;font-weight:600}
+.card .hint{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.steps .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--control,#6B7785);margin-top:2px;box-sizing:border-box}
+.steps li[data-state=run] .dot{border-color:var(--seal);border-top-color:transparent;animation:spin 0.9s linear infinite}
+.steps li[data-state=done] .dot{background:var(--ok,#064E3B);border-color:var(--ok)}
+.steps li[data-state=wait]{color:var(--muted)}
+.steps .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{height:6px;border-radius:3px;background:var(--rule-soft,#ECEFF2);overflow:hidden}
+#boot-bar{height:100%;width:4%;background:var(--seal);transition:width .5s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.roles button,.go{font:inherit;font-size:15px;text-align:left;border:1px solid var(--control);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.roles button:hover,.go:hover{background:var(--hover,#F7F9FB)}
+.go.primary{display:block;width:100%;background:var(--primary,#5B4BC4);border-color:var(--primary);color:var(--on-primary,#fff);padding:14px 16px}
+.go.primary:hover{filter:brightness(1.07);background:var(--primary)}
+.go.primary small{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.go.tour{display:block;width:100%;margin-top:10px}
+.linkish{background:none;border:0;padding:6px 0;color:var(--seal);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px}
+.fine{font-size:13px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+#enter-error{color:var(--bad,#7F1D1D);font-size:14px;margin:8px 0 0}
+#boot :focus-visible,#dv :focus-visible,#about :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.shots img{width:100%;border:1px solid var(--edge);border-radius:8px}
+/* the reader for generated files */
+#dv,#about{position:fixed;inset:0;z-index:3000;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:24px}
+#dv[hidden],#about[hidden],#boot[hidden]{display:none}
+.dvbox{background:var(--raised,#fff);color:var(--ink);border-radius:14px;width:min(1000px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,23,42,.3);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.dvhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--rule)}
+.dvhead h2{font-size:18px;margin:0;font-weight:600}
+#dv-meta{font-size:13px;color:var(--muted);margin:4px 0 0}
+.dvhead .acts{display:flex;gap:8px;flex:none}
+.dvhead button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer}
+#dv-body{padding:16px 20px;overflow:auto}
+.dv-frame{width:100%;height:68vh;border:1px solid var(--edge);border-radius:8px;background:#fff}
+.dv-page{display:block;margin:0 auto 14px;box-shadow:0 2px 10px rgba(15,23,42,.15);background:#fff}
+.dv-pdfhost{overflow:auto;max-height:70vh;padding:8px;background:var(--well,#F8FAFC)}
+.dv-pre{white-space:pre-wrap;font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace;margin:0}
+.dv-scroll{overflow:auto;max-height:60vh;border:1px solid var(--edge);border-radius:8px}
+.dv-table{border-collapse:collapse;font-size:13px;width:100%}
+.dv-table th,.dv-table td{border-bottom:1px solid var(--rule-soft);padding:6px 10px;text-align:left;vertical-align:top}
+.dv-table th{position:sticky;top:0;background:var(--well);font-weight:600}
+.dv-h{font-size:15px;margin:14px 0 8px}
+.dv-note{font-size:14px;color:var(--muted)}
+.dv-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule-soft);padding-top:10px;margin:16px 0 0}
+.dv-img{max-width:100%}
+.dv-try{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);cursor:pointer;margin:0 0 12px}
+.dv-pulse{box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 35%,transparent)}
+#dv-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:3100;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font:14px "IBM Plex Sans",system-ui,sans-serif}
+#about-pill{position:fixed;right:16px;bottom:16px;z-index:1500;font:500 13px "IBM Plex Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--edge-strong,#CBD5E1);background:var(--surface);color:var(--ink);padding:8px 14px;min-height:36px;box-shadow:0 6px 18px rgba(15,23,42,.12);cursor:pointer}
+.ab{background:var(--raised,#fff);color:var(--ink);border-radius:14px;width:min(620px,100%);padding:24px;font-family:"IBM Plex Sans",system-ui,sans-serif;max-height:calc(100vh - 48px);overflow:auto}
+.ab h2{margin:0 0 8px;font-size:20px;font-weight:600}
+.ab p,.ab li{font-size:15px;line-height:1.55}
+.ab ul{padding-left:20px}
+.ab .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ab .row button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer}
+.ab .row button.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" hidden></div>
+
+<div id="boot" role="main">
+  <div class="bw">
+    <section class="bi" aria-labelledby="boot-title">
+      <img class="mark" src="assets/mark.svg" alt="">
+      <p class="inst">Bhartiya University, a demonstration institution</p>
+      <h1 id="boot-title">Statutory Executive Console</h1>
+      <p class="lead">A working university administration system: councils, accreditation, statutory returns, students, records and data custody, with every figure traced to its source.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><div><b>The real console, not a recording</b><span>Its own server code starts inside this browser tab. Every screen, number and button works on sample records.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Nothing is installed, nothing is kept</b><span>No sign-up. Changes you make stay in this tab and disappear when you close it.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 5.5a3 3 0 010 5.6M18.5 19c-.3-1.8-1-3.2-2-4.2"/></svg><div><b>See it from any desk</b><span>Enter as Head, Institutional Effectiveness &amp; Digital Governance (shown in the prototype as Chief AI Officer), the Registrar, the Vice-Chancellor, the IQAC Director or the auditor, and each sees its own work.</span></div></li>
+      </ul>
+      <p class="by">Conceived and designed by Ankit Prajapati, Ahmedabad. Version 14.4, December 2026. <a href="../index.html">Back to the portfolio</a></p>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div id="progress">
+        <h2>Starting the console</h2>
+        <p class="hint">The first start downloads Python for the browser and takes about 10 to 25 seconds.</p>
+        <ol class="steps">
+          <li data-step="1" data-state="run"><span class="dot" aria-hidden="true"></span><span>Downloading Python<span class="sub">Python 3.14 for the browser</span></span></li>
+          <li data-step="2" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Loading the web framework<span class="sub">FastAPI, Starlette, Pydantic and openpyxl</span></span></li>
+          <li data-step="3" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Loading the console<span class="sub">Its server code and seed data</span></span></li>
+          <li data-step="4" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Opening the university<span class="sub">Sample councils, students, metrics and a signed ledger</span></span></li>
+        </ol>
+        <div class="track" aria-hidden="true"><div id="boot-bar"></div></div>
+        <div class="meta"><span>Runs entirely in this tab</span><span id="boot-clock">0 s</span></div>
+      </div>
+
+      <div id="enter" hidden>
+        <h2>The console is running</h2>
+        <p class="hint">Choose a desk to enter. To change desk later, select the Demonstration label at the top left of the console.</p>
+        <button class="go primary" type="button" data-role="caio">Enter as Head, Institutional Effectiveness &amp; Digital Governance<small>Prototype desk label: Chief AI Officer — the data-custodian post that sees every office, corresponding to the office proposed in the application</small></button>
+        <button class="go tour" type="button" data-role="caio" data-go="#/portfolio">Take the ten-minute walkthrough</button>
+        <div class="roles" role="group" aria-label="Other desks">
+          <button type="button" data-role="registrar">Registrar</button>
+          <button type="button" data-role="chair">Vice-Chancellor</button>
+          <button type="button" data-role="iqac">Director, IQAC</button>
+          <button type="button" data-role="auditor">Statutory auditor</button>
+        </div>
+        <button class="linkish" type="button" id="enter-signin">Show the console's own sign-in page instead</button>
+        <p id="enter-error" role="alert"></p>
+        <p class="fine">The sample institution is a health-sciences university built from published NAAC Self Study Report records; councils, people, students and tasks are sample records. The framework files and registers change per institution; for a host university they would be the university manual, NBA for engineering and AICTE norms. AI drafting is off, so the console drafts with its built-in templates.</p>
+      </div>
+
+      <div id="fail" hidden>
+        <h2>The live console could not start here</h2>
+        <p class="hint">This browser or network stopped it: <span id="fail-reason"></span>. A recent Chrome, Edge, Safari or Firefox on an open network runs it. These are screens from the same console.</p>
+        <div class="shots">
+          <img src="shots/home.jpg" alt="Home: what needs a decision, schools at a glance">
+          <img src="shots/brief.jpg" alt="Executive brief with multi-year trends">
+          <img src="shots/quality.jpg" alt="Accreditation readiness by school and criterion">
+          <img src="shots/councils.jpg" alt="Council sittings from notice to gazette">
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="dv" hidden role="dialog" aria-modal="true" aria-labelledby="dv-title">
+  <div class="dvbox">
+    <div class="dvhead">
+      <div><h2 id="dv-title">File</h2><p id="dv-meta"></p></div>
+      <div class="acts"><button type="button" id="dv-copy" hidden>Copy</button><button type="button" id="dv-close">Close</button></div>
+    </div>
+    <div id="dv-body"></div>
+  </div>
+</div>
+<div id="dv-toast" hidden role="status">Printing is switched off in this online demonstration.</div>
+
+<div id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+  <div class="ab">
+    <h2 id="about-title">About this demonstration</h2>
+    <p>This is the Statutory Executive Console, version 14.4, running its own server code inside your browser on sample records of a demonstration institution.</p>
+    <ul>
+      <li>Every action works and is written to the console's signed, hash-chained ledger, in this tab only.</li>
+      <li>Closing or reloading the tab starts again with fresh records.</li>
+      <li>Files the console generates open in a reader here, since a hosted page cannot save downloads.</li>
+      <li>The installed console runs on the university's own computer or campus network, with no cloud service.</li>
+    </ul>
+    <p>Conceived and designed by Ankit Prajapati. <a href="../dossier/index.html">Read the Leadership Readiness Dossier</a></p>
+    <div class="row">
+      <button type="button" class="primary" id="about-tour">Open the walkthrough</button>
+      <button type="button" id="about-switch">Enter as another desk</button>
+      <button type="button" id="about-restart">Start again with fresh records</button>
+      <button type="button" id="about-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>window.__DEMO = {"base": "runtime/", "packages": ["runtime/fastapi-0.136.1-py3-none-any.whl", "runtime/starlette-1.0.0-py3-none-any.whl", "runtime/pydantic-2.14.4-py3-none-any.whl", "runtime/pydantic_core-2.50.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl", "runtime/anyio-4.13.0-py3-none-any.whl", "runtime/sniffio-1.3.1-py3-none-any.whl", "runtime/typing_extensions-4.16.0-py3-none-any.whl", "runtime/annotated_types-0.7.0-py3-none-any.whl", "runtime/typing_inspection-0.4.5-py3-none-any.whl", "runtime/idna-3.11-py3-none-any.whl", "runtime/annotated_doc-0.0.7-py3-none-any.whl", "runtime/python_multipart-0.0.34-py3-none-any.whl", "runtime/openpyxl-3.1.5-py2.py3-none-any.whl", "runtime/et_xmlfile-2.0.0-py3-none-any.whl", "runtime/segno-1.6.6-py3-none-any.whl"], "later": ["runtime/pypdf-7.3.1-py3-none-any.whl"], "pdfjs": "runtime/"};</script>
+<script src="runtime/pyodide.js"></script>
+<script src="shim.js"></script>
+</body>
+</html>

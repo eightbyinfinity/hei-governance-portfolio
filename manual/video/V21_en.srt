@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:15,133
+Enter the console as the Head, Institutional Effectiveness and Digital Governance.
+
+2
+00:00:15,133 --> 00:00:30,200
+Faculty › Faculties: the constituent faculties, read from the institution settings.
+
+3
+00:00:30,200 --> 00:00:43,400
+Open the Faculty of Technology page: programmes, seats, posts and events.
+
+4
+00:00:43,400 --> 00:00:56,300
+Records for this faculty: every register, filtered to one school.
+
+5
+00:00:56,300 --> 00:01:06,166
+The Faculty of Management page reads from the same registers.
+
+6
+00:01:06,166 --> 00:01:14,666
+My desk › Organisation: seniority and reporting lines as the University sets them.
+
+7
+00:01:14,666 --> 00:01:23,566
+Faculties: each Dean with the Academic Administrator and Coordinators below.
+
+8
+00:01:23,566 --> 00:01:33,900
+Open the Academic Administrator, Faculty of Technology.
+
+9
+00:01:33,900 --> 00:01:43,000
+Select Assign a task to this post. The form opens with the post already chosen.
+
+10
+00:01:43,000 --> 00:01:54,066
+Say what is to be done, and what a good result looks like.
+
+11
+00:01:54,066 --> 00:02:05,133
+Choose a due date: In 48 hours.
+
+12
+00:02:05,133 --> 00:02:17,366
+Set the priority to High.
+
+13
+00:02:17,366 --> 00:02:27,666
+Tick the countersignature box: this return will be filed with a regulator.
+
+14
+00:02:27,666 --> 00:02:40,200
+How it will travel: who does it, who verifies, who is told, who closes it.
+
+15
+00:02:40,200 --> 00:02:51,066
+Select Assign the task. The assignment is signed into the ledger.
+
+16
+00:02:51,066 --> 00:03:04,666
+My desk › Tasks › My team: open and overdue work by unit.
+
+17
+00:03:04,666 --> 00:03:15,000
+Filter States to Overdue: the bottlenecks that need a word from above.
+
+18
+00:03:15,000 --> 00:03:27,366
+My desk › Tasks › All tasks: every post, every state.
+
+19
+00:03:27,366 --> 00:03:31,933
+Search for the task just assigned.
+
+20
+00:03:31,933 --> 00:03:43,400
+Its reporting line: each post is stamped as it verifies, ending in the seal.

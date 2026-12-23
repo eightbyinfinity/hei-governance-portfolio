@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:08,800
+Enter as Head, Institutional Effectiveness, the data-custodian desk.
+
+2
+00:00:08,800 --> 00:00:18,867
+Open Data custody, Data hub: health score, rules fired and minor-data leaks.
+
+3
+00:00:18,867 --> 00:00:25,634
+Rules that fired are listed worst first; each opens with its records.
+
+4
+00:00:25,634 --> 00:00:34,634
+Open Catalogue: all 18 datasets with steward, source, cadence and completeness.
+
+5
+00:00:34,634 --> 00:00:43,500
+Filter Personal data to Holds personal data: the DPDP-sensitive datasets.
+
+6
+00:00:43,500 --> 00:00:54,400
+Select Consent records to read its checks: what a complete row must have.
+
+7
+00:00:54,400 --> 00:01:03,434
+Select Mark as verified; your name and the time go into the ledger.
+
+8
+00:01:03,434 --> 00:01:13,900
+Open Quality by school: every dataset scored for every school.
+
+9
+00:01:13,900 --> 00:01:23,300
+In the ribbon, choose Faculty of Technology to read its completeness.
+
+10
+00:01:23,300 --> 00:01:31,134
+Switch to Faculty of Management to compare the two schools.
+
+11
+00:01:31,134 --> 00:01:37,400
+Return to Whole university before keeping a snapshot.
+
+12
+00:01:37,400 --> 00:01:46,734
+Select Keep a snapshot to fix this year's scores with a ledger entry.
+
+13
+00:01:46,734 --> 00:01:58,434
+Open Snapshots to compare each kept year, dataset by dataset.
+
+14
+00:01:58,434 --> 00:02:08,400
+Open Anomaly rules: twelve checks run on every visit.
+
+15
+00:02:08,400 --> 00:02:21,067
+Open the minor-data rule: it must always be empty.
+
+16
+00:02:21,067 --> 00:02:33,134
+Open Research records entered twice: duplicates counted twice in NAAC and NIRF.
+
+17
+00:02:33,134 --> 00:02:44,234
+Open the steward rule: a dataset without a steward is verified by no one.
+
+18
+00:02:44,234 --> 00:02:53,267
+Set States to Fired to keep only the rules that need action today.
+
+19
+00:02:53,267 --> 00:03:03,400
+Open AI drafts: every AI or template draft an officer decided on.
+
+20
+00:03:03,400 --> 00:03:12,600
+Set Outcomes to Waiting for review: no draft is used until an officer approves it.
+
+21
+00:03:12,600 --> 00:03:24,234
+The overview shows what left the campus and how many details were redacted.

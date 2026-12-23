@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:12,700
+Enter the console as Director, IQAC to prepare the annual AQAR.
+
+2
+00:00:12,700 --> 00:00:24,266
+Open Quality and accreditation, then select NAAC for Annual AQAR.
+
+3
+00:00:24,266 --> 00:00:36,200
+Check the AQAR year selector and completeness table across criteria.
+
+4
+00:00:36,200 --> 00:00:47,366
+Filter to Criterion 7, where Quality Assurance holds direct AQAR items.
+
+5
+00:00:47,366 --> 00:00:58,400
+Select metric 7.1.2 in Criterion 7 to set the option and proof.
+
+6
+00:00:58,400 --> 00:01:09,066
+Choose the NAAC option that applies and attach the supporting proof.
+
+7
+00:01:09,066 --> 00:01:20,700
+Select Save the value; its SHA-256 fingerprint is stored cleanly.
+
+8
+00:01:20,700 --> 00:01:31,700
+Open qualitative metric 7.1.1 to complete a written response.
+
+9
+00:01:31,700 --> 00:01:41,466
+Select Documented and active to set the annual qualitative status.
+
+10
+00:01:41,466 --> 00:01:49,300
+Write the response for the year and attach the supporting proof.
+
+11
+00:01:49,300 --> 00:01:59,800
+Save the text; the AQAR status pill updates immediately.
+
+12
+00:01:59,800 --> 00:02:12,233
+Return to Overview to export the draft AQAR in CSV or JSON.
+
+13
+00:02:12,233 --> 00:02:24,266
+Switch to Evidence dossier to compile the sealed accreditation pack.
+
+14
+00:02:24,266 --> 00:02:35,366
+Inspect the year-by-year Extended Profile table and computed ratio.
+
+15
+00:02:35,366 --> 00:02:44,666
+Scroll down to verify Council proceedings and the Ledger seal.
+
+16
+00:02:44,666 --> 00:02:58,833
+Choose Print, CSV, JSON, or Dossier ZIP to download the complete pack.
+
+17
+00:02:58,833 --> 00:03:11,066
+Download CSV or Dossier ZIP to hand the verified evidence set to auditors.

@@ -1,0 +1,83 @@
+1
+00:00:00,000 --> 00:00:13,233
+Enter as Head, Institutional Effectiveness, the data-custodian desk.
+
+2
+00:00:13,233 --> 00:00:21,600
+Open Student records for the Faculty of Technology.
+
+3
+00:00:21,600 --> 00:00:33,400
+Read What the gates do: consent, attendance and APAAR each hold a record back.
+
+4
+00:00:33,400 --> 00:00:42,466
+Select Add a student to enrol an incoming B.Tech student.
+
+5
+00:00:42,466 --> 00:00:53,800
+Enter the enrolment number, programme and date of birth, then add the student.
+
+6
+00:00:53,800 --> 00:01:01,633
+Set Show to Under 18 to list every minor in the school.
+
+7
+00:01:01,633 --> 00:01:09,800
+Select the student: Under 18, parental consent needed, and the record is held.
+
+8
+00:01:09,800 --> 00:01:22,400
+Open Courses and credits: attendance, marks and credits are not read yet.
+
+9
+00:01:22,400 --> 00:01:31,466
+Return to Record and consent to close the gate properly.
+
+10
+00:01:31,466 --> 00:01:39,233
+Select Record a parent's consent; only a parent's consent counts for a minor.
+
+11
+00:01:39,233 --> 00:01:49,266
+Name the parent, choose DigiLocker verification, and record the consent.
+
+12
+00:01:49,266 --> 00:01:57,600
+Filter Show to Under 18 again to reopen the student.
+
+13
+00:01:57,600 --> 00:02:05,300
+The chip now reads Under 18, parent consented; the record can be processed.
+
+14
+00:02:05,300 --> 00:02:15,300
+Under APAAR ID, select Record it: without it, no credit reaches ABC.
+
+15
+00:02:15,300 --> 00:02:22,266
+Enter the 12-digit APAAR ID and save; the ledger keeps only its last four digits.
+
+16
+00:02:22,266 --> 00:02:33,033
+Open Credits and ABC: earned credits, credits in ABC, and terms waiting.
+
+17
+00:02:33,033 --> 00:02:41,000
+Set Kinds to Waiting to be sent to list terms not yet in a batch.
+
+18
+00:02:41,000 --> 00:02:50,666
+Select a waiting term and Prepare a batch for the Academic Bank of Credits.
+
+19
+00:02:50,666 --> 00:02:59,000
+Set Kinds to Prepared to find the new batch.
+
+20
+00:02:59,000 --> 00:03:09,366
+Open the batch, then Left out: every excluded student with the reason.
+
+21
+00:03:09,366 --> 00:03:21,066
+Record the upload: the officer who prepared the batch cannot confirm it.

@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:12,267
+Enter the console as the Data Custodian (Chief AI Officer desk).
+
+2
+00:00:12,267 --> 00:00:24,600
+Open Quality and accreditation and select Crosswalk to inspect shared figures.
+
+3
+00:00:24,600 --> 00:00:36,334
+Select Programmes offered to inspect its values and linked returns.
+
+4
+00:00:36,334 --> 00:00:46,434
+Enter the updated count for 2024-25 with a formal audit reason.
+
+5
+00:00:46,434 --> 00:00:57,867
+Select Correct this figure; AISHE, NAAC, and NIRF update together.
+
+6
+00:00:57,867 --> 00:01:09,067
+Open Data custody and select Lineage to trace end-to-end provenance.
+
+7
+00:01:09,067 --> 00:01:19,800
+Select Students enrolled to view its source-to-return flow graph.
+
+8
+00:01:19,800 --> 00:01:30,200
+Open Year by year to spot any disagreement between campus sources.
+
+9
+00:01:30,200 --> 00:01:40,034
+Open Fields to list every statutory return cell reading this single number.
+
+10
+00:01:40,034 --> 00:01:53,667
+Select Full-time teachers to trace faculty strength across 4 statutory uses.
+
+11
+00:01:53,667 --> 00:02:04,434
+Open Anomaly rules to run automatic integrity checks across campus data.
+
+12
+00:02:04,434 --> 00:02:15,867
+Inspect flagged duplicate records and jump straight to where they are fixed.
