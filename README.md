@@ -1,10 +1,10 @@
-# Ankit Prajapati, application portfolio
+# Ankit Prajapati — Higher Education Leadership & Governance Portfolio
 
-Static site for GitHub Pages (`https://eightbyinfinity.github.io/ankit-prajapati/`):
+Static site for GitHub Pages (`https://eightbyinfinity.github.io/hei-governance-portfolio/`):
 
-- `index.html`: portfolio landing page.
-- `console/`: Statutory Executive Console 14.4 (runs locally in browser, sample records only).
-- `dossier/`: Leadership Readiness Dossier (25 chapters).
-- `manual/`: Volume 2 public Operating Manual (Parts A-G + Appendices A-E, English & Gujarati) with `fonts/`, `shots/` (32 screenshots), and `video/` (V1-V24 walkthroughs, MP4 + SRT, EN and GU). Part H is excluded.
+- `index.html`: Executive portfolio gateway with interactive screen gallery and 3-track reviewer guide.
+- `console/`: Statutory Executive Console v14.4 (runs locally in browser via Pyodide WASM on published Cycle 1 and sample records only).
+- `dossier/`: Leadership Readiness Dossier (25 chapters, 14 figures, dated fact register).
+- `manual/`: Institutional Governance Visual Manual (145 pp. · 407 steps · English & Gujarati) with `fonts/`, `shots/` (32 screenshots), and `video/` (24 workflows · 40 narrated MP4 + SRT walkthroughs, EN and GU).
 
 All pages carry `noindex`.
