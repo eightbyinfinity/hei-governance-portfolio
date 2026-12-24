@@ -11,7 +11,7 @@ import { bridgePanel, shieldPanel } from "./shield.js";
 const SHORT = { 1: "Curricular aspects", 2: "Teaching and evaluation", 3: "Research and extension", 4: "Infrastructure", 5: "Student support",
   6: "Governance", 7: "Values and practices" };
 
-const BANDS = [[3.51, "A++"], [3.26, "A+"], [3.01, "A"], [2.76, "B++"], [2.51, "B+"], [2.01, "B"], [1.51, "C"], [0, "D"]];
+const BANDS = [[3.76, "A++"], [3.51, "A+"], [3.01, "A"], [2.76, "B++"], [2.51, "B+"], [2.01, "B"], [1.51, "C"], [0, "D"]];
 
 export async function briefView(ctx) {
   const [b, warns, acts, contra, bridge] = await Promise.all([api("/api/brief"), api("/api/warnings"), api("/api/projection/top-actions").catch(() => ({ naac: [], nirf: [] })),

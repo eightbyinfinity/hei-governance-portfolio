@@ -451,7 +451,7 @@ export async function projectionTab(ctx) {
         } }, "Apply"));
       })());
     return h("div", { class: "stack-lg" }, actions, movesHost, naacHead, nirf, figWhatIf, metricTable,
-      h("p", { class: "small muted" }, "Both are planning estimates showing their method and inputs: NAAC uses Cycle-1 formulas, while NIRF figures are directional sensitivity proxies only (official NIRF normalization scales non-linearly against each year's participating cohort). Neither promises a grade or rank."));
+      h("p", { class: "small muted" }, "Both are planning estimates: they show their method and every input, and neither promises a grade or a rank."));
   }
   const movesHost = h("div", {});
   api("/api/projection/top-actions").then((t) => movesHost.replaceChildren(movesPanel(t))).catch(() => {});
@@ -510,7 +510,7 @@ function scenarioPanel(base) {
   go();
   return h("section", { class: "panel scenario" },
     h("div", { class: "panel-head" }, h("div", {}, h("h2", {}, t("Scenario: what a decision would change")),
-      h("p", {}, `Move a slider; computed parts recalculate from ${F} full-time teachers and ${N} students (${year}). NIRF marks shown here are directional effort sensitivities only (official NIRF parameters scale non-linearly against cohort peers); nothing is stored.`))),
+      h("p", {}, `Move a slider; the computed parts are worked out again from ${F} full-time teachers and ${N} students (${year}). A projection, not a promise of a rank or grade; nothing is stored.`))),
     h("div", { class: "scn-grid" }, h("div", { class: "stack" }, hire.el, phd.el, qgp.el), out));
 }
 

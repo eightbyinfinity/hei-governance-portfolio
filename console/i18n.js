@@ -12,11 +12,6 @@ export const LANGS = [
 ];
 
 const GU = {
-  // 14.5: NAAC Basic (binary) Accreditation, draft framework
-  "Basic Accreditation (draft)": "મૂળભૂત માન્યતા (ડ્રાફ્ટ)", "Carry over": "સીધું લઈ શકાય", "Partly held": "આંશિક ઉપલબ્ધ", "New data": "નવો ડેટા",
-  "Coverage": "આવરણ", "Mapping": "મેપિંગ", "Attributes": "ગુણધર્મો", "Relations": "સંબંધ", "Attribute": "ગુણધર્મ", "Relation": "સંબંધ",
-  "Cycle 1 metric": "Cycle 1 મેટ્રિક", "Cycle 1 metrics ready": "તૈયાર Cycle 1 મેટ્રિક્સ", "What to add or change": "શું ઉમેરવું કે બદલવું",
-  "Counting window": "ગણતરીનો સમયગાળો", "Cycle 1 metrics that hold the data": "આ ડેટા ધરાવતાં Cycle 1 મેટ્રિક્સ", "Draft metrics": "ડ્રાફ્ટ મેટ્રિક્સ", "Not used": "ઉપયોગમાં નથી",
   // 13.5: Executive greeting & collapsible sidebar rail
   "Good morning": "શુભ પ્રભાત", "Good afternoon": "શુભ બપોર", "Good evening": "શુભ સાંજ",
   "Collapse sidebar": "સાઇડબાર સંકેલો", "Expand sidebar": "સાઇડબાર વિસ્તારો",

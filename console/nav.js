@@ -43,7 +43,7 @@ export const MENU = [
   ] },
   { code: "quality", label: "Quality and accreditation", icon: "quality", pages: [
     P("Readiness", [R("quality/overview", "Readiness"), R("quality/directives", "Directives")]),
-    P("NAAC", [R("quality/aqar", "Annual AQAR"), R("quality/naac", "Metrics by criterion"), R("quality/ssr", "SSR and DVV"), R("quality/dossier", "Evidence dossier"), R("quality/basic", "Basic Accreditation (draft)")]),
+    P("NAAC", [R("quality/aqar", "Annual AQAR"), R("quality/naac", "Metrics by criterion"), R("quality/ssr", "SSR and DVV"), R("quality/dossier", "Evidence dossier")]),
     P("NIRF and AISHE", [R("quality/nirf", "NIRF"), R("quality/aishe", "AISHE")]),
     P("NBA and NABH", [R("quality/nba", "NBA"), R("quality/nabh", "NABH")]),
     P("One figure, every return", [R("quality/crosswalk", "One figure, every return")]),

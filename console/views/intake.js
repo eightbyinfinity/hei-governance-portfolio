@@ -486,6 +486,192 @@ export async function intakeView(ctx) {
       const analyzeErr = h("p", { class: "error-text", role: "alert", hidden: true });
       const analyzeBtn = h("button", { class: "btn primary", type: "submit" }, icon("spark", 16), t("Check file & preview"));
 
+      const smartHost = h("div", { class: "stack-lg" });
+      const smartBtn = h("button", {
+        class: "btn",
+        type: "button",
+        onclick: async () => {
+          const f = fileInputEl.files?.[0] || currentFile;
+          if (!f) {
+            analyzeErr.textContent = "Choose a file first.";
+            analyzeErr.hidden = false;
+            fileInputEl.focus();
+            return;
+          }
+          analyzeErr.hidden = true;
+          smartBtn.disabled = true;
+          try {
+            const fd = new FormData();
+            fd.append("file", f);
+            const res = await api("/api/intake/smart-analyze", { method: "POST", form: fd });
+            const cls = res.classification || {};
+            const badgeTone = cls.badge === "HIGH" ? "ok" : cls.badge === "REVIEW" ? "warn" : "bad";
+            const pagesNote = res.meta?.pages ? ` · ${res.meta.pages} page(s)` : "";
+            const kwHits = cls.candidates?.[0]?.keyword_hits || [];
+            const cards = [
+              h("div", { class: "panel stack" },
+                h("div", { class: "panel-head" },
+                  h("div", {},
+                    h("h3", {}, `Smart Analysis — ${res.filename}`),
+                    h("p", {}, `Detected: ${res.active_domain_label} · Confidence: ${Math.round((cls.confidence || 0) * 100)}%${pagesNote} · AI: ${res.ai?.enabled ? "enabled (quote-verified)" : "offline deterministic"}`)),
+                  h("span", { class: `chip ${badgeTone}` }, cls.badge || "REVIEW")),
+                kwHits.length ? h("p", { class: "small muted" }, `Matched keywords: ${kwHits.join(", ")}`) : null,
+                ...(res.warnings || []).map((w) => h("p", { class: "notice warn" }, w)),
+            hasFuzzyOnly ? h("p", { class: "notice warn" }, "Safety Gate: Columns below 80% confidence (fuzzy) are NOT auto-filled so wrong values cannot enter your database. Only exact/alias matches (≥ 80%) are applied.") : null,
+                res.extracted_facts?.facts?.length ? (() => {
+                  const ef = res.extracted_facts;
+                  const stageFactBtn = (ef.metric_code && (ef.option || ef.response || ef.year_values?.length)) ? h("button", {
+                    class: "btn primary small",
+                    type: "button",
+                    onclick: async () => {
+                      const escCsv = (v) => {
+                        const s = String(v ?? "");
+                        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+                      };
+                      const rows = ["metric,input,year,school,value,option"];
+                      if (ef.year_values?.length) {
+                        for (const yv of ef.year_values) {
+                          rows.push([ef.metric_code, "value", yv.year, "Whole university", yv.value, ef.option || ""].map(escCsv).join(","));
+                        }
+                      } else {
+                        rows.push([ef.metric_code, "option", activeYear, "Whole university", ef.response || "", ef.option || ""].map(escCsv).join(","));
+                      }
+                      const csvFile = new File([rows.join("\n") + "\n"], `naac_inputs-${ef.metric_code}.csv`, { type: "text/csv" });
+                      try {
+                        const fd2 = new FormData();
+                        fd2.append("file", csvFile);
+                        fd2.append("note", `Auto-extracted from ${res.filename} (${ef.metric_code})`);
+                        const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd2 });
+                        if (!analyzed.matched_template && !nepOpts) {
+                          nepOpts = await api("/api/intake/nep-options").catch(() => []);
+                        }
+                        plan = analyzed;
+                        selectedOps = new Set((analyzed.operations || []).filter((o) => o.action !== "skip").map((o) => o.op_id));
+                        domainFilter = "all";
+                        drawPlanSection();
+                        planHost.scrollIntoView({ block: "nearest" });
+                        toast(`Staged extracted metric ${ef.metric_code} for diff review & commit.`, "ok");
+                      } catch (err) { toast(err.message, "bad"); }
+                    },
+                  }, `Stage Metric ${ef.metric_code} to Fill →`) : null;
+                  return h("div", { class: "stack" },
+                    h("div", { class: "row", style: { justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" } },
+                      h("strong", {}, `Extracted fields (${ef.facts.length})${ef.metric_code ? ` · Metric ${ef.metric_code}` : ""}`),
+                      stageFactBtn),
+                    dataTable({
+                      caption: "Extracted structured fields",
+                      rows: ef.facts.map((x) => ({ ...x, conf: `${Math.round((x.confidence || 0) * 100)}%` })),
+                      columns: [
+                        { key: "label", label: "Field" },
+                        { key: "value", label: "Extracted value", title: true },
+                        { key: "location", label: "Source" },
+                        { key: "conf", label: "Conf." },
+                      ],
+                    }),
+                  );
+                })() : null,
+                ...(res.tables || []).map((tb) => {
+                  const hm = tb.header_map || {};
+                  const mapRows = Object.entries(hm.mapping || {}).map(([col, info]) => ({
+                    col,
+                    target: info.target || "— unmapped —",
+                    conf: info.target ? `${Math.round(info.confidence * 100)}%` : "—",
+                    mode: info.mode,
+                    reason: info.reason,
+                  }));
+                  const saveProfBtn = h("button", {
+                    class: "btn small",
+                    type: "button",
+                    onclick: async () => {
+                      const cleanMap = {};
+                      Object.entries(hm.mapping || {}).forEach(([k, v]) => { if (v.target) cleanMap[k] = v.target; });
+                      if (!res.active_domain || !Object.keys(cleanMap).length) { toast("No mapped columns to save.", "warn"); return; }
+                      const name = `${res.active_domain}-${tb.name}`.slice(0, 80);
+                      try {
+                        await api("/api/intake/profiles", { method: "POST", body: { name, domain: res.active_domain, header_map: cleanMap } });
+                        toast(`Saved reusable mapping profile '${name}'.`, "ok");
+                      } catch (err) { toast(err.message, "bad"); }
+                    },
+                  }, "Save mapping profile");
+                  const stageableDomains = new Set(["figures", "nep_answers", "naac_inputs", "resolutions", "courses"]);
+                  const stageBtn = (res.active_domain && stageableDomains.has(res.active_domain)) ? h("button", {
+                    class: "btn primary small",
+                    type: "button",
+                    onclick: async () => {
+                      const colMap = {};
+                      Object.entries(hm.mapping || {}).forEach(([k, v]) => { if (v.target) colMap[k] = v.target; });
+                      const targetFields = Object.values(colMap);
+                      if (!targetFields.length) { toast("No mapped columns to stage.", "warn"); return; }
+                      const escCsv = (v) => {
+                        const s = String(v ?? "");
+                        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+                      };
+                      const csvLines = [targetFields.map(escCsv).join(",")];
+                      for (const r of (tb.sample_rows || [])) {
+                        const outRow = Object.entries(colMap).map(([src]) => escCsv(r.data?.[src] ?? ""));
+                        csvLines.push(outRow.join(","));
+                      }
+                      const csvFile = new File([csvLines.join("\n") + "\n"], `${res.active_domain}-from-${res.filename}.csv`, { type: "text/csv" });
+                      try {
+                        const fd2 = new FormData();
+                        fd2.append("file", csvFile);
+                        fd2.append("note", `Smart-mapped from ${res.filename} (${tb.name})`);
+                        const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd2 });
+                        if (!analyzed.matched_template && !nepOpts) {
+                          nepOpts = await api("/api/intake/nep-options").catch(() => []);
+                        }
+                        plan = analyzed;
+                        selectedOps = new Set((analyzed.operations || []).filter((o) => o.action !== "skip").map((o) => o.op_id));
+                        domainFilter = "all";
+                        drawPlanSection();
+                        planHost.scrollIntoView({ block: "nearest" });
+                        toast(`Staged ${analyzed.filename} for diff review & safe commit.`, "ok");
+                      } catch (err) { toast(err.message, "bad"); }
+                    },
+                  }, "Stage for diff & commit") : null;
+                  return h("div", { class: "stack" },
+                    h("div", { class: "row", style: { justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" } },
+                      h("strong", {}, `${tb.name} (${tb.row_count} rows, header row ${tb.header_row_index})`),
+                      h("div", { class: "actions" }, res.active_domain ? saveProfBtn : null, stageBtn)),
+                    dataTable({
+                      caption: `Column mapping for ${tb.name}`,
+                      rows: mapRows,
+                      columns: [
+                        { key: "col", label: "Source column", title: true },
+                        { key: "target", label: "Maps to field" },
+                        { key: "conf", label: "Conf." },
+                        { key: "mode", label: "Mode" },
+                        { key: "reason", label: "Reason" },
+                      ],
+                    }),
+                  );
+                }),
+                res.prose_resolutions?.length ? h("div", { class: "stack" },
+                  h("strong", {}, `Extracted candidate resolutions (${res.prose_resolutions.length})`),
+                  dataTable({
+                    caption: "Candidate resolutions",
+                    rows: res.prose_resolutions,
+                    columns: [
+                      { key: "item", label: "Item" },
+                      { key: "text", label: "Extracted text", title: true },
+                      { key: "location", label: "Source" },
+                      { key: "badge", label: "Status" },
+                    ],
+                  }),
+                ) : null,
+              ),
+            ];
+            smartHost.replaceChildren(...cards);
+            smartHost.scrollIntoView({ block: "nearest" });
+          } catch (err) {
+            analyzeErr.textContent = err.message;
+            analyzeErr.hidden = false;
+          } finally {
+            smartBtn.disabled = false;
+          }
+        },
+      }, icon("search", 16), "Smart Analyze (All 12 Domains)");
+
       const uploadForm = h("form", {
         class: "panel stack intake-upload-box",
         onsubmit: async (e) => {
@@ -523,11 +709,11 @@ export async function intakeView(ctx) {
       h("div", { class: "panel-head" },
         h("div", {},
           h("h3", {}, "2. Upload template update or reference document"),
-          h("p", {}, "Official templates preview exact field diffs; external reports never guess values and stage cleanly for Evidence Vault archival."))),
+          h("p", {}, "Use Check file & preview for exact CSV/XLSX templates, or Smart Analyze to inspect any university .xlsx, .docx, .pdf, .csv, or .json across all 12 HEI domains."))),
       h("div", { class: "field" }, h("label", { for: "intake-file-input" }, "File to verify"), fileInputEl, fileMetaEl),
       h("div", { class: "field" }, h("label", { for: "intake-note" }, "Operator note (optional)"), noteEl),
       analyzeErr,
-      h("div", { class: "actions" }, analyzeBtn));
+      h("div", { class: "actions" }, analyzeBtn, smartBtn));
 
       const planHost = h("div", { class: "stack-lg" });
 
@@ -718,18 +904,448 @@ export async function intakeView(ctx) {
       }
 
       drawPlanSection();
-      // v15 Browser-Safe 1-Step Auto-Drop Zone + Full Screen Mode + Live Metric Status
-      const liveStatusHost = h("div", { class: "stack" });
-      let isWide = document.body.classList.contains("intake-focus-mode");
-      const expandBtn = h("button", {
-        class: "btn small primary",
-        type: "button",
-        onclick: () => {
-          isWide = !isWide;
-          document.body.classList.toggle("intake-focus-mode", isWide);
-          expandBtn.textContent = isWide ? "Exit Full Screen" : "Full Screen Mode";
+      // v15 Clean 1-Step Auto-Analyze Drop Zone + Local Folder Scanner
+      const autoHost = h("div", { class: "stack" });
+      const autoErr = h("p", { class: "error-text", role: "alert", hidden: true });
+      const autoStatus = h("p", { class: "small muted", style: { margin: "4px 0 0" } }, "Drop any .pdf, .xlsx, .docx, .csv, or .json — analysis starts automatically with zero extra clicks.");
+
+      function renderSmartResult(res, sourceFile = null) {
+        const cls = res.classification || {};
+        const ef = res.extracted_facts || {};
+        const badgeTone = (cls.badge === "READY" || cls.badge === "HIGH") ? "ok" : cls.badge === "REVIEW" ? "warn" : "bad";
+        const pagesNote = res.meta?.pages ? ` · ${res.meta.pages} page(s)` : "";
+        const stageableDomains = new Set(["figures", "nep_answers", "naac_inputs", "resolutions", "courses"]);
+        const confidentMapCount = (tb) => Object.values(tb.header_map?.mapping || {}).filter((m) => m.target && m.confidence >= 0.80).length;
+        const hasFuzzyOnly = (res.tables || []).some((tb) => Object.values(tb.header_map?.mapping || {}).some((m) => m.target && m.confidence < 0.80));
+        const canApplyTable = res.active_domain && stageableDomains.has(res.active_domain) && (res.tables || []).some((tb) => confidentMapCount(tb) >= 2);
+        const canApplyFact = Boolean(ef.metric_code && (ef.option || ef.response || ef.year_values?.length));
+
+        const applyNowBtn = (canApplyTable || canApplyFact) ? h("button", {
+          class: "btn primary",
+          type: "button",
+          onclick: async () => {
+            applyNowBtn.disabled = true;
+            applyNowBtn.textContent = "Applying safely…";
+            try {
+              const escCsv = (v) => {
+                const s = String(v ?? "");
+                return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+              };
+              let csvFile = null;
+              if (canApplyFact) {
+                const rows = ["metric,input,year,school,value,option"];
+                if (ef.year_values?.length) {
+                  for (const yv of ef.year_values) rows.push([ef.metric_code, "", yv.year, "", yv.value, ef.option || ""].map(escCsv).join(","));
+                } else {
+                  rows.push([ef.metric_code, "", activeYear, "", ef.response || "", ef.option || ""].map(escCsv).join(","));
+                }
+                csvFile = new File([rows.join("\n") + "\n"], `naac_inputs-${ef.metric_code}.csv`, { type: "text/csv" });
+              } else {
+                const tb = res.tables.find((t) => confidentMapCount(t) >= 2);
+                const colMap = {};
+                Object.entries(tb.header_map.mapping).forEach(([k, v]) => { if (v.target && v.confidence >= 0.80) colMap[k] = v.target; });
+                const csvLines = [Object.values(colMap).map(escCsv).join(",")];
+                for (const r of (tb.sample_rows || [])) csvLines.push(Object.keys(colMap).map((src) => escCsv(r.data?.[src] ?? "")).join(","));
+                csvFile = new File([csvLines.join("\n") + "\n"], `${res.active_domain}-from-${res.filename}.csv`, { type: "text/csv" });
+              }
+              const fd2 = new FormData();
+              fd2.append("file", csvFile);
+              fd2.append("note", `1-step auto-extracted from ${res.filename}`);
+              const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd2 });
+              const selIds = (analyzed.operations || []).filter((o) => o.action !== "skip").map((o) => o.op_id);
+              if (selIds.length === 0) {
+                throw new Error("0 metric rows matched this metric's schema (check whether this metric expects an Option A–E or a numeric count). Nothing was written.");
+              }
+              const opsSummary = (analyzed.operations || [])
+                .filter((o) => selIds.includes(o.op_id))
+                .map((o) => `${o.label}: ${o.before ?? "empty"} → ${o.after}`)
+                .join(" | ");
+              const committed = await api("/api/intake/apply", {
+                method: "POST",
+                body: { stage_id: analyzed.stage_id, selected_ids: selIds, archive_only: false, attach_nep: null },
+              });
+              toast(`Applied ${committed.version_tag} — ${opsSummary}`, "ok");
+              await refreshVersions(committed.id);
+            } catch (err) {
+              autoErr.textContent = err.message;
+              autoErr.hidden = false;
+              applyNowBtn.disabled = false;
+              applyNowBtn.textContent = "Apply & Save to Console";
+            }
+          },
+        }, "Apply & Save to Console") : null;
+
+        const archiveBtn = sourceFile ? h("button", {
+          class: "btn small",
+          type: "button",
+          onclick: async () => {
+            archiveBtn.disabled = true;
+            try {
+              const fd2 = new FormData();
+              fd2.append("file", sourceFile);
+              fd2.append("note", `Archived from 1-step intake (${res.active_domain_label})`);
+              const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd2 });
+              const committed = await api("/api/intake/apply", {
+                method: "POST",
+                body: { stage_id: analyzed.stage_id, selected_ids: [], archive_only: true, attach_nep: null },
+              });
+              toast(`Archived as ${committed.version_tag} in Evidence Vault.`, "ok");
+              await refreshVersions(committed.id);
+            } catch (err) {
+              autoErr.textContent = err.message;
+              autoErr.hidden = false;
+              archiveBtn.disabled = false;
+            }
+          },
+        }, "Archive in Evidence Vault") : null;
+
+        autoHost.replaceChildren(
+          h("div", { class: "panel stack", style: { borderColor: "var(--seal, #4A3AA8)" } },
+            h("div", { class: "panel-head" },
+              h("div", {},
+                h("h3", {}, `${res.active_domain_label}${ef.metric_code ? ` · Metric ${ef.metric_code}` : ""}`),
+                h("p", {}, `${res.filename} · ${Math.round((cls.confidence || 0) * 100)}% confidence${pagesNote}`)),
+              h("span", { class: `chip ${badgeTone}` }, cls.badge || "REVIEW")),
+            ...(res.warnings || []).map((w) => h("p", { class: "notice warn" }, w)),
+            hasFuzzyOnly ? h("p", { class: "notice warn" }, "Safety Gate: Columns below 80% confidence (fuzzy) are NOT auto-filled so wrong values cannot enter your database. Only exact/alias matches (≥ 80%) are applied.") : null,
+            ef.facts?.length ? dataTable({
+              caption: "Extracted fields",
+              rows: ef.facts.map((x) => ({ ...x, conf: `${Math.round((x.confidence || 0) * 100)}%` })),
+              columns: [
+                { key: "label", label: "Field" },
+                { key: "value", label: "Extracted value", title: true },
+                { key: "location", label: "Source" },
+                { key: "conf", label: "Conf." },
+              ],
+            }) : null,
+            (res.tables || []).map((tb) => {
+              const mapRows = Object.entries(tb.header_map?.mapping || {}).map(([col, info]) => ({
+                col,
+                target: info.target || "— unmapped —",
+                conf: info.target ? `${Math.round(info.confidence * 100)}%` : "—",
+                mode: info.mode,
+              }));
+              return h("div", { class: "stack" },
+                h("strong", {}, `Detected table: ${tb.name} (${tb.row_count} rows)`),
+                dataTable({
+                  caption: `Mapping for ${tb.name}`,
+                  rows: mapRows,
+                  columns: [
+                    { key: "col", label: "Source column", title: true },
+                    { key: "target", label: "Maps to" },
+                    { key: "conf", label: "Conf." },
+                    { key: "mode", label: "Mode" },
+                  ],
+                }));
+            }),
+            h("div", { class: "actions" }, applyNowBtn, archiveBtn),
+          ),
+        );
+        autoHost.scrollIntoView({ block: "nearest" });
+      }
+
+      async function runAutoAnalyze(f) {
+        if (!f) return;
+        currentFile = f;
+        autoErr.hidden = true;
+        autoStatus.textContent = `Reading & understanding ${f.name}…`;
+        autoHost.replaceChildren();
+        try {
+          const fd = new FormData();
+          fd.append("file", f);
+          const res = await api("/api/intake/smart-analyze", { method: "POST", form: fd });
+          autoStatus.textContent = `Ready: ${f.name} (${fileSize(f.size)})`;
+          renderSmartResult(res, f);
+        } catch (err) {
+          autoErr.textContent = err.message;
+          autoErr.hidden = false;
+          autoStatus.textContent = "Could not read that file.";
+        }
+      }
+
+      const dropInput = h("input", {
+        type: "file",
+        accept: ACCEPT_EXTS,
+        style: { display: "none" },
+        onchange: () => { if (dropInput.files?.[0]) runAutoAnalyze(dropInput.files[0]); },
+      });
+      const dropZone = h("div", {
+        style: {
+          border: "2px dashed var(--edge-strong, #CBD5E1)",
+          borderRadius: "10px",
+          padding: "20px",
+          textAlign: "center",
+          background: "var(--well, #F8FAFC)",
+          cursor: "pointer",
         },
-      }, isWide ? "Exit Full Screen" : "Full Screen Mode");
+        onclick: () => dropInput.click(),
+        ondragover: (e) => { e.preventDefault(); dropZone.style.borderColor = "var(--seal, #4A3AA8)"; },
+        ondragleave: () => { dropZone.style.borderColor = "var(--edge-strong, #CBD5E1)"; },
+        ondrop: (e) => {
+          e.preventDefault();
+          dropZone.style.borderColor = "var(--edge-strong, #CBD5E1)";
+          if (e.dataTransfer?.files?.[0]) runAutoAnalyze(e.dataTransfer.files[0]);
+        },
+      },
+        dropInput,
+        h("strong", { style: { display: "block", fontSize: "15px" } }, "Drop any document here (or click to choose)"),
+        autoStatus,
+      );
+
+      const folderInput = h("input", {
+        type: "text",
+        placeholder: "Or paste local folder path, e.g. D:\\Karnavati University\\NAAC\\re-dvv",
+        style: { flex: "1", minWidth: "240px" },
+      });
+      const browseBtn = h("button", {
+        class: "btn",
+        type: "button",
+        onclick: async () => {
+          browseBtn.disabled = true;
+          autoErr.hidden = true;
+          try {
+            const r = await api("/api/intake/browse-folder", { method: "POST" });
+            if (r.path) folderInput.value = r.path;
+          } catch (err) {
+            autoErr.textContent = err.message;
+            autoErr.hidden = false;
+          } finally {
+            browseBtn.disabled = false;
+          }
+        },
+      }, "Browse…");
+      const SCAN_STORE_KEY = "bu-v15-last-scan";
+      const LOG_STORE_KEY = "bu-v15-last-logs";
+      const folderHost = h("div", { class: "stack" });
+      const liveStatusHost = h("div", { class: "stack" });
+
+      function renderFolderScanResult(scan, initialLogs = null) {
+        const allItems = scan.items || [];
+        let filterMode = "all";
+        const tableHost = h("div", { class: "table-wrap intake-scan-scroll", style: { maxHeight: "62vh", overflow: "auto", border: "1px solid var(--edge-strong, #CBD5E1)", borderRadius: "3px" } });
+        const logHost = h("div", { class: "stack" });
+        const readyItems = allItems.filter((x) => x.badge === "READY_TO_FILL");
+
+        if (initialLogs?.length) {
+          logHost.replaceChildren(h("div", { class: "notice ok" }, h("strong", {}, "Previous Apply Log (persisted):"), h("pre", { style: { margin: "6px 0 0", whiteSpace: "pre-wrap", fontSize: "12px" } }, initialLogs.join("\n"))));
+        }
+
+        const filterButtons = [
+          ["all", `All (${allItems.length})`],
+          ["READY_TO_FILL", `Ready to Fill (${readyItems.length})`],
+          ["APPLIED", `Already Applied (${allItems.filter((x) => x.badge === "APPLIED").length})`],
+          ["NEEDS_OCR", `Scanned / OCR (${allItems.filter((x) => x.badge === "NEEDS_OCR").length})`],
+          ["EVIDENCE_ONLY", `Evidence Only (${allItems.filter((x) => x.badge === "EVIDENCE_ONLY").length})`],
+        ].map(([k, lbl]) => h("button", {
+          class: `btn small${k === "all" ? " primary" : ""}`,
+          type: "button",
+          onclick: (e) => {
+            filterMode = k;
+            filterButtons.forEach((b) => b.classList.remove("primary"));
+            e.currentTarget.classList.add("primary");
+            drawScanTable();
+          },
+        }, lbl));
+
+        const evidenceItems = allItems.filter((x) => x.badge === "EVIDENCE_ONLY" || x.badge === "NEEDS_OCR");
+        const linkEvBtn = evidenceItems.length ? h("button", {
+          class: "btn small",
+          type: "button",
+          onclick: async () => {
+            linkEvBtn.disabled = true;
+            linkEvBtn.textContent = `Linking ${evidenceItems.length}…`;
+            try {
+              const res = await api("/api/intake/link-evidence-bulk", {
+                method: "POST",
+                body: {
+                  items: evidenceItems.map((x) => ({
+                    file: x.file,
+                    name: x.name || x.file.split(/[/\\]/).pop(),
+                    metric: x.metric,
+                    year: x.year,
+                    size: x.size || 0,
+                    full_path: x.full_path || "",
+                  })),
+                },
+              });
+              evidenceItems.forEach((x) => { x.badge = "APPLIED"; x.db_status = "Linked (Evidence Vault)"; });
+              try { localStorage.setItem(SCAN_STORE_KEY, JSON.stringify(scan)); } catch {}
+              logHost.replaceChildren(
+                h("div", { class: "notice ok" },
+                  h("strong", {}, `Evidence Vault Linked — ${res.added} added, ${res.updated} updated (${res.total_corpus} total files indexed in corpus_files).`)));
+              drawScanTable();
+              linkEvBtn.textContent = `Linked (${res.added + res.updated})`;
+              toast(`Linked ${res.added} new & ${res.updated} updated evidence files to metrics.`, "ok");
+            } catch (err) {
+              autoErr.textContent = err.message;
+              autoErr.hidden = false;
+              linkEvBtn.textContent = `Link Evidence (${evidenceItems.length})`;
+            } finally {
+              linkEvBtn.disabled = false;
+            }
+          },
+        }, `Link Evidence (${evidenceItems.length})`) : null;
+
+        const clearScanBtn = h("button", {
+          class: "btn small",
+          type: "button",
+          onclick: () => {
+            try { localStorage.removeItem(SCAN_STORE_KEY); localStorage.removeItem(LOG_STORE_KEY); } catch {}
+            folderHost.replaceChildren();
+            toast("Cleared saved folder scan.", "ok");
+          },
+        }, "Clear scan");
+
+        const bulkBtn = readyItems.length ? h("button", {
+          class: "btn primary small",
+          type: "button",
+          onclick: async () => {
+            bulkBtn.disabled = true;
+            bulkBtn.textContent = `Applying ${readyItems.length}…`;
+            const logs = [];
+            for (const item of readyItems) {
+              try {
+                const detail = await api("/api/intake/smart-analyze-path", { method: "POST", body: { path: item.full_path } });
+                const ef = detail.extracted_facts || {};
+                const escCsv = (v) => { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+                let csvFile = null;
+                if (ef.metric_code && (ef.option || ef.response || ef.year_values?.length)) {
+                  const rows = ["metric,input,year,school,value,option"];
+                  if (ef.year_values?.length) {
+                    for (const yv of ef.year_values) rows.push([ef.metric_code, "", yv.year, "", yv.value, ef.option || ""].map(escCsv).join(","));
+                  } else {
+                    rows.push([ef.metric_code, "", item.year !== "—" ? item.year : activeYear, "", ef.response || "", ef.option || ""].map(escCsv).join(","));
+                  }
+                  csvFile = new File([rows.join("\n") + "\n"], `naac_inputs-${ef.metric_code}.csv`, { type: "text/csv" });
+                } else if (detail.tables?.length) {
+                  const tb = detail.tables.find((t) => Object.values(t.header_map?.mapping || {}).filter((m) => m.target && m.confidence >= 0.80).length >= 2);
+                  if (tb) {
+                    const colMap = {};
+                    Object.entries(tb.header_map.mapping).forEach(([k, v]) => { if (v.target && v.confidence >= 0.80) colMap[k] = v.target; });
+                    const csvLines = [Object.values(colMap).map(escCsv).join(",")];
+                    for (const r of (tb.sample_rows || [])) csvLines.push(Object.keys(colMap).map((src) => escCsv(r.data?.[src] ?? "")).join(","));
+                    csvFile = new File([csvLines.join("\n") + "\n"], `${detail.active_domain}-from-${item.name}.csv`, { type: "text/csv" });
+                  }
+                }
+                if (!csvFile) { logs.push(`SKIPPED: ${item.name} (no high-confidence fillable fields)`); continue; }
+                const fd2 = new FormData();
+                fd2.append("file", csvFile);
+                fd2.append("note", `Bulk auto-applied from ${item.file}`);
+                const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd2 });
+                const selIds = (analyzed.operations || []).filter((o) => o.action !== "skip").map((o) => o.op_id);
+                if (selIds.length === 0) { logs.push(`SKIPPED: ${item.name} (0 matching metric schema rows)`); continue; }
+                const valSummary = (analyzed.operations || [])
+                  .filter((o) => selIds.includes(o.op_id))
+                  .map((o) => `${o.label}: ${o.before ?? "empty"} → ${o.after}`)
+                  .join("; ");
+                const committed = await api("/api/intake/apply", {
+                  method: "POST",
+                  body: { stage_id: analyzed.stage_id, selected_ids: selIds, archive_only: false, attach_nep: null },
+                });
+                item.badge = "APPLIED";
+                item.db_status = `Applied (${committed.version_tag})`;
+                logs.push(`APPLIED: ${item.name} → ${committed.version_tag} | ${valSummary}`);
+              } catch (err) {
+                logs.push(`ERROR: ${item.name} — ${err.message}`);
+              }
+            }
+            try {
+              localStorage.setItem(SCAN_STORE_KEY, JSON.stringify(scan));
+              localStorage.setItem(LOG_STORE_KEY, JSON.stringify(logs));
+            } catch {}
+            const appliedCnt = logs.filter((l) => l.startsWith("APPLIED")).length;
+            const skippedCnt = logs.filter((l) => l.startsWith("SKIPPED")).length;
+            const errCnt = logs.filter((l) => l.startsWith("ERROR")).length;
+            logHost.replaceChildren(
+              h("div", { class: `notice ${appliedCnt ? "ok" : "warn"}` },
+                h("strong", {}, `Bulk Apply Log — ${appliedCnt} applied, ${skippedCnt} skipped, ${errCnt} failed:`),
+                h("pre", { style: { margin: "6px 0 0", whiteSpace: "pre-wrap", fontSize: "12px" } }, logs.join("\n") || "No rows processed.")));
+            drawScanTable();
+            bulkBtn.disabled = false;
+            bulkBtn.textContent = `Done (${appliedCnt} applied)`;
+            toast(`Bulk apply finished: ${appliedCnt} applied, ${skippedCnt} skipped, ${errCnt} failed.`, appliedCnt ? "ok" : "warn");
+            if (appliedCnt > 0) await refreshVersions();
+          },
+        }, `Bulk Apply Ready (${readyItems.length})`) : null;
+
+        function drawScanTable() {
+          const rows = filterMode === "all" ? allItems : allItems.filter((x) => x.badge === filterMode);
+          const badgeTone = (b) => b === "READY_TO_FILL" ? "ok" : b === "APPLIED" ? "seal" : b === "NEEDS_OCR" ? "warn" : "";
+          tableHost.replaceChildren(
+            h("table", { style: { width: "100%", borderCollapse: "collapse", fontSize: "13px" } },
+              h("thead", {}, h("tr", { style: { position: "sticky", top: 0, background: "var(--well, #F8FAFC)", zIndex: 1 } },
+                ["File", "Metric", "Year", "Extracted Summary", "DB Status", "Action"].map((t) => h("th", { style: { padding: "8px 10px", textAlign: "left", borderBottom: "1px solid var(--edge-strong, #CBD5E1)" } }, t)))),
+              h("tbody", {}, rows.map((x) => h("tr", {},
+                h("td", { style: { padding: "7px 10px", borderBottom: "1px solid var(--rule-soft, #ECEFF2)", fontWeight: "500" } }, x.file),
+                h("td", { style: { padding: "7px 10px", borderBottom: "1px solid var(--rule-soft, #ECEFF2)" } }, x.metric),
+                h("td", { style: { padding: "7px 10px", borderBottom: "1px solid var(--rule-soft, #ECEFF2)", whiteSpace: "nowrap" } }, x.year),
+                h("td", { style: { padding: "7px 10px", borderBottom: "1px solid var(--rule-soft, #ECEFF2)" } }, x.summary),
+                h("td", { style: { padding: "7px 10px", borderBottom: "1px solid var(--rule-soft, #ECEFF2)", whiteSpace: "nowrap" } }, h("span", { class: `chip ${badgeTone(x.badge)}` }, x.db_status)),
+                h("td", { style: { padding: "7px 10px", borderBottom: "1px solid var(--rule-soft, #ECEFF2)", whiteSpace: "nowrap" } }, h("button", {
+                  class: "btn small",
+                  type: "button",
+                  onclick: async () => {
+                    autoErr.hidden = true;
+                    try {
+                      const detail = await api("/api/intake/smart-analyze-path", { method: "POST", body: { path: x.full_path } });
+                      renderSmartResult(detail, null);
+                    } catch (err) {
+                      autoErr.textContent = err.message;
+                      autoErr.hidden = false;
+                    }
+                  },
+                }, x.can_fill ? "Inspect & Fill →" : "Inspect")),
+              )))),
+          );
+        }
+        drawScanTable();
+
+        folderHost.replaceChildren(
+          h("div", { class: "panel stack" },
+            h("div", { class: "panel-head" },
+              h("div", {},
+                h("h3", {}, `Folder Scan — Showing all ${allItems.length} of ${scan.total_found} file(s)`),
+                h("p", {}, `${scan.root} · ${scan.fillable_count || 0} fillable · ${scan.scanned_pdfs || 0} scanned/OCR`)),
+              h("div", { class: "actions" }, bulkBtn, linkEvBtn, clearScanBtn)),
+            h("div", { class: "actions", style: { flexWrap: "wrap", gap: "6px" } }, ...filterButtons),
+            logHost,
+            tableHost,
+          ),
+        );
+      }
+
+      // Restore previous scan automatically across page refreshes!
+      try {
+        const savedScan = JSON.parse(localStorage.getItem(SCAN_STORE_KEY) || "null");
+        const savedLogs = JSON.parse(localStorage.getItem(LOG_STORE_KEY) || "null");
+        if (savedScan?.items?.length) {
+          folderInput.value = savedScan.root || "";
+          setTimeout(() => renderFolderScanResult(savedScan, savedLogs), 0);
+        }
+      } catch {}
+
+      const folderBtn = h("button", {
+        class: "btn",
+        type: "button",
+        onclick: async () => {
+          const p = folderInput.value.trim();
+          if (!p) { folderInput.focus(); return; }
+          folderBtn.disabled = true;
+          folderBtn.textContent = "Scanning…";
+          autoErr.hidden = true;
+          try {
+            const scan = await api("/api/intake/smart-folder", { method: "POST", body: { path: p, max_files: 0 } });
+            try { localStorage.setItem(SCAN_STORE_KEY, JSON.stringify(scan)); localStorage.removeItem(LOG_STORE_KEY); } catch {}
+            renderFolderScanResult(scan, null);
+          } catch (err) {
+            autoErr.textContent = err.message;
+            autoErr.hidden = false;
+          } finally {
+            folderBtn.disabled = false;
+            folderBtn.textContent = "Scan folder";
+          }
+        },
+      }, "Scan folder");
 
       const liveStatusBtn = h("button", {
         class: "btn small",
@@ -762,98 +1378,48 @@ export async function intakeView(ctx) {
               ),
             );
           } catch (err) {
-            analyzeErr.textContent = err.message;
-            analyzeErr.hidden = false;
+            autoErr.textContent = err.message;
+            autoErr.hidden = false;
           } finally {
             liveStatusBtn.disabled = false;
           }
         },
       }, "Live Metric Status");
 
-      const dropStatus = h("p", { class: "small muted", style: { margin: "4px 0 0" } },
-        "Drop any official template (.csv / .xlsx) or reference document (.pdf / .docx / .json) — preview starts automatically.");
-      const dropInput = h("input", {
-        type: "file",
-        accept: ACCEPT_EXTS,
-        style: { display: "none" },
-        onchange: async () => {
-          const f = dropInput.files?.[0];
-          if (!f) return;
-          currentFile = f;
-          analyzeErr.hidden = true;
-          dropStatus.textContent = `Analyzing ${f.name} (${fileSize(f.size)})…`;
-          try {
-            const fd = new FormData();
-            fd.append("file", f);
-            fd.append("note", noteEl.value.trim());
-            const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd });
-            if (!analyzed.matched_template && !nepOpts) {
-              nepOpts = await api("/api/intake/nep-options").catch(() => []);
-            }
-            plan = analyzed;
-            selectedOps = new Set((analyzed.operations || []).filter((o) => o.action !== "skip").map((o) => o.op_id));
-            domainFilter = "all";
-            drawPlanSection();
-            dropStatus.textContent = `Staged: ${f.name} — review diff below and commit.`;
-            planHost.scrollIntoView({ block: "nearest" });
-          } catch (err) {
-            dropStatus.textContent = `Could not analyze ${f.name}.`;
-            analyzeErr.textContent = err.message;
-            analyzeErr.hidden = false;
-          }
+      let isWide = document.body.classList.contains("intake-focus-mode");
+      const expandBtn = h("button", {
+        class: "btn small primary",
+        type: "button",
+        onclick: () => {
+          isWide = !isWide;
+          document.body.classList.toggle("intake-focus-mode", isWide);
+          expandBtn.textContent = isWide ? "Exit Full Screen" : "Full Screen Mode";
         },
-      });
-      const dropZone = h("div", {
-        style: {
-          border: "2px dashed var(--edge-strong, #CBD5E1)",
-          borderRadius: "3px",
-          padding: "20px",
-          textAlign: "center",
-          background: "var(--well, #F8FAFC)",
-          cursor: "pointer",
-        },
-        onclick: () => dropInput.click(),
-        ondragover: (e) => { e.preventDefault(); dropZone.style.borderColor = "var(--seal, #4A3AA8)"; },
-        ondragleave: () => { dropZone.style.borderColor = "var(--edge-strong, #CBD5E1)"; },
-        ondrop: (e) => {
-          e.preventDefault();
-          dropZone.style.borderColor = "var(--edge-strong, #CBD5E1)";
-          const f = e.dataTransfer?.files?.[0];
-          if (f) {
-            const dt = new DataTransfer();
-            dt.items.add(f);
-            dropInput.files = dt.files;
-            dropInput.dispatchEvent(new Event("change"));
-          }
-        },
-      },
-        dropInput,
-        h("strong", { style: { display: "block", fontSize: "14px" } }, "Drop any document here (or click to choose)"),
-        dropStatus,
-      );
+      }, isWide ? "Exit Full Screen" : "Full Screen Mode");
 
       const stepBar = h("div", { class: "intake-step-bar" },
-        h("div", { class: "intake-step-pill" }, h("strong", {}, "1. Drop File"), h("span", {}, "CSV, XLSX, PDF, DOCX, JSON — auto-analyzed immediately")),
-        h("div", { class: "intake-step-pill" }, h("strong", {}, "2. Review Diff"), h("span", {}, "Inspect before → after values & Evidence Vault link")),
-        h("div", { class: "intake-step-pill" }, h("strong", {}, "3. Apply Safely"), h("span", {}, "Auto-backup snapshot, ledger seal & 1-click Undo")),
+        h("div", { class: "intake-step-pill" }, h("strong", {}, "1. Drop File or Scan Folder"), h("span", {}, "PDF, XLSX, DOCX, CSV, JSON (no file-count limit / 100 MB each)")),
+        h("div", { class: "intake-step-pill" }, h("strong", {}, "2. Review Honest Status & Values"), h("span", {}, "Year, Metric, DB Status & ≥ 80% confidence gate")),
+        h("div", { class: "intake-step-pill" }, h("strong", {}, "3. Apply with Safety Backup"), h("span", {}, "Exact before → after log, ledger seal & 1-click Undo")),
       );
 
       const smartTopCard = h("section", { class: "panel stack" },
         h("div", { class: "panel-head" },
           h("div", {},
             h("h3", {}, "Universal Smart Intake — Command Workspace"),
-            h("p", {}, "Local folder scanning & direct Windows D:\\ binding run on the installed desktop server (run.py); browser file drop works right here.")),
+            h("p", {}, "Auto-classifies across all 12 HEI domains, extracts structured values with source page/line, and prevents silent overwrites.")),
           h("div", { class: "actions" }, liveStatusBtn, expandBtn)),
         stepBar,
         dropZone,
-        analyzeErr,
+        h("div", { class: "row", style: { gap: "8px", alignItems: "center", flexWrap: "wrap" } }, folderInput, browseBtn, folderBtn),
+        autoErr,
       );
 
       const manualDrawer = h("details", { class: "panel" },
         h("summary", { style: { cursor: "pointer", fontWeight: "600", padding: "4px 0" } }, "Manual / Advanced: Official CSV templates & safety snapshots"),
-        h("div", { class: "stack", style: { marginTop: "12px" } }, toolsCard, uploadForm),
+        h("div", { class: "stack", style: { marginTop: "12px" } }, toolsCard, uploadForm, smartHost, planHost),
       );
-      wrap.append(smartTopCard, liveStatusHost, planHost, manualDrawer);
+      wrap.append(smartTopCard, liveStatusHost, autoHost, folderHost, manualDrawer);
       return wrap;
     };
 

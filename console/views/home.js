@@ -36,14 +36,11 @@ export async function homeView(ctx) {
     : d.lens.semester === "even" ? t("Even, January to June") : t("Whole year");
   const stateLabel = d.state === "published" ? t("Published figures")
     : d.state === "future" ? t("Not started") : t("Live registers");
-  const roleViewLabel = ctx.user.role === "caio"
-    ? "Head, Institutional Effectiveness & Digital Governance (prototype desk: Chief AI Officer)"
-    : ctx.user.role_label;
   const lensLabel = [
     d.lens.year || ctx.terms?.current?.year,
     semesterName,
     ctx.scope ? ctx.facultyName(ctx.scope) : t("Whole university"),
-  ].filter(Boolean).join(", ") + `. ${stateLabel}, seen as ${roleViewLabel}. Sample health-sciences data; frameworks swap per institution (University: statutes manual, NBA, AICTE).`;
+  ].filter(Boolean).join(", ") + `. ${stateLabel}, seen as ${ctx.user.role_label}.`;
 
   const items = w.items || [];
   const overdueItems = items.filter((i) => i.due && i.due < today);
