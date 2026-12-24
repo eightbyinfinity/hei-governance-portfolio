@@ -68,7 +68,7 @@ export async function openAssign(preset = {}) {
     if (it.metric_id) body.metric_id = it.metric_id; else if (it.catalog_id) body.catalog_id = it.catalog_id; else body.ref = it.ref;
     await api("/api/directives", { method: "POST", body });
     close();
-    toast(`Assigned to ${fd.get("assigned_to")}. It is in their inbox, and the ledger records it.`);
+    toast(`Assigned to ${fd.get("assigned_to")} as a Directive (see Tasks → Assigned by me / My tasks and Quality → Directives).`);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   }), { subtitle: "Allocation, then submission with evidence, then a second officer's review" });
 }

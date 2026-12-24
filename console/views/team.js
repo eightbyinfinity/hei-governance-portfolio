@@ -30,19 +30,38 @@ export async function teamView(ctx) {
     ...(all ? [{ id: "all", label: "All tasks" }] : []),
   ];
   const q = ctx.lensQuery();
-  const [waiting, mine, team, overview] = await Promise.all([
-    api(`/api/tasks?view=awaiting&${q}`), api(`/api/tasks?view=mine&${q}`), api(`/api/tasks?view=team&${q}`), api("/api/org/team")]);
-  const tab = TABS.some((x) => x.id === ctx.path[1]) ? ctx.path[1] : waiting.length ? "waiting" : mine.some(open) ? "mine" : "team";
+  const [waiting, mine, team, overview, allDirectives] = await Promise.all([
+    api(`/api/tasks?view=awaiting&${q}`), api(`/api/tasks?view=mine&${q}`), api(`/api/tasks?view=team&${q}`), api("/api/org/team"),
+    api("/api/directives").catch(() => [])]);
+  const dirList = Array.isArray(allDirectives) ? allDirectives : [];
+  const dirMine = dirList.filter((d) => d.assigned_to === u.login && d.state !== "approved");
+  const dirGiven = dirList.filter((d) => (d.issued_by === u.login || d.assigned_by === u.login || d.created_by === u.login) && d.state !== "approved");
+  const dirPanel = (rows, heading, sub, linkList) => rows.length ? h("section", { class: "panel flush", style: { marginTop: "14px" } },
+    h("div", { class: "panel-head" },
+      h("div", {}, h("h2", {}, `${heading} (${rows.length})`), h("p", {}, sub)),
+      h("a", { class: "btn small", href: `#/quality/directives?list=${linkList}` }, "Open in Directives")),
+    dataTable({ caption: heading, rows, initialSort: { key: "due", dir: 1 }, columns: [
+      { key: "title", label: "Directive", title: true, sort: (d) => d.title, render: (d) => h("div", {}, h("strong", {}, d.title), d.criterion ? h("div", { class: "small muted" }, d.criterion) : null) },
+      { key: "office", label: "Office", render: (d) => ctx.officeName(d.office) },
+      { key: "assigned_to", label: "Assigned to" },
+      { key: "state", label: "Status", render: (d) => h("span", { class: `chip ${d.state === "approved" ? "ok" : "warn"}` }, d.state) },
+      { key: "due", label: "Due", sort: (d) => d.due_on || "", render: (d) => d.due_on ? dueChip(d.due_on) : "—" },
+    ] })) : null;
+  const tab = TABS.some((x) => x.id === ctx.path[1]) ? ctx.path[1] : waiting.length ? "waiting" : (mine.some(open) || dirMine.length) ? "mine" : "team";
   if (ctx.query.task && ![waiting, mine, team].some((l) => l.some((x) => String(x.id) === ctx.query.task))) setTimeout(() => openTask(ctx, Number(ctx.query.task)), 0);
 
   let body;
   if (tab === "waiting") body = taskPanel(ctx, waiting, "Waiting for you", "Reports to verify, work to close and countersignatures, oldest due first.",
     empty("Nothing is waiting for you.", "When someone below you reports work done, it comes here for you to verify, return or close."));
-  else if (tab === "mine") body = taskPanel(ctx, mine, "Your tasks", "Record progress as you go; report it complete with a sentence on what was done.",
-    empty("No task is assigned to your post.", "Tasks given to your post appear here, with who assigned them and when they are due."));
+  else if (tab === "mine") body = h("div", { class: "stack-lg" },
+    taskPanel(ctx, mine, "Your tasks", "Record progress as you go; report it complete with a sentence on what was done.",
+      empty("No task is assigned to your post.", "Tasks given to your post appear here, with who assigned them and when they are due.")),
+    dirPanel(dirMine, "Directives assigned to you", "Framework/metric work issued via Assign work (submit evidence under Quality → Directives).", "mine"));
   else if (tab === "team") body = await teamTab(ctx, team, overview);
-  else if (tab === "assigned") body = taskPanel(ctx, await api(`/api/tasks?view=assigned&${q}`), "Tasks you assigned", "Each shows who has it now and why.",
-    empty("You have not assigned a task.", "Use Assign in the top bar, or press Alt+A.", canAssign(u) ? h("button", { class: "btn primary", type: "button", onclick: () => openDispatch() }, "Assign a task") : null));
+  else if (tab === "assigned") body = h("div", { class: "stack-lg" },
+    taskPanel(ctx, await api(`/api/tasks?view=assigned&${q}`), "Tasks you assigned", "Each shows who has it now and why.",
+      empty("You have not assigned a task.", "Use Assign in the top bar, or press Alt+A.", canAssign(u) ? h("button", { class: "btn primary", type: "button", onclick: () => openDispatch() }, "Assign a task") : null)),
+    dirPanel(dirGiven, "Directives you assigned", "Framework/metric work issued via Assign work.", "open"));
   else if (tab === "organisation") body = await orgTab(ctx);
   else body = taskPanel(ctx, await api(`/api/tasks?view=all&${q}`), "Every task", "All posts, all states, including withdrawn tasks.", empty("No task yet.", ""));
 
@@ -58,7 +77,7 @@ export async function teamView(ctx) {
   return h("div", { class: `page tasks fit${tab === "team" ? " bench" : ""}` },
     pageHead("Tasks", `${lensText}. Work goes down the reporting line; its completion comes back up the same line.`,
       canAssign(u) ? h("a", { class: "btn primary", href: "#/assign", title: "Alt+A" }, icon("plus", 18), "Assign a task") : null),
-    ctx.sectionBar("team", tab, TABS.map((x) => ({ ...x, n: { waiting: waiting.length || null, mine: mineOpen.length || null }[x.id] }))),
+    ctx.sectionBar("team", tab, TABS.map((x) => ({ ...x, n: { waiting: waiting.length || null, mine: (mineOpen.length + dirMine.length) || null, assigned: dirGiven.length || null }[x.id] }))),
     body);
 }
 
