@@ -367,13 +367,25 @@ function renderShell() {
   ledgerEl = h("button", { class: "bar-btn ledger-state", type: "button", onclick: () => checkLedger(true) });
   bellEl = h("button", { class: "bar-btn bell", type: "button", onclick: () => openNotifications({ onRead: () => refreshBell() }) });
   renderBell(u.post?.unread || 0);
+  const topTabs = u.must_change ? null : h("nav", { class: "topbar-nav", "aria-label": t("Primary workspaces") }, [
+    { area: "", route: "", icon: "home", label: t("Desk") },
+    { area: "inbox", route: "inbox", icon: "inbox", label: t("Tasks") },
+    { area: "quality", route: "quality/overview", icon: "quality", label: t("Readiness") },
+    { area: "data", route: "data/intake", icon: "records", label: t("Intake") },
+  ].filter((x) => !x.area || areaOk(x.area)).map((x) => h("a", {
+    class: "top-tab",
+    href: makeHref(null)(x.route),
+    "data-top-area": x.area || "home",
+    title: x.label,
+  }, icon(x.icon, 16), h("span", { class: "top-tab-label" }, x.label))));
+
   const header = h("header", { class: "topbar" },
     menuBtnEl,
     h("a", { class: "brand", href: "#/", "aria-label": `${inst.name}, ${t("Home")}` },
       h("span", { class: "brand-mark", "aria-hidden": "true" }, markSvg()),
       h("span", { class: "brand-text" }, h("span", { class: "brand-name" }, inst.name), " ", h("span", { class: "brand-product" }, inst.product))),
     u.demo ? h("span", { class: "demo-pill", title: t("Demonstration mode: sample records, signed in by role, on this computer only."), tabindex: "0" }, t("Demonstration")) : null,
-
+    topTabs,
     h("span", { class: "bar-spacer" }),
     u.must_change ? null : h("button", { class: "bar-btn", type: "button", onclick: openPalette, "aria-keyshortcuts": "Control+K", "aria-label": t("Search") },
       icon("search", 18), h("span", { class: "search-label" }, t("Search")), h("span", { class: "kbd" }, "Ctrl K")),
@@ -386,7 +398,7 @@ function renderShell() {
     langSel,
     u.must_change ? null : h("button", { class: "bar-btn help-btn", type: "button", "aria-label": t("Help"), title: t("Help"), onclick: openHelp }, icon("help", 18)),
     themeBtn,
-    h("a", { class: "bar-btn", href: "#/account", title: t("Your account") }, icon("user", 18), h("span", { class: "user-label" }, u.role === "caio" ? "IE & DG (CAIO)" : (u.post ? u.post.short : u.display_name.split(",")[0]))));
+    h("a", { class: "bar-btn", href: "#/account", title: t("Your account") }, icon("user", 18), h("span", { class: "user-label" }, u.post ? u.post.short : u.display_name.split(",")[0])));
   shellEl = h("div", {},
     h("a", { class: "skip", href: "#main", onclick: (e) => { e.preventDefault(); mainEl.focus(); } }, t("Skip to content")),
     header,
@@ -486,8 +498,8 @@ function buildMenuTree(u, menu, scope) {
   });
   const foot = h("div", { class: "menu-foot" },
     footAlert,
-    h("strong", {}, u.role === "caio" ? "Head, Institutional Effectiveness & Digital Governance" : (u.post ? u.post.title : u.role_label)),
-    h("span", {}, u.role === "caio" ? t("Prototype desk key: Chief AI Officer · Data custodian across every office.") : u.role_label));
+    h("strong", {}, u.post ? u.post.title : u.role_label),
+    h("span", {}, u.role === "caio" ? t("Custodian of the university's data. May assign work to any post.") : u.role_label));
   clear(menuEl).append(railRow, h("ul", { class: "m-list" }, entries.map((e) => e.li)), foot);
   return { userKey: `${u.login}|${menu.length}`, entries, footAlert, railBtn, railLabel };
 }
@@ -555,6 +567,14 @@ function syncMenuStates() {
 
 function updateShell(areaCode, scope) {
   if (scopeEl) scopeEl.value = scope || "";
+  document.querySelectorAll(".topbar-nav .top-tab").forEach((a) => {
+    const target = a.dataset.topArea || "home";
+    const activeTop = (areaCode === "" || areaCode === "home") ? target === "home" : areaCode === target;
+    if (activeTop) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+    const routeMap = { home: "", inbox: "inbox", quality: "quality/overview", data: "data/intake" };
+    if (routeMap[target] !== undefined) a.href = makeHref(scope)(routeMap[target]);
+  });
   const counts = menuCounts();
   const { path } = parseHash();
   const u = session.user;
@@ -717,7 +737,7 @@ setInterval(async () => {
     if (!res.ok) return;
     const { v } = await res.json();
     if (lastChange !== null && v !== lastChange) {
-      const busy = document.querySelector(".drawer, dialog[open], .intake-page, .wb-item[aria-selected='true']") || ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+      const busy = document.querySelector(".drawer, dialog[open]") || ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
       if (busy) return;                                    // try again at the next tick; the change is still new
       route({ keepScroll: true });
     }

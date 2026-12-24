@@ -13,6 +13,24 @@ export const STATE = {
   overdue: { label: "Overdue", color: "var(--chart-overdue)" },
   closed: { label: "Closed in 30 days", color: "var(--chart-closed)" },
 };
+// Generalized two-tier Soft Spectrum scientific palette (tokens.css).
+// Fill tier pairs strictly with #0F172A deep ink (10.5–14.3:1 AAA); stroke/ink tier hits 5.36–6.93:1 AA on white.
+export const SPECTRUM = [
+  { key: "g1", label: "Group 1", fill: "var(--sp-1-fill)", ink: "var(--sp-1-ink)" },
+  { key: "g2", label: "Group 2", fill: "var(--sp-2-fill)", ink: "var(--sp-2-ink)" },
+  { key: "g3", label: "Group 3", fill: "var(--sp-3-fill)", ink: "var(--sp-3-ink)" },
+  { key: "g4", label: "Group 4", fill: "var(--sp-4-fill)", ink: "var(--sp-4-ink)" },
+  { key: "g5", label: "Group 5", fill: "var(--sp-5-fill)", ink: "var(--sp-5-ink)" },
+];
+// Diverging heatmap colour helper: calm blue (-2) → neutral #F8FAFC (0) → magenta (+2).
+export function heatColor(z, limit = 2) {
+  const t = Math.max(-1, Math.min(1, Number(z || 0) / limit));
+  if (Math.abs(t) < 0.04) return "var(--sp-heat-mid)";
+  const pct = Math.round(Math.abs(t) * 78);
+  return t < 0
+    ? `color-mix(in srgb, var(--sp-heat-neg) ${pct}%, var(--sp-heat-mid))`
+    : `color-mix(in srgb, var(--sp-heat-pos) ${pct}%, var(--sp-heat-mid))`;
+}
 // Colours are CSS variables, so the dark theme draws its own brighter steps (tokens.css).
 export const SEAL = "var(--chart-seal)";
 export const BELOW = "var(--chart-below)";

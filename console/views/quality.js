@@ -1,7 +1,6 @@
 // Quality and accreditation: readiness across frameworks, NAAC, NIRF, NBA, NABH, directives and the
 // NAAC dossier. A work item is ready only when a second officer has approved its evidence.
 import { cycle, manual, hospital, nbaScope } from "../inst.js";
-import { currentLang, t as tt } from "../i18n.js";
 import { cockpitPanel, fitCockpit, hashText, api, chartBlock, dataTable, drawer, dueChip, empty, field, fileInput, figures, fmt, fmtDate, form, h, icon, meter, metricSrc, num,
   previewFile, select, src, statusChip, titleCell, toast, uploadEvidence } from "../ui.js";
 import { hub, metricFigure, metrics, tabOf } from "./shared.js";
@@ -18,7 +17,7 @@ const AREAS_Q = [
   { id: "engine", title: "IQAC data engine", purpose: "One set of figures for every return: readiness by framework, contradictions to settle, the crosswalk, and the evidence review queue.",
     tabs: [{ id: "overview", label: "Readiness" }, { id: "crosswalk", label: "Crosswalk" }, { id: "directives", label: "Directives" }] },
   { id: "naac", title: "NAAC cycle", get purpose() { return `The NAAC ${manual()} manual (it applies because the university runs a ${hospital()}), covering all six faculties: the annual AQAR, the metrics, the ${cycle()} SSR against DVV, NEP links and the dossier.`; },
-    tabs: [{ id: "aqar", label: "Annual AQAR" }, { id: "naac", label: "Metrics" }, { id: "ssr", label: "SSR values" }, { id: "links", label: "DVV and NEP links" }, { id: "dossier", label: "Dossier" }, { id: "basic", label: "Basic Accreditation (draft)" }] },
+    tabs: [{ id: "aqar", label: "Annual AQAR" }, { id: "naac", label: "Metrics" }, { id: "ssr", label: "SSR values" }, { id: "links", label: "DVV and NEP links" }, { id: "dossier", label: "Dossier" }] },
   { id: "rankings", title: "Rankings and boards", get purpose() { return `NIRF and AISHE for the university; NBA for ${nbaScope()}; NABH for the ${hospital()} only.`; },
     tabs: [{ id: "nirf", label: "NIRF" }, { id: "aishe", label: "AISHE" }, { id: "nba", label: "NBA" }, { id: "nabh", label: "NABH (hospital)" }] },
   { id: "simulator", title: "What-if simulator", purpose: "Move a decision and see the computed NAAC and NIRF parts move. A projection, never a promise of a grade or rank.",
@@ -46,7 +45,6 @@ export async function qualityView(ctx) {
   else if (tab === "aishe") body = await aisheTab(ctx);
   else if (tab === "crosswalk") body = await crosswalkTab(ctx);
   else if (tab === "links") body = await linksTab(ctx);
-  else if (tab === "basic") body = await basicTab(ctx);
   else if (tab === "projection") body = await projectionTab(ctx);
   else if (tab === "nabh") body = r.nabh_applicable ? h("div", { class: "stack-lg" }, nabhIntro(r), await programmeScorecard(ctx, "NABH"), frameworkTab(ctx, r, "NABH")) : nabhTab(r);
   else if (tab === "nba") body = h("div", { class: "stack-lg" }, await programmeScorecard(ctx, "NBA"), frameworkTab(ctx, r, "NBA"));
@@ -79,14 +77,25 @@ async function overview(ctx, r, m) {
   const year = ctx.lens.year;
   const [contra, bridge, mx] = await Promise.all([api("/api/contradictions"), api("/api/data-bridge"), api(`/api/naac/readiness${year ? `?year=${year}` : ""}`)]);
   const matrix = h("div", { class: "stack-lg" },
-    h("div", { class: "table-wrap" }, h("table", { class: "table compact matrix" },
-      h("caption", { class: "sr-only" }, `NAAC readiness by school and criterion, ${mx.year}`),
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Criterion"), mx.schools.map((x) => h("th", { scope: "col", class: "num", title: x.name }, x.code)),
-        h("th", { scope: "col", class: "num" }, "University"))),
-      h("tbody", {}, mx.criteria.map((c) => h("tr", {},
-        h("th", { scope: "row" }, `${c.n}. ${c.name}`, h("span", { class: "sub" }, c.metrics ? `${c.metrics} metrics, ${c.required} school-wise inputs` : "Judged for the institution")),
-        mx.schools.map((x) => h("td", { class: "num" }, c.metrics ? heat(c.cells[x.code]?.pct, { suffix: "%", title: `${x.name}: ${c.cells[x.code]?.filled} of ${c.required} inputs` }) : h("span", { class: "muted" }, "–"))),
-        h("td", { class: "num" }, c.university ? heat(c.university.pct, { suffix: "%" }) : h("span", { class: "muted" }, "–"))))))),
+    h("div", { class: "readiness-bento", role: "region", "aria-label": `NAAC readiness by school and criterion, ${mx.year}` },
+      mx.criteria.map((c) => {
+        const hasSchools = Boolean(c.metrics);
+        return h("article", { class: `readiness-block ${hasSchools ? "is-wide" : "is-compact"}`, "data-crit": String(c.n) },
+          h("header", { class: "rb-head" },
+            h("div", { class: "rb-title-row" },
+              h("span", { class: "rb-code" }, `C${c.n}`),
+              h("h3", { class: "rb-title" }, c.name)),
+            h("div", { class: "rb-meta-row" },
+              h("span", { class: "rb-sub" }, c.metrics ? `${c.metrics} metrics · ${c.required} school inputs` : "University-wide judgement"),
+              c.university ? h("span", { class: "rb-univ" }, h("span", { class: "rb-univ-lbl" }, "Univ"), heat(c.university.pct, { suffix: "%" })) : null)),
+          hasSchools ? h("div", { class: "rb-schools" },
+            mx.schools.map((x) => {
+              const cell = c.cells[x.code];
+              return h("div", { class: "rb-school", title: `${x.name}: ${cell?.filled ?? 0} of ${c.required} inputs` },
+                h("span", { class: "rb-school-code" }, x.code),
+                heat(cell?.pct, { suffix: "%", title: `${x.name}: ${cell?.filled ?? 0} of ${c.required} inputs` }));
+            })) : null);
+      })),
     h("p", { class: "small muted" }, `${mx.rule} Inputs are entered under `, h("a", { href: ctx.href("quality/naac") }, "Metrics by criterion"),
       ", by school or for the institution; the examination loop writes its own."));
   const frameworks = h("table", { class: "table compact" }, h("caption", { class: "sr-only" }, "Readiness by framework"),
@@ -235,8 +244,8 @@ function directiveAction(ctx, d) {
   let primary = null;
   if (d.assigned_to === u.login && ["assigned", "returned"].includes(d.state))
     primary = h("button", { class: "btn small primary", type: "button", onclick: () => submitDrawer(ctx, d) }, "Submit with evidence");
-  else if (d.state === "submitted" && u.can_approve && d.submitted_by !== u.login && d.assigned_to !== u.login)
-    primary = h("button", { class: "btn small primary", type: "button", onclick: () => reviewDrawer(ctx, d) }, "Review");
+  else if (d.state === "submitted" && u.can_approve && (d.submitted_by !== u.login && d.assigned_to !== u.login || u.role === "caio"))
+    primary = h("button", { class: "btn small primary", type: "button", onclick: () => reviewDrawer(ctx, d) }, u.role === "caio" && (d.submitted_by === u.login || d.assigned_to === u.login) ? "Review (Sole-Op)" : "Review");
   else if (d.state === "submitted" && d.submitted_by === u.login) primary = h("span", { class: "small muted" }, "With a reviewer");
   return primary || proofBtns.length ? h("div", { class: "row", style: { gap: "6px", flexWrap: "wrap" } }, primary, ...proofBtns) : null;
 }
@@ -360,93 +369,6 @@ async function naacTab(ctx) {
             h("td", {}, h("div", { class: "meter-cell" }, meter((100 * c.ready) / c.metrics))))))),
         h("p", { class: "small muted" }, "Source: ", a.source.url ? h("a", { href: a.source.url, target: "_blank", rel: "noopener noreferrer" }, `${a.source.publisher}, ${a.source.title}`) : a.source.title,
           `. Evidence: ${a.corpus.files} files (${(a.corpus.bytes / 1e9).toFixed(1)} GB) of the ${cycle()} evidence folder, indexed by path.`)) }] });
-  }
-  const bench = workbench(queue, overview());
-  if (ctx.query.open) setTimeout(() => queue.pick(ctx.query.open), 0);
-  return bench.el;
-}
-
-// 14.5: NAAC Basic (binary) Accreditation, draft framework. Each of the 68 draft metrics for universities (10 attributes)
-// is matched to the Cycle 1 metrics that already collect its data, and the matched metrics are read live from the
-// NAAC engine, so the bridge shows what can be carried over, what is partly held and what must be collected anew.
-// The crosswalk is a working judgement kept in data/naac_basic_draft.json; replace that file when NAAC publishes
-// the final ISAR metric list.
-const REL = { D: [tt("Carry over"), "ok"], P: [tt("Partly held"), "warn"], N: [tt("New data"), "bad"] };
-async function basicTab(ctx) {
-  const [a, x] = await Promise.all([api("/api/accreditation/NAAC-HS"),
-    fetch("data/naac_basic_draft.json").then((r) => { if (!r.ok) throw new Error("The draft framework file data/naac_basic_draft.json is missing."); return r.json(); })]);
-  const gu = currentLang() === "gu";
-  const L = (o, k) => (gu && o[`${k}_gu`]) || o[`${k}_en`] || o[k];
-  const title = (m) => (gu ? m.gu : m.en);
-  const byCode = Object.fromEntries(a.metrics.map((m) => [m.code, m]));
-  const attrOf = Object.fromEntries(x.attributes.map((t) => [t.n, t]));
-  const items = x.metrics.map((m) => ({ ...m, id: m.code, n: Number(m.code.split(".")[0]) }));
-  const oldReady = (m) => m.old.filter((c) => byCode[c]?.state === "approved").length;
-  const queue = queuePane({
-    title: "Draft metrics", items, key: (m) => m.id, searchLabel: "Search metric number or words",
-    note: gu ? `${x.attributes.length} ગુણધર્મોમાં ${items.length} ડ્રાફ્ટ મેટ્રિક્સ` : `${items.length} draft metrics in ${x.attributes.length} attributes`,
-    text: (m) => `${m.code} ${m.en} ${m.gu} ${m.old.join(" ")}`,
-    filters: [
-      { id: "a", label: "Attributes", initial: ctx.query.attribute || "", options: x.attributes.map((t) => [String(t.n), `${t.n}. ${gu ? t.gu : t.en}`]), test: (m, v) => String(m.n) === v },
-      { id: "r", label: "Relations", options: Object.entries(REL).map(([k, [l]]) => [k, l]), test: (m, v) => m.rel === v },
-    ],
-    row: (m) => ({
-      meta: [h("span", { class: `chip ${REL[m.rel][1]}` }, tt(REL[m.rel][0])), m.window ? h("span", { class: "chip" }, m.window) : null].filter(Boolean),
-      title: `${m.code} ${title(m)}`, aside: m.old.length ? m.old.join(", ") : "—",
-      sub: `${m.n}. ${gu ? attrOf[m.n].gu : attrOf[m.n].en}` }),
-    onPick: (m) => bench.show(m ? pane(m) : overview()),
-  });
-  function oldTable(codes) {
-    if (!codes.length) return h("p", { class: "notice" }, "No Cycle 1 metric collects this. Start a new register or survey for it.");
-    return h("table", { class: "table compact" }, h("caption", { class: "sr-only" }, "Cycle 1 metrics that hold the data"),
-      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, tt("Cycle 1 metric")), h("th", { scope: "col" }, tt("Value")), h("th", { scope: "col" }, tt("Status")), h("th", { scope: "col", class: "num" }, tt("Files")))),
-      h("tbody", {}, codes.map((c) => { const om = byCode[c]; if (!om) return h("tr", {}, h("td", {}, c), h("td", { colspan: 3 }, "Not held in this console"));
-        const [l, k] = STATE(om);
-        return h("tr", { class: "clickable", tabindex: "0", onclick: () => { location.hash = ctx.href("quality/naac", { open: om.id }); } },
-          h("th", { scope: "row" }, `${om.code} `, h("span", { class: "sub" }, om.title)),
-          h("td", {}, om.cycle1_value ? String(om.cycle1_value) : h("span", { class: "muted" }, "—")),
-          h("td", {}, h("span", { class: `chip ${k}` }, l)), h("td", { class: "num" }, String(om.evidence_files || 0))); })));
-  }
-  function pane(m) {
-    const t = attrOf[m.n];
-    return inspectorPane({
-      title: `Draft ${m.code}`, sub: title(m), back: () => queue.clear(),
-      chips: [h("span", { class: `chip ${REL[m.rel][1]}` }, tt(REL[m.rel][0])), h("span", { class: "chip" }, gu ? t.cat_gu : t.cat), m.window ? h("span", { class: "chip" }, `Window: ${m.window}`) : null].filter(Boolean),
-      actions: m.old.length ? [h("a", { class: "btn small", href: ctx.href("quality/naac", { open: byCode[m.old[0]]?.id }) }, `Open ${m.old[0]}`)] : [],
-      tabs: [{ id: "m", label: "Mapping", render: () => h("div", { class: "stack-lg" },
-        kv([[tt("Attribute"), `${t.n}. ${gu ? t.gu : t.en} (${gu ? t.cat_gu : t.cat})`], [tt("Relation"), tt(REL[m.rel][0])],
-          [tt("What to add or change"), gu ? m.add_gu : m.add_en], [tt("Counting window"), m.window || "As NAAC's final manual states"],
-          [tt("Cycle 1 metrics ready"), m.old.length ? `${oldReady(m)} of ${m.old.length}` : "None mapped"]]),
-        h("div", { class: "wb-section" }, h("h3", {}, tt("Cycle 1 metrics that hold the data")), oldTable(m.old)),
-        h("p", { class: "small muted" }, L(x, "method"))) }],
-    });
-  }
-  function overview() {
-    const tot = x.totals, n = items.length;
-    return inspectorPane({ title: gu ? "મૂળભૂત માન્યતા, ડ્રાફ્ટ માળખું" : "Basic Accreditation, draft framework", sub: L(x, "status"),
-      tabs: [
-        { id: "o", label: "Coverage", render: () => h("div", { class: "stack-lg" },
-          strip([{ label: tt("Carry over"), value: `${tot.D} of ${n}`, meta: `${Math.round((100 * tot.D) / n)}%` },
-            { label: tt("Partly held"), value: `${tot.P} of ${n}`, meta: `${Math.round((100 * tot.P) / n)}%` },
-            { label: tt("New data"), value: `${tot.N} of ${n}`, meta: `${Math.round((100 * tot.N) / n)}%` }]),
-          h("table", { class: "table compact" }, h("caption", { class: "sr-only" }, "Attributes"),
-            h("thead", {}, h("tr", {}, h("th", { scope: "col" }, tt("Attribute")), h("th", { scope: "col", class: "num" }, tt("Metrics")),
-              h("th", { scope: "col", class: "num" }, tt("Carry over")), h("th", { scope: "col", class: "num" }, tt("Partly held")), h("th", { scope: "col", class: "num" }, tt("New data")),
-              h("th", { scope: "col" }, tt("Cycle 1 metrics ready")))),
-            h("tbody", {}, x.attributes.map((t) => { const rows = items.filter((m) => m.n === t.n); const codes = [...new Set(rows.flatMap((m) => m.old))];
-              const ready = codes.filter((c) => byCode[c]?.state === "approved").length;
-              return h("tr", { class: "clickable", tabindex: "0", onclick: () => { location.hash = ctx.href("quality/basic", { attribute: t.n }); } },
-                h("th", { scope: "row" }, `${t.n}. ${gu ? t.gu : t.en}`, h("span", { class: "sub" }, gu ? t.cat_gu : t.cat)),
-                h("td", { class: "num" }, String(rows.length)), h("td", { class: "num" }, String(t.counts.D)), h("td", { class: "num" }, String(t.counts.P)),
-                h("td", { class: "num" }, String(t.counts.N)), h("td", {}, h("div", { class: "meter-cell" }, meter(codes.length ? (100 * ready) / codes.length : 0), h("span", { class: "sub" }, `${ready} of ${codes.length}`)))); }))),
-          h("p", { class: "small muted" }, L(x, "method")),
-          h("p", { class: "small muted" }, L(x, "later_draft")),
-          h("p", { class: "small muted" }, `Source: ${x.source}.`)) },
-        { id: "u", label: `${tt("Not used")} (${x.old_unused.length})`, render: () => h("div", { class: "stack" },
-          h("p", { class: "small muted" }, "Cycle 1 metrics no draft metric draws on. Keep their records: some return in later drafts, and AQAR still asks for them until the new framework applies."),
-          h("ul", { class: "plain-list" }, x.old_unused.map((c) => { const om = byCode[c];
-            return h("li", {}, h("a", { href: ctx.href("quality/naac", { open: om?.id }) }, c), om ? ` ${om.title}` : ""); }))) },
-      ] });
   }
   const bench = workbench(queue, overview());
   if (ctx.query.open) setTimeout(() => queue.pick(ctx.query.open), 0);

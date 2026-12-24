@@ -157,3 +157,22 @@
   --warn-edge: color-mix(in srgb, var(--warn) 40%, var(--surface));
   --bad-edge: color-mix(in srgb, var(--bad) 40%, var(--surface));
 }
+
+/* Soft Spectrum — generalized two-tier scientific data palette (WCAG-verified).
+   Tier 1 (Fill): calm pastel fills, paired strictly with #0F172A deep ink (10.5:1–14.3:1 AAA).
+   Tier 2 (Ink/Stroke): high-contrast companion strokes/lines/markers (5.36:1–6.93:1 AA on white).
+   Never use Tier 1 pastel fills directly as line strokes, thin borders, or body text on white. */
+:root {
+  --sp-1-fill: #A9C8FF; --sp-1-ink: #2563B8; /* Group 1: Soft blue     (ink 5.91:1 on white) */
+  --sp-2-fill: #C6E4F7; --sp-2-ink: #0E7490; /* Group 2: Light aqua    (ink 5.36:1 on white) */
+  --sp-3-fill: #D7C9F5; --sp-3-ink: #5B4BC4; /* Group 3: Lavender      (ink 6.46:1 on white) */
+  --sp-4-fill: #F4C3E7; --sp-4-ink: #9D2B74; /* Group 4: Soft magenta  (ink 6.93:1 on white) */
+  --sp-5-fill: #FFE1C6; --sp-5-ink: #A14B0C; /* Group 5: Champagne     (ink 5.95:1 on white) */
+  --sp-heat-neg: #2563B8;
+  --sp-heat-mid: #F8FAFC;
+  --sp-heat-pos: #C0267D;
+  --r-card: 6px;
+  --r-control: 6px;
+  --r-badge: 4px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
