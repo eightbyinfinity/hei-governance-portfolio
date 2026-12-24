@@ -140,9 +140,17 @@
   const vMeta = $("#dv-meta");
   const vBody = $("#dv-body");
   const vCopy = $("#dv-copy");
+  const vPrint = $("#dv-print");
+  const vDownload = $("#dv-download");
+  const nativePrint = window.print.bind(window);
   let copyText = null;
+  let currentFile = null; // { name, buf, ct, htmlText, url }
   let lastFocus = null;
-  function closeViewer() { viewer.hidden = true; vBody.replaceChildren(); copyText = null; lastFocus?.focus?.(); }
+  function revokeCurrentFile() {
+    if (currentFile?.url) URL.revokeObjectURL(currentFile.url);
+    currentFile = null;
+  }
+  function closeViewer() { viewer.hidden = true; vBody.replaceChildren(); copyText = null; revokeCurrentFile(); vPrint.hidden = true; vDownload.hidden = true; lastFocus?.focus?.(); }
   $("#dv-close").addEventListener("click", closeViewer);
   viewer.addEventListener("click", (e) => { if (e.target === viewer) closeViewer(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !viewer.hidden) { e.stopPropagation(); closeViewer(); } }, true);
@@ -151,6 +159,40 @@
     try { await navigator.clipboard.writeText(copyText); vCopy.textContent = "Copied"; }
     catch { vCopy.textContent = "Copy is blocked here"; }
     setTimeout(() => { vCopy.textContent = "Copy"; }, 1800);
+  });
+  vDownload.addEventListener("click", () => {
+    if (!currentFile) return;
+    const url = currentFile.url || (currentFile.url = URL.createObjectURL(new Blob([currentFile.buf], { type: currentFile.ct || "application/octet-stream" })));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = currentFile.name || "report";
+    document.body.append(a);
+    a.click();
+    a.remove();
+  });
+  vPrint.addEventListener("click", () => {
+    if (!currentFile) { nativePrint(); return; }
+    if (currentFile.htmlText != null) {
+      const f = vBody.querySelector("iframe");
+      if (f?.contentWindow) {
+        try { f.contentWindow.focus(); f.contentWindow.print(); return; } catch { /* fallback below */ }
+      }
+      const w = window.open("", "_blank");
+      if (w) {
+        w.document.open();
+        w.document.write(currentFile.htmlText);
+        w.document.close();
+        w.focus();
+        setTimeout(() => w.print(), 250);
+        return;
+      }
+    }
+    if ((currentFile.ct || "").includes("pdf") || /\.pdf$/i.test(currentFile.name || "")) {
+      const url = currentFile.url || (currentFile.url = URL.createObjectURL(new Blob([currentFile.buf], { type: "application/pdf" })));
+      const w = window.open(url, "_blank");
+      if (w) { w.focus(); return; }
+    }
+    nativePrint();
   });
 
   function filenameOf(res, u) {
@@ -230,6 +272,9 @@
     vMeta.textContent = "";
     vBody.innerHTML = "<p class='dv-note'>Asking the console for this file…</p>";
     vCopy.hidden = true;
+    vPrint.hidden = true;
+    vDownload.hidden = true;
+    revokeCurrentFile();
     copyText = null;
     const res = await fetch(u.href);
     const ct = (res.headers.get("content-type") || "").toLowerCase();
@@ -244,9 +289,14 @@
       vBody.innerHTML = `<p class="dv-note">The console answered: ${esc(msg)}</p>`;
       return;
     }
+    currentFile = { name, buf, ct, htmlText: null, url: null };
+    vDownload.hidden = false;
+    vPrint.hidden = false;
     if (ct.includes("text/html")) {
+      const htmlText = text();
+      currentFile.htmlText = htmlText;
       const f = document.createElement("iframe");
-      f.className = "dv-frame"; f.setAttribute("sandbox", ""); f.title = name; f.srcdoc = text();
+      f.className = "dv-frame"; f.setAttribute("sandbox", "allow-same-origin allow-modals"); f.title = name; f.srcdoc = htmlText;
       vBody.replaceChildren(f);
     } else if (ct.includes("pdf") || /\.pdf$/i.test(name)) {
       vBody.replaceChildren();
@@ -287,7 +337,7 @@
         vBody.innerHTML = `<p class="dv-note">The console generated this file (${kb(buf.length)}). It has no preview in the browser.</p>`;
       }
     }
-    vBody.insertAdjacentHTML("beforeend", "<p class='dv-foot'>The installed console saves this file to your computer. This online demonstration shows it here, because a hosted page cannot save downloads.</p>");
+    vBody.insertAdjacentHTML("beforeend", "<p class='dv-foot'>Generated live from the console's registers in this tab. Use Print (or Save as PDF) or Download above to inspect and verify the full report.</p>");
   }
 
   // Sample values for the upload-step trial, written into the console's own template.
@@ -369,9 +419,7 @@
     return nativeSetAttribute.call(this, name, value);
   };
   window.print = () => {
-    const n = $("#dv-toast");
-    n.hidden = false;
-    setTimeout(() => { n.hidden = true; }, 3200);
+    nativePrint();
   };
 
   // ------------------------------------------------------------ entering the demonstration

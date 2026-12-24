@@ -85,6 +85,16 @@
 .ab .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ab .row button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer}
 .ab .row button.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+@media print{
+  #boot,#about,#about-pill,#dv-toast{display:none!important}
+  body:has(#dv:not([hidden])) #app{display:none!important}
+  body:has(#dv:not([hidden])) #dv{position:static!important;background:#fff!important;padding:0!important;display:block!important}
+  body:has(#dv:not([hidden])) .dvbox{width:auto!important;max-height:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+  body:has(#dv:not([hidden])) .dvhead .acts,body:has(#dv:not([hidden])) .dv-foot{display:none!important}
+  body:has(#dv:not([hidden])) #dv-body{overflow:visible!important;padding:0!important}
+  body:has(#dv:not([hidden])) .dv-scroll{overflow:visible!important;max-height:none!important}
+  body:has(#dv:not([hidden])) .dv-page{box-shadow:none!important;page-break-after:always;max-width:100%!important;height:auto!important}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -154,12 +164,12 @@
   <div class="dvbox">
     <div class="dvhead">
       <div><h2 id="dv-title">File</h2><p id="dv-meta"></p></div>
-      <div class="acts"><button type="button" id="dv-copy" hidden>Copy</button><button type="button" id="dv-close">Close</button></div>
+      <div class="acts"><button type="button" id="dv-copy" hidden>Copy</button><button type="button" id="dv-print" hidden>Print</button><button type="button" id="dv-download" hidden>Download</button><button type="button" id="dv-close">Close</button></div>
     </div>
     <div id="dv-body"></div>
   </div>
 </div>
-<div id="dv-toast" hidden role="status">Printing is switched off in this online demonstration.</div>
+<div id="dv-toast" hidden role="status">Preparing print preview…</div>
 
 <div id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
   <div class="ab">
@@ -168,7 +178,7 @@
     <ul>
       <li>Every action works and is written to the console's signed, hash-chained ledger, in this tab only.</li>
       <li>Closing or reloading the tab starts again with fresh records.</li>
-      <li>Files the console generates open in a reader here, since a hosted page cannot save downloads.</li>
+      <li>Reports can be previewed, printed (or saved as PDF), and downloaded directly from the viewer.</li>
       <li>The installed console runs on the university's own computer or campus network, with no cloud service.</li>
     </ul>
     <p>Conceived and designed by Ankit Prajapati. <a href="../dossier/index.html">Read the Leadership Readiness Dossier</a></p>
