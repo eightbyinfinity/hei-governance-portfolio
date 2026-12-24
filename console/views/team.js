@@ -167,7 +167,7 @@ async function teamTab(ctx, team, overview) {
   const busy = rows.filter((r) => r.total);
   const STATES = [["open", "Open"], ["overdue", "Overdue"], ["verifying", "Being verified"], ["closed", "Closed"]];
   const inState = (t, v) => v === "overdue" ? !!t.overdue : v === "verifying" ? ["reported", "verified"].includes(t.state) : v === "closed" ? t.state === "closed" : open(t);
-  const overviewPane = () => inspectorPane({ title: "Who is carrying what", sub: "Open and overdue work, what is being verified, and what closed in the last 30 days.",
+  const overviewPane = () => inspectorPane({ title: "Who is carrying what", sub: "All academic years combined — open/overdue work, being verified, and closed in the last 30 days. Switch the top ribbon to 2026-27 to inspect them in the list.",
     tabs: [
       { id: "load", label: "Load by report", render: () => busy.length ? stackedBars({ title: "Load by direct report, including everyone under them", rows: busy, keys: ["overdue", "open", "awaiting", "closed"],
         note: `Each bar counts a post and everyone below it.${busy.length < rows.length ? ` ${rows.length - busy.length} with no tasks are left out.` : ""}`,
@@ -189,7 +189,7 @@ async function teamTab(ctx, team, overview) {
       { id: "new", label: "Latest first", by: (x, y) => y.id - x.id }],
     row: (t) => ({ meta: [stateChip(t), dueChip(t.due_on, t.state === "closed"), t.four_eyes ? h("span", { class: "kind" }, "Countersignature") : null].filter(Boolean),
       title: t.title, aside: trail(t), sub: `${t.assignee.short}, from ${t.assigner_short}${t.with ? `. With ${t.with.short} ${t.with.why}` : ""}`, tone: t.overdue ? "bad" : "" }),
-    empty: empty("No task in your team.", "Tasks given to anyone below you appear here."),
+    empty: empty("No task in your team for this year/semester.", "Switch the top ribbon Academic year (e.g. 2026-27) to see tasks assigned in other years."),
     onPick: async (t) => {
       if (!t) { bench.show(overviewPane()); return; }
       const r = await taskDetail(ctx, t.id, () => ctx.reload());

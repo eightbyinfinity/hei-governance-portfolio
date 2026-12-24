@@ -718,7 +718,142 @@ export async function intakeView(ctx) {
       }
 
       drawPlanSection();
-      wrap.append(toolsCard, uploadForm, planHost);
+      // v15 Browser-Safe 1-Step Auto-Drop Zone + Full Screen Mode + Live Metric Status
+      const liveStatusHost = h("div", { class: "stack" });
+      let isWide = document.body.classList.contains("intake-focus-mode");
+      const expandBtn = h("button", {
+        class: "btn small primary",
+        type: "button",
+        onclick: () => {
+          isWide = !isWide;
+          document.body.classList.toggle("intake-focus-mode", isWide);
+          expandBtn.textContent = isWide ? "Exit Full Screen" : "Full Screen Mode";
+        },
+      }, isWide ? "Exit Full Screen" : "Full Screen Mode");
+
+      const liveStatusBtn = h("button", {
+        class: "btn small",
+        type: "button",
+        onclick: async () => {
+          liveStatusBtn.disabled = true;
+          try {
+            const d = await api("/api/reports/dossier");
+            const rows = (d.criteria || d.extended_profile || []).slice(0, 40).map((r) => ({
+              section: r.section || r.criterion || "—",
+              name: r.name || r.label || r.code || "—",
+              latest: (r.series || []).slice(-1)[0]?.value ?? r.value ?? "—",
+              period: (r.series || []).slice(-1)[0]?.period ?? d.periods?.slice(-1)[0] ?? activeYear,
+            }));
+            liveStatusHost.replaceChildren(
+              h("div", { class: "panel stack" },
+                h("div", { class: "panel-head" },
+                  h("div", {}, h("h3", {}, "Live Metric & Criterion Status"), h("p", {}, `Current DB snapshot compiled from recorded figures & active versions (${activeYear}).`)),
+                  h("a", { class: "btn small", href: "#/quality/naac" }, "Open NAAC Readiness →")),
+                rows.length ? dataTable({
+                  caption: "Live DB metric snapshot",
+                  rows,
+                  columns: [
+                    { key: "section", label: "Section / Criterion" },
+                    { key: "name", label: "Indicator", title: true },
+                    { key: "latest", label: "Latest Value" },
+                    { key: "period", label: "Year" },
+                  ],
+                }) : h("p", { class: "small muted" }, "No live metric rows found yet."),
+              ),
+            );
+          } catch (err) {
+            analyzeErr.textContent = err.message;
+            analyzeErr.hidden = false;
+          } finally {
+            liveStatusBtn.disabled = false;
+          }
+        },
+      }, "Live Metric Status");
+
+      const dropStatus = h("p", { class: "small muted", style: { margin: "4px 0 0" } },
+        "Drop any official template (.csv / .xlsx) or reference document (.pdf / .docx / .json) — preview starts automatically.");
+      const dropInput = h("input", {
+        type: "file",
+        accept: ACCEPT_EXTS,
+        style: { display: "none" },
+        onchange: async () => {
+          const f = dropInput.files?.[0];
+          if (!f) return;
+          currentFile = f;
+          analyzeErr.hidden = true;
+          dropStatus.textContent = `Analyzing ${f.name} (${fileSize(f.size)})…`;
+          try {
+            const fd = new FormData();
+            fd.append("file", f);
+            fd.append("note", noteEl.value.trim());
+            const analyzed = await api("/api/intake/analyze", { method: "POST", form: fd });
+            if (!analyzed.matched_template && !nepOpts) {
+              nepOpts = await api("/api/intake/nep-options").catch(() => []);
+            }
+            plan = analyzed;
+            selectedOps = new Set((analyzed.operations || []).filter((o) => o.action !== "skip").map((o) => o.op_id));
+            domainFilter = "all";
+            drawPlanSection();
+            dropStatus.textContent = `Staged: ${f.name} — review diff below and commit.`;
+            planHost.scrollIntoView({ block: "nearest" });
+          } catch (err) {
+            dropStatus.textContent = `Could not analyze ${f.name}.`;
+            analyzeErr.textContent = err.message;
+            analyzeErr.hidden = false;
+          }
+        },
+      });
+      const dropZone = h("div", {
+        style: {
+          border: "2px dashed var(--edge-strong, #CBD5E1)",
+          borderRadius: "3px",
+          padding: "20px",
+          textAlign: "center",
+          background: "var(--well, #F8FAFC)",
+          cursor: "pointer",
+        },
+        onclick: () => dropInput.click(),
+        ondragover: (e) => { e.preventDefault(); dropZone.style.borderColor = "var(--seal, #4A3AA8)"; },
+        ondragleave: () => { dropZone.style.borderColor = "var(--edge-strong, #CBD5E1)"; },
+        ondrop: (e) => {
+          e.preventDefault();
+          dropZone.style.borderColor = "var(--edge-strong, #CBD5E1)";
+          const f = e.dataTransfer?.files?.[0];
+          if (f) {
+            const dt = new DataTransfer();
+            dt.items.add(f);
+            dropInput.files = dt.files;
+            dropInput.dispatchEvent(new Event("change"));
+          }
+        },
+      },
+        dropInput,
+        h("strong", { style: { display: "block", fontSize: "14px" } }, "Drop any document here (or click to choose)"),
+        dropStatus,
+      );
+
+      const stepBar = h("div", { class: "intake-step-bar" },
+        h("div", { class: "intake-step-pill" }, h("strong", {}, "1. Drop File"), h("span", {}, "CSV, XLSX, PDF, DOCX, JSON — auto-analyzed immediately")),
+        h("div", { class: "intake-step-pill" }, h("strong", {}, "2. Review Diff"), h("span", {}, "Inspect before → after values & Evidence Vault link")),
+        h("div", { class: "intake-step-pill" }, h("strong", {}, "3. Apply Safely"), h("span", {}, "Auto-backup snapshot, ledger seal & 1-click Undo")),
+      );
+
+      const smartTopCard = h("section", { class: "panel stack" },
+        h("div", { class: "panel-head" },
+          h("div", {},
+            h("h3", {}, "Universal Smart Intake — Command Workspace"),
+            h("p", {}, "Local folder scanning & direct Windows D:\\ binding run on the installed desktop server (run.py); browser file drop works right here.")),
+          h("div", { class: "actions" }, liveStatusBtn, expandBtn)),
+        stepBar,
+        dropZone,
+        analyzeErr,
+      );
+
+      const manualDrawer = h("details", { class: "panel" },
+        h("summary", { style: { cursor: "pointer", fontWeight: "600", padding: "4px 0" } }, "Manual / Advanced: Official CSV templates & safety snapshots"),
+        h("div", { class: "stack", style: { marginTop: "12px" } }, toolsCard, uploadForm),
+      );
+      wrap.append(smartTopCard, liveStatusHost, planHost, manualDrawer);
       return wrap;
     };
 
