@@ -158,7 +158,7 @@ function binaryPanel(bin) {
             h("strong", {}, a.name),
             h("span", { class: "small muted" }, `${a.tier} attribute · ${a.evidenced_metrics} of ${a.total_metrics} evidenced`))),
         h("div", { class: "ba-bar" },
-          meter(a.pct, a.pct >= 75 ? "" : a.pct >= 50 ? "warn" : "bad"),
+          meter(a.pct, a.pct >= 75 ? "ok" : a.pct >= 50 ? "warn" : "bad"),
           h("span", { class: "num small" }, `${a.pct}%`))))));
 }
 
