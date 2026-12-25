@@ -128,14 +128,32 @@ export function inspectorPane({ title, sub, chips, tabs, actions, back, foot }) 
   const body = h("div", { class: "wb-body" });
   const tabRow = tabs && tabs.length > 1 ? h("div", { class: "wb-tabs", role: "tablist" }) : null;
   let current = tabs?.[0]?.id;
-  async function show(id) {
+  async function show(id, focusTab = false) {
     current = id;
-    tabRow?.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+    tabRow?.querySelectorAll("button").forEach((b) => {
+      const active = b.dataset.id === id;
+      b.setAttribute("aria-selected", String(active));
+      b.tabIndex = active ? 0 : -1;
+      if (active && focusTab) b.focus();
+    });
     const t = tabs.find((x) => x.id === id);
     body.replaceChildren(skeletonBlock(4));
     try { body.replaceChildren(await t.render()); } catch (err) { body.replaceChildren(h("p", { class: "notice bad" }, err.message)); }
   }
-  if (tabRow) tabRow.append(...tabs.map((t) => h("button", { type: "button", role: "tab", "data-id": t.id, "aria-selected": String(t.id === current), onclick: () => show(t.id) }, tr(t.label))));
+  if (tabRow) {
+    tabRow.append(...tabs.map((t) => h("button", { type: "button", role: "tab", "data-id": t.id, "aria-selected": String(t.id === current), tabindex: t.id === current ? 0 : -1, onclick: () => show(t.id) }, tr(t.label))));
+    tabRow.addEventListener("keydown", (e) => {
+      const btns = [...tabRow.querySelectorAll('button[role="tab"]')];
+      const idx = btns.indexOf(document.activeElement);
+      if (idx < 0 || !btns.length) return;
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % btns.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + btns.length) % btns.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = btns.length - 1;
+      if (next >= 0) { e.preventDefault(); show(btns[next].dataset.id, true); }
+    });
+  }
   if (tabs?.length) show(current);
   return h("section", { class: "wb-inspector", "aria-live": "polite", "aria-label": typeof title === "string" ? title : "Details" },
     title || sub || back || (chips && chips.length) || (actions && actions.length) ? h("div", { class: "wb-ihead" },

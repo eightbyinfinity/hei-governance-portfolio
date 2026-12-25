@@ -15,6 +15,7 @@ const GU = {
   // 15.1: Navigation, Audit Cadence & Proactive Pulse
   "Desk": "ડેસ્ક", "Tasks": "કાર્યો", "Readiness": "સજ્જતા", "Intake": "ઇન્ટેક", "Assign": "સોંપો",
   "Audit cadence": "ઓડિટ સમયપત્રક", "Proactive pulse": "સક્રિય સ્થિતિ",
+  "NAAC Binary (IRBA/10)": "NAAC બાઈનરી (IRBA/10)", "Display and accessibility": "દેખાવ અને સુગમતા",
   // 13.5: Executive greeting & collapsible sidebar rail
   "Good morning": "શુભ પ્રભાત", "Good afternoon": "શુભ બપોર", "Good evening": "શુભ સાંજ",
   "Collapse sidebar": "સાઇડબાર સંકેલો", "Expand sidebar": "સાઇડબાર વિસ્તારો",
@@ -99,6 +100,7 @@ const HI = {
   // 15.1: Navigation, Audit Cadence & Proactive Pulse
   "Desk": "डेस्क", "Tasks": "कार्य", "Readiness": "तत्परता", "Intake": "इनटेक", "Assign": "सौंपें",
   "Audit cadence": "ऑडिट समय-चक्र", "Proactive pulse": "सक्रिय स्थिति",
+  "NAAC Binary (IRBA/10)": "NAAC बाइनरी (IRBA/10)", "Display and accessibility": "प्रदर्शन और सुगमता",
   // 13.5: Executive greeting & collapsible sidebar rail
   "Good morning": "सुप्रभात", "Good afternoon": "शुभ दोपहर", "Good evening": "शुभ संध्या",
   "Collapse sidebar": "साइडबार समेटें", "Expand sidebar": "साइडबार फैलाएँ",

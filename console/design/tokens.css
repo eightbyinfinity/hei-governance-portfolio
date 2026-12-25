@@ -175,4 +175,64 @@
   --r-control: 6px;
   --r-badge: 4px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Archival Heritage Seal (statutory locks, approved dossiers, official stamps) */
+  --heritage-gold: #8A6A1C;
+  --heritage-tint: #FBF7EC;
+  --heritage-edge: #D7C492;
+  --obsidian-rim: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-theme="dark"] {
+  --heritage-gold: #E6C165;
+  --heritage-tint: color-mix(in srgb, #E6C165 13%, var(--surface));
+  --heritage-edge: color-mix(in srgb, #E6C165 36%, var(--surface));
+  --obsidian-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* High Contrast AAA override (GIGW 3.0 / WCAG 2.2 AAA readability) */
+:root[data-contrast="hc"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --raised: #FFFFFF;
+  --well: #F3F4F6;
+  --ink: #020617;
+  --muted: #1E293B;
+  --rule: #334155;
+  --rule-soft: #64748B;
+  --control: #0F172A;
+  --edge: #334155;
+  --edge-strong: #0F172A;
+  --hairline: rgba(2, 6, 23, 0.35);
+  --hairline-strong: rgba(2, 6, 23, 0.65);
+  --sp-1-ink: #1D4ED8;
+  --ok: #047857;
+  --warn: #B45309;
+  --bad: #B91C1C;
+}
+:root[data-theme="dark"][data-contrast="hc"] {
+  --bg: #020617;
+  --surface: #090D16;
+  --raised: #0F172A;
+  --well: #111827;
+  --ink: #FFFFFF;
+  --muted: #E2E8F0;
+  --rule: #94A3B8;
+  --rule-soft: #475569;
+  --control: #CBD5E1;
+  --edge: #64748B;
+  --edge-strong: #CBD5E1;
+  --hairline: rgba(248, 250, 252, 0.30);
+  --hairline-strong: rgba(248, 250, 252, 0.65);
+  --ok: #34D399;
+  --warn: #FBBF24;
+  --bad: #FCA5A5;
+}
+
+/* Reduced Motion Kill-Switch */
+:root[data-reduced-motion="true"] {
+  --t-quick: 0ms;
+  --t-panel: 0ms;
+  --ease: linear;
+  --ease-out: linear;
 }

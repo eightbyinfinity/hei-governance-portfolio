@@ -242,6 +242,17 @@ export function tabNav(items, current, label) {
   const nav = h("nav", { class: "tabs has-ink", "aria-label": label },
     items.map((x) => h("a", { href: x.href, "aria-current": x.id === current ? "page" : null },
       t(x.label), x.n !== undefined && x.n !== null ? h("span", { class: "n" }, String(x.n)) : null)), ink);
+  const links = [...nav.querySelectorAll("a")];
+  nav.addEventListener("keydown", (e) => {
+    const idx = links.indexOf(document.activeElement);
+    if (idx < 0 || !links.length) return;
+    let next = -1;
+    if (e.key === "ArrowRight") next = (idx + 1) % links.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + links.length) % links.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = links.length - 1;
+    if (next >= 0) { e.preventDefault(); links[next].focus(); }
+  });
   const key = items.map((x) => x.id).join("|");
   const place = (tries = 0) => {
     if (!nav.isConnected) { if (tries < 30) requestAnimationFrame(() => place(tries + 1)); return; }
@@ -283,6 +294,40 @@ export function hashText(full, shown, tag = "code") {
   return el;
 }
 
+/** Archival SHA provenance chip: displays concise label + truncated hex and copies full digest on click. */
+export function provenanceChip(sha, label = "SHA") {
+  if (!sha) return null;
+  const full = String(sha);
+  const short = full.length > 12 ? `${full.slice(0, 6)}…${full.slice(-4)}` : full;
+  const btn = h("button", { class: "prov-chip", type: "button", title: `Copy ${label} digest: ${full}`,
+    "aria-label": `Copy ${label} digest ${full}` },
+    icon("lock", 14), h("span", { class: "prov-lbl" }, `${label}:`), h("code", { class: "hash" }, short));
+  let timer = null;
+  btn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(full);
+      clearTimeout(timer);
+      btn.classList.add("copied");
+      btn.querySelector("code").textContent = "Copied";
+      timer = setTimeout(() => { btn.classList.remove("copied"); btn.querySelector("code").textContent = short; }, 1400);
+      toast(`${label} digest copied`);
+    } catch { toast("Copy failed. Select digest manually.", "bad"); }
+  });
+  return btn;
+}
+
+/** Constructive One Nation, One Data cross-portal parity banner (green verified seal vs flagged variance). */
+export function zeroVarianceBanner({ status, figure_mismatches = 0, metric_mismatches = 0, record_mismatches = 0 }) {
+  const ok = status === "RECONCILED_OK";
+  return h("div", { class: `zero-variance-seal ${ok ? "is-ok" : "is-warn"}`, role: "status" },
+    h("span", { class: "zv-dot", "aria-hidden": "true" }),
+    h("strong", {}, ok ? "Cross-portal parity verified (RECONCILED_OK)" : `Cross-portal variance flagged (${figure_mismatches} figure${figure_mismatches === 1 ? "" : "s"})`),
+    h("span", { class: "zv-meta" }, ok
+      ? `0 figure drift across AISHE, NAAC, and NIRF snapshots${metric_mismatches || record_mismatches ? ` · ${metric_mismatches + record_mismatches} narrative/DVV review note(s)` : ""}`
+      : `${figure_mismatches} figure contradiction(s) across returns must be reconciled before statutory export lock.`));
+}
+
 export function progressRing(pct, { size = 38, kind = "", label } = {}) {
   const v = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
   const r = 15, c = +(2 * Math.PI * r).toFixed(2), off = +(c * (1 - v / 100)).toFixed(2);
@@ -302,7 +347,11 @@ export function figures(items) {
   const band = h("div", { class: "figures", role: "list" }, list.map((f) => {
     const metaText = (f.meta || []).filter(Boolean).map((x) => (typeof x === "string" ? x : x.textContent || "")).join(". ");
     const tag = f.onClick ? "button" : f.href ? "a" : "div";
-    const valEl = h("span", { class: "figure-value" }, f.value === null || f.value === undefined || f.value === "" ? "None" : f.value, f.unit ? h("span", { class: "unit" }, f.unit) : null);
+    const rawVal = f.value === null || f.value === undefined || f.value === "" ? "None" : String(f.value);
+    const fracMatch = /^([0-9,.]+)(\s+(?:of|\/)\s+[0-9,.]+.*)$/i.exec(rawVal);
+    const valEl = h("span", { class: "figure-value" },
+      fracMatch ? [fracMatch[1], h("span", { class: "figure-frac-denom" }, fracMatch[2])] : rawVal,
+      f.unit ? h("span", { class: "unit" }, f.unit) : null);
     return h(tag, { class: `figure${f.dim ? " dim" : ""}${f.kind ? ` ${f.kind}` : ""}${f.ring ? " has-ring" : ""}`, role: "listitem", title: metaText || null,
       type: f.onClick ? "button" : null, href: f.href || null, onclick: f.onClick || null,
       "aria-label": f.onClick ? `${f.label}: ${f.value}. Show how it is worked out` : null },
@@ -331,12 +380,12 @@ export function verdict(state, title, detail) {
 // ------------------------------------------------ data table
 // columns: [{ key, label, render(row), num, title, sort(row) }]. One title column wraps to two lines;
 // every other column stays on one line. Rows open in the drawer when onOpen is given.
-export function dataTable({ columns, rows, onOpen, caption, pageSize = 15, initialSort }) {
+export function dataTable({ columns, rows, onOpen, caption, pageSize = 15, initialSort, freezeFirst = false }) {
   let sortKey = initialSort?.key ?? null, sortDir = initialSort?.dir ?? 1, page = 0;
   const tbody = h("tbody", {});
   const thead = h("thead", {});
   const pager = h("div", { class: "pager" });
-  const wrap = h("div", {}, h("div", { class: "table-wrap" }, h("table", {}, caption ? h("caption", { class: "sr-only" }, caption) : null, thead, tbody)), pager);
+  const wrap = h("div", {}, h("div", { class: "table-wrap" }, h("table", { class: freezeFirst ? "freeze-first" : null }, caption ? h("caption", { class: "sr-only" }, caption) : null, thead, tbody)), pager);
   function renderHead() {
     clear(thead).append(h("tr", {}, columns.map((c) => {
       const sorted = sortKey === c.key;

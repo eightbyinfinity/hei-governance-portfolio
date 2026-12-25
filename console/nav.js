@@ -92,8 +92,8 @@ export function locate(area, tab, u) {
 }
 
 // What a post may see of the map: headings, their pages and each page's tabs, with what the post may not open taken out.
-export function visibleMenu(u, areaAllowed) {
-  const okRoute = (r) => ok(r, u) && areaAllowed(r.route.split("/")[0] || "");
+export function visibleMenu(u, areaAllowed, modAllowed = () => true) {
+  const okRoute = (r) => ok(r, u) && areaAllowed(r.route.split("/")[0] || "") && modAllowed(r.route);
   return MENU.map((m) => ({ ...m, pages: pagesOf(m).filter((p) => ok(p, u)).map((p) => ({ ...p, routes: p.routes.filter(okRoute) })).filter((p) => p.routes.length) }))
     .filter((m) => m.pages.length);
 }

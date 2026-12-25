@@ -24,13 +24,21 @@ import { homeView } from "./views/home.js";
 import { assignView } from "./views/dispatch.js";
 import { intakeView } from "./views/intake.js";
 
-import { applyTheme, currentTheme, setTheme, storedTheme } from "./theme.js";
+import {
+  applyContrast, applyDensity, applyMotion, applyTheme,
+  currentContrast, currentDensity, currentMotion, currentTheme,
+  setContrast, setDensity, setMotion, setTheme,
+  storedContrast, storedDensity, storedMotion, storedTheme,
+} from "./theme.js";
 import { watchEdges } from "./edge.js";
 import { locate, visibleMenu } from "./nav.js";
 import { setInstitution } from "./inst.js";
 import { LANGS, currentLang, setLang, t } from "./i18n.js";
 
 applyTheme(storedTheme());
+applyContrast(storedContrast());
+applyDensity(storedDensity());
+applyMotion(storedMotion());
 
 const RAIL_KEY = "bu-nav-collapsed";
 let railCollapsed = (() => { try { return localStorage.getItem(RAIL_KEY) === "1"; } catch { return false; } })();
@@ -396,6 +404,9 @@ function renderShell() {
     u.must_change ? null : ledgerEl,
     u.must_change || !u.post ? null : bellEl,
     langSel,
+    u.must_change ? null : h("button", { class: "bar-btn icon-ghost display-a11y-btn", type: "button",
+      "aria-label": t("Display and accessibility"), title: t("Display and accessibility"), onclick: openDisplaySettings },
+      h("span", { class: "aa-glyph", "aria-hidden": "true" }, "Aa")),
     u.must_change ? null : h("button", { class: "bar-btn icon-ghost help-btn", type: "button", "aria-label": t("Help"), title: t("Help"), onclick: openHelp }, icon("help", 17)),
     themeBtn,
     h("a", { class: "bar-btn account-pill", href: "#/account", title: t("Your account") }, icon("user", 16), h("span", { class: "user-label" }, u.post ? u.post.short : u.display_name.split(",")[0])));
@@ -414,6 +425,16 @@ function renderShell() {
 // Persistent stateful sidebar (13.4): built once per session/language, updated in-place so transitions,
 // accordions, chevron motion and hover/focus states work smoothly with zero DOM thrashing.
 const areaOk = (code) => { const a = AREAS.find((x) => x.code === code); return !!a && allowed(a); };
+const modOk = (r) => {
+  const m = session.profile?.modules;
+  if (!m) return true;
+  if (r === "quality/nabh" && m.nabh === false) return false;
+  if (r === "quality/nba" && m.nba === false) return false;
+  if (r === "quality/nirf" && m.nirf === false) return false;
+  if (r === "quality/aishe" && m.aishe === false) return false;
+  if (r === "students/abc" && m.abc_apaar === false) return false;
+  return true;
+};
 const expandedGroups = new Set();
 let openFor = "", menuRefs = null;
 
@@ -579,7 +600,7 @@ function updateShell(areaCode, scope) {
   const { path } = parseHash();
   const u = session.user;
   const here = areaCode === "account" ? null : locate(areaCode, path[1], u);
-  const menu = visibleMenu(u, areaOk);
+  const menu = visibleMenu(u, areaOk, modOk);
   const pageKey = here ? `${here.heading.code}|${here.page.label}` : "";
   if (pageKey !== openFor) {
     openFor = pageKey;
@@ -666,6 +687,31 @@ function renderLedger() {
 }
 
 // ------------------------------------------------ help: the tours and the keys live here, not on the daily screens
+function openDisplaySettings() {
+  if (document.querySelector("dialog[open]")) return;
+  const host = h("div", { class: "stack display-a11y-grid" });
+  const seg = (label, current, options, onPick) => h("div", { class: "da-row" },
+    h("span", { class: "da-label" }, label),
+    h("div", { class: "da-seg", role: "group", "aria-label": label },
+      options.map(([val, txt]) => h("button", {
+        type: "button",
+        class: `da-opt${current === val ? " is-on" : ""}`,
+        "aria-pressed": String(current === val),
+        onclick: () => { onPick(val); render(); },
+      }, txt))));
+  const render = () => {
+    clear(host).append(
+      seg("Surface palette", currentTheme(), [["light", "Register Paper"], ["dark", "Obsidian Dark"]], (v) => setTheme(v)),
+      seg("Contrast standard", currentContrast(), [["normal", "Standard AA"], ["hc", "High Contrast AAA"]], (v) => setContrast(v)),
+      seg("Reading density", currentDensity(), [["briefing", "Executive Briefing"], ["audit", "Statutory Audit"]], (v) => setDensity(v)),
+      seg("Motion preference", currentMotion(), [["full", "Standard Motion"], ["reduced", "Reduced Motion"]], (v) => setMotion(v)),
+      h("p", { class: "small muted" }, "Settings save locally in this browser. High Contrast AAA enforces 7:1+ ink ratios and heavy hairlines; Statutory Audit tightens tables without dropping any font below 13 px."),
+    );
+  };
+  render();
+  openDialog("Display and accessibility", host);
+}
+
 function openHelp() {
   if (document.querySelector("dialog[open]")) return;
   const u = session.user;
@@ -678,7 +724,10 @@ function openHelp() {
       h("dt", {}, "Ctrl K"), h("dd", {}, "Search records, resolutions, directives and councils"),
       h("dt", {}, "Alt A"), h("dd", {}, "Assign a task"),
       h("dt", {}, "J and K"), h("dd", {}, "Step through the Inbox; Enter opens the item"),
-      h("dt", {}, "Esc"), h("dd", {}, "Close a drawer or dialog"))));
+      h("dt", {}, "Arrow Left / Right"), h("dd", {}, "Move focus smoothly across tab strips (Home / End jumps to ends)"),
+      h("dt", {}, "Esc"), h("dd", {}, "Close a drawer or dialog")),
+    h("h3", {}, "Accessibility & GIGW 3.0 compliance"),
+    h("p", { class: "small muted" }, "Designed against WCAG 2.2 AA and GIGW 3.0 guidelines: offline bundled EN / HI (Devanagari) / GU (Gujarati) fonts, >= 13 px typography, 44 px minimum target safety, optional High Contrast AAA (7:1+), and Reduced Motion kill-switch under Display (Aa).")));
 }
 
 // ------------------------------------------------ search

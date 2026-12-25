@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="design/tokens.css">
-<link rel="stylesheet" href="design/components.css">
+<link rel="stylesheet" href="design/tokens.css?v=15.2.0">
+<link rel="stylesheet" href="design/components.css?v=15.2.0">
 <style>
 #boot{position:fixed;inset:0;z-index:2000;background:var(--bg,#F1F3F5);color:var(--ink,#0F172A);overflow:auto;font-family:"IBM Plex Sans",system-ui,sans-serif;transition:opacity .35s}
 #boot.gone{opacity:0}
@@ -113,7 +113,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Nothing is installed, nothing is kept</b><span>No sign-up. Changes you make stay in this tab and disappear when you close it.</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 5.5a3 3 0 010 5.6M18.5 19c-.3-1.8-1-3.2-2-4.2"/></svg><div><b>See it from any desk</b><span>Enter as Head, Institutional Effectiveness &amp; Digital Governance (shown in the prototype as Chief AI Officer), the Registrar, the Vice-Chancellor, the IQAC Director or the auditor, and each sees its own work.</span></div></li>
       </ul>
-      <p class="by">Conceived and designed by Ankit Prajapati, Ahmedabad. Version 15.1, December 2026. <a href="../index.html">Back to the portfolio</a></p>
+      <p class="by">Conceived and designed by Ankit Prajapati, Ahmedabad. Version 15.2, December 2026. <a href="../index.html">Back to the portfolio</a></p>
     </section>
 
     <section class="card" aria-live="polite">
@@ -174,13 +174,23 @@
 <div id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
   <div class="ab">
     <h2 id="about-title">About this demonstration</h2>
-    <p>This is the Statutory Executive Console, version 15.1, running its own server code inside your browser on sample records of a demonstration institution.</p>
+    <p>This is the Statutory Executive Console, version 15.2, running its own server code inside your browser on sample records of a demonstration institution.</p>
     <ul>
       <li>Every action works and is written to the console's signed, hash-chained ledger, in this tab only.</li>
       <li>Closing or reloading the tab starts again with fresh records.</li>
       <li>Reports can be previewed, printed (or saved as PDF), and downloaded directly from the viewer.</li>
       <li>The installed console runs on the university's own computer or campus network, with no cloud service.</li>
     </ul>
+    <h3 style="margin:12px 0 6px;font-size:15px">Server vs. browser sandbox parity</h3>
+    <table class="table compact" style="margin-bottom:12px;font-size:13px">
+      <thead><tr><th>Capability</th><th>Installed Server</th><th>Browser Sandbox</th></tr></thead>
+      <tbody>
+        <tr><td>Database &amp; locks</td><td>SQLite WAL + file locks</td><td>In-tab WASM memory SQLite</td></tr>
+        <tr><td>Statutory math &amp; Binary</td><td>Deterministic Python Decimal</td><td>Identical Python via Pyodide</td></tr>
+        <tr><td>AI &amp; OCR engines</td><td>Campus Ollama / Claude / PyMuPDF</td><td>Built-in template drafting</td></tr>
+        <tr><td>Network persistence</td><td>On-prem server + nightly backups</td><td>Tab-scoped · zero server egress</td></tr>
+      </tbody>
+    </table>
     <p>Conceived and designed by Ankit Prajapati. <a href="../dossier/index.html">Read the Leadership Readiness Dossier</a></p>
     <div class="row">
       <button type="button" class="primary" id="about-tour">Open the walkthrough</button>
@@ -193,6 +203,6 @@
 
 <script>window.__DEMO = {"base": "runtime/", "packages": ["runtime/fastapi-0.136.1-py3-none-any.whl", "runtime/starlette-1.0.0-py3-none-any.whl", "runtime/pydantic-2.14.4-py3-none-any.whl", "runtime/pydantic_core-2.50.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl", "runtime/anyio-4.13.0-py3-none-any.whl", "runtime/sniffio-1.3.1-py3-none-any.whl", "runtime/typing_extensions-4.16.0-py3-none-any.whl", "runtime/annotated_types-0.7.0-py3-none-any.whl", "runtime/typing_inspection-0.4.5-py3-none-any.whl", "runtime/idna-3.11-py3-none-any.whl", "runtime/annotated_doc-0.0.7-py3-none-any.whl", "runtime/python_multipart-0.0.34-py3-none-any.whl", "runtime/openpyxl-3.1.5-py2.py3-none-any.whl", "runtime/et_xmlfile-2.0.0-py3-none-any.whl", "runtime/segno-1.6.6-py3-none-any.whl"], "later": ["runtime/pypdf-7.3.1-py3-none-any.whl"], "pdfjs": "runtime/"};</script>
 <script src="runtime/pyodide.js"></script>
-<script src="shim.js?v=15.1.2"></script>
+<script src="shim.js?v=15.2.0"></script>
 </body>
 </html>

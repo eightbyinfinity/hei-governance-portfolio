@@ -1,4 +1,4 @@
-/* Live demonstration host for the Statutory Executive Console (14.4).
+/* Live demonstration host for the Statutory Executive Console (15.2).
    The console's own Python server code runs in this browser tab (Pyodide). This file starts it, passes the page's
    /api requests to it instead of the network, and shows files the console generates, since a hosted page cannot
    save downloads. Nothing here changes what the console computes. */
@@ -9,7 +9,7 @@
   const BASE = abs(CFG.base || "runtime/");
   const PKGS = (CFG.packages || []).map(abs);
   const LATER = (CFG.later || []).map(abs);
-  const PDFJS = CFG.pdfjs || "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  const PDFJS = CFG.pdfjs || "runtime/";
 
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -70,7 +70,7 @@
     mark(2, "run", "FastAPI, Starlette, Pydantic and openpyxl");
     await py.loadPackage(PKGS, { messageCallback: () => {}, errorCallback: (m) => console.warn(m) });
     mark(3, "run", "Reading the console's code");
-    const files = await fetchJSONWithProgress("py-core.json?v=15.1.2", (n) => {
+    const files = await fetchJSONWithProgress("py-core.json?v=15.2.0", (n) => {
       steps[2].querySelector(".sub").textContent = `Reading the console's code, ${kb(n)}`;
     });
     writeFiles(files);
@@ -432,7 +432,7 @@
       }
       location.hash = hash || "#/";
       document.getElementById("app").hidden = false;
-      await import("./app.js");
+      await import("./app.js?v=15.2.0");
       bootEl.classList.add("gone");
       setTimeout(() => { bootEl.hidden = true; }, 400);
     } catch (e) {

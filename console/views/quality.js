@@ -2,7 +2,7 @@
 // NAAC dossier. A work item is ready only when a second officer has approved its evidence.
 import { cycle, manual, hospital, nbaScope } from "../inst.js";
 import { cockpitPanel, fitCockpit, hashText, api, chartBlock, dataTable, drawer, dueChip, empty, field, fileInput, figures, fmt, fmtDate, form, h, icon, meter, metricSrc, num,
-  previewFile, select, src, statusChip, titleCell, toast, uploadEvidence } from "../ui.js";
+  previewFile, provenanceChip, select, src, statusChip, titleCell, toast, uploadEvidence, zeroVarianceBanner } from "../ui.js";
 import { hub, metricFigure, metrics, tabOf } from "./shared.js";
 import { columns, heat, inspectorPane, kv, queuePane, strip, workbench } from "../kit.js";
 import { aqarTab, crosswalkTab, metricEvidence, nabhIntro, nirfReturnSection, projectionTab } from "./returns.js";
@@ -54,10 +54,18 @@ export async function qualityView(ctx) {
   else body = await dossierTab(ctx);
 
   const qa = AREAS_Q.find((a) => a.tabs.some((x) => x.id === tab));
+  const mods = r.modules || {};
+  const visibleTabs = qa.tabs.filter((x) => {
+    if (x.id === "nabh" && mods.nabh === false) return false;
+    if (x.id === "nba" && mods.nba === false) return false;
+    if (x.id === "nirf" && mods.nirf === false) return false;
+    if (x.id === "aishe" && mods.aishe === false) return false;
+    return true;
+  });
   return hub(ctx, {
     area: "quality", title: qa.title, current: tab, trail: [["Accreditation", ctx.href("quality/overview")], [qa.title]],
     purpose: qa.purpose,
-    tabs: qa.tabs.map((t) => ({ ...t, n: t.id === "directives" ? (mine + toReview || null) : null })),
+    tabs: visibleTabs.map((t) => ({ ...t, n: t.id === "directives" ? (mine + toReview || null) : null })),
     figuresEl: ["aqar", "crosswalk", "projection"].includes(tab) ? null : figures([
       naac ? { value: `${naac.approved} of ${naac.items}`, label: "NAAC items ready", meta: [`${naac.in_progress} in progress`, `${naac.overdue} overdue`] } : null,
       { value: String(dirs.filter((d) => d.state !== "approved").length), label: "Open directives", meta: [`${mine} assigned to you`, `${toReview} for your review`] },
@@ -118,13 +126,40 @@ async function overview(ctx, r, m) {
     h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Indicator"), h("th", { scope: "col", class: "num" }, "Latest"), h("th", { scope: "col" }, "Year"))),
     h("tbody", {}, r.extended_profile.map((x) => h("tr", {}, h("th", { scope: "row" }, x.name, h("span", { class: "sub" }, `Section ${x.section}`)),
       h("td", { class: "num" }, x.latest ? fmt(x.latest.value, x.unit) : h("span", { class: "muted" }, "Missing")), h("td", {}, x.latest?.period || "")))));
-  const left = inspectorPane({ title: `Readiness, ${mx.year}`, sub: "Where each school stands on each criterion, and each framework overall.",
-    tabs: [{ id: "m", label: "By school and criterion", render: () => matrix }, { id: "f", label: "By framework", render: () => frameworks },
-      { id: "e", label: "Extended Profile", render: () => ep }] });
+  const left = inspectorPane({ title: `Readiness, ${mx.year}`, sub: "Where each school stands on each criterion, each framework overall, and NAAC Binary 10-attribute norms.",
+    tabs: [
+      { id: "m", label: "By school and criterion", render: () => matrix },
+      { id: "b", label: "NAAC Binary (IRBA/10)", render: () => binaryPanel(r.binary_readiness) },
+      { id: "f", label: "By framework", render: () => frameworks },
+      { id: "e", label: "Extended Profile", render: () => ep },
+    ] });
   const right = inspectorPane({ title: "Settle first", sub: "Sources that disagree, and figures that wait for an office.",
     tabs: [{ id: "c", label: `Disagreements${contra.items?.length ? ` (${contra.items.length})` : ""}`, render: () => shieldPanel(ctx, contra, { limit: 12, compact: true }) },
       { id: "b", label: "Where figures come from", render: () => bridgePanel(ctx, bridge, { limit: 12, compact: true }) }] });
-  return h("div", { class: "workbench duo" }, left, right);
+  return h("div", { class: "stack" },
+    r.reconciliation ? zeroVarianceBanner(r.reconciliation) : null,
+    h("div", { class: "workbench duo" }, left, right));
+}
+
+function binaryPanel(bin) {
+  if (!bin) return empty("NAAC Binary readiness data unavailable.");
+  const statusKind = bin.meets_threshold ? "ok" : "warn";
+  return h("div", { class: "stack-lg" },
+    h("div", { class: "binary-head-summary" },
+      h("div", {},
+        h("strong", {}, `${bin.category_label} norm: ${bin.evidenced_indicators} of ${bin.required_indicators} indicators (${bin.achieved_pct}%)`),
+        h("p", { class: "small muted" }, `${bin.reference}. Threshold for eligibility: ${bin.pass_threshold_pct}%.`)),
+      h("span", { class: `chip ${statusKind}` }, bin.meets_threshold ? "Above threshold" : "Below threshold")),
+    h("div", { class: "binary-attr-list" },
+      (bin.attributes || []).map((a) => h("div", { class: "binary-attr-row" },
+        h("div", { class: "ba-meta" },
+          h("span", { class: "rl-code" }, a.id),
+          h("div", { class: "ba-txt" },
+            h("strong", {}, a.name),
+            h("span", { class: "small muted" }, `${a.tier} attribute · ${a.evidenced_metrics} of ${a.total_metrics} evidenced`))),
+        h("div", { class: "ba-bar" },
+          meter(a.pct, a.pct >= 75 ? "" : a.pct >= 50 ? "warn" : "bad"),
+          h("span", { class: "num small" }, `${a.pct}%`))))));
 }
 
 // ------------------------------------------------ one framework's catalogue

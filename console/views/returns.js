@@ -413,11 +413,16 @@ export async function projectionTab(ctx) {
         { key: "set", label: "What-if", render: (m) => numIn(state.naac.metric_gp[m.code], (v) => { state.naac.metric_gp[m.code] = v; }, { min: 0, max: 4, step: 0.05, placeholder: "0 to 4", "aria-label": `Grade point for ${m.code}` }) },
       ] }));
 
+    const integ = r.integrity || {};
     const nirf = h("section", { class: "panel stack-lg" },
       h("div", { class: "row between" }, h("h2", {}, `NIRF: estimated score (${r.year} figures)`),
         h("div", { class: "big-figure" }, num(r.score), h("span", { class: "unit" }, ` of 100 so far; ${num(r.awaiting_weighted)} awaiting estimates`))),
-      h("p", { class: "notice" }, r.method.note, ` ${num(r.awaiting_weighted)} weighted marks are still waiting for an estimate and count as 0.`),
+      h("p", { class: "notice" }, r.method.note, ` ${num(r.awaiting_weighted)} weighted marks are still waiting for an estimate and count as 0.`,
+        integ.rp_penalty ? ` Integrity deduction active: −${num(integ.rp_penalty)} RP marks.` : " Exact Decimal arithmetic · 0 integrity deductions."),
       h("ol", { class: "steps" }, r.method.steps.map((s) => h("li", {}, s))),
+      h("div", { class: "field-row" },
+        field("Retracted papers (NIRF RP −1.50 each)", numIn(state.nirf.retracted_papers ?? integ.retracted_papers ?? 0, (v) => { state.nirf.retracted_papers = v; }, { min: 0, step: 1, placeholder: "0" }), "Negative adjustment under NIRF integrity norm."),
+        field("Excessive self-citations (−0.25 each)", numIn(state.nirf.excessive_self_citations ?? integ.excessive_self_citations ?? 0, (v) => { state.nirf.excessive_self_citations = v; }, { min: 0, step: 1, placeholder: "0" }), "Deducted from RP before weighting.")),
       h("div", { class: "field-row wrap3" }, Object.values(r.inputs).map((i) => field(i.label,
         numIn(state.nirf.inputs[i.key] ?? i.value, (v) => { state.nirf.inputs[i.key] = v; }, { min: 0, max: 100, step: 0.01, placeholder: "0 to 100" }), `${i.from}${i.note ? `. ${i.note}` : ""}`))),
       dataTable({ caption: "NIRF sub-parameters", rows: r.parts, pageSize: 15, columns: [

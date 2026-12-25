@@ -108,8 +108,18 @@ async function ledgerTab(ctx, merkle) {
   const entries = await api("/api/ledger?limit=200");
   const serverOut = h("div", {}, verdict(null, "Server check not run yet", "Runs when you select the button."));
   const browserOut = h("div", {}, verdict(null, "Browser check not run yet", "Recomputes every hash shown below in this browser."));
+  const tamperOut = h("div", {});
   const checks = new Map();
   const tableHost = h("div", {});
+  async function runTamperDrill() {
+    tamperOut.replaceChildren(verdict(null, "Running non-destructive 1-bit tamper simulation…"));
+    try {
+      const r = await api("/api/ledger/tamper-drill", { method: "POST" });
+      tamperOut.replaceChildren(verdict(Boolean(r.detected),
+        r.detected ? `Tamper drill passed: 1-bit flip in entry #${r.tampered_seq} rejected immediately` : "Tamper drill did not detect change",
+        `Expected ${r.expected_hash.slice(0, 14)}… != observed ${r.observed_hash.slice(0, 14)}…. Live ledger remains intact.`));
+    } catch (err) { tamperOut.replaceChildren(verdict(false, "Tamper drill could not run", err.message)); }
+  }
   async function run() {
     serverOut.replaceChildren(verdict(null, "The server is checking every signature…"));
     try {
@@ -145,9 +155,12 @@ async function ledgerTab(ctx, merkle) {
   // reads beside the list with its payload and Merkle proof.
   const overview = () => inspectorPane({ title: "Verify the ledger",
     sub: "Entries cannot be edited or deleted. Each carries the hash of the one before it, an HMAC signature, and a place in a Merkle tree.",
-    actions: [h("button", { class: "btn primary small", type: "button", onclick: run }, icon("check", 16), "Run both checks")],
+    actions: [
+      h("button", { class: "btn small", type: "button", onclick: runTamperDrill }, icon("alert", 16), "Simulate tamper drill"),
+      h("button", { class: "btn primary small", type: "button", onclick: run }, icon("check", 16), "Run both checks"),
+    ],
     tabs: [
-      { id: "v", label: "Checks", render: () => h("div", { class: "stack" }, h("div", { class: "cols" }, serverOut, browserOut),
+      { id: "v", label: "Checks", render: () => h("div", { class: "stack" }, h("div", { class: "cols" }, serverOut, browserOut), tamperOut,
         h("p", { class: "small muted" }, `Merkle root over ${merkle.leaves} entries: `, hashText(merkle.root))) },
       { id: "l", label: "Latest 200, checked here", render: () => h("div", { class: "stack" },
         h("p", { class: "small muted" }, "The browser check recomputes these 200 hashes and links. Select one for its payload and proof. Sign-ins are in the security log."), tableHost) },
