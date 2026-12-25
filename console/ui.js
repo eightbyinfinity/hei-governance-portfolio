@@ -341,6 +341,23 @@ export function progressRing(pct, { size = 38, kind = "", label } = {}) {
   return h("span", { class: "kpi-ring-wrap", title: label || `${v}%` }, svg, h("span", { class: "kpi-ring-txt" }, `${v}%`));
 }
 
+export function kpiSpark(values, { width = 88, height = 22, kind = "", label = "Trend" } = {}) {
+  const pts = (values || []).map((x) => (typeof x === "object" && x !== null ? Number(x.value) : Number(x))).filter((v) => !Number.isNaN(v));
+  if (pts.length < 2) return null;
+  const min = Math.min(...pts), max = Math.max(...pts), span = max - min || 1;
+  const coords = pts.map((v, i) => [
+    +(2 + (i * (width - 6)) / (pts.length - 1)).toFixed(1),
+    +(height - 3 - ((v - min) * (height - 6)) / span).toFixed(1),
+  ]);
+  const svg = s("svg", {
+    viewBox: `0 0 ${width} ${height}`, width, height, class: `kpi-spark${kind ? ` ${kind}` : ""}`,
+    role: "img", "aria-label": `${label}: ${pts.join(", ")}`,
+  },
+    s("polyline", { fill: "none", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", points: coords.map((p) => p.join(",")).join(" ") }),
+    s("circle", { cx: coords[coords.length - 1][0], cy: coords[coords.length - 1][1], r: 2.4 }));
+  return svg;
+}
+
 // One band of up to four figures. Each has a value, a label, and a line saying scope and source.
 export function figures(items) {
   const list = items.filter(Boolean).slice(0, 4);
@@ -352,11 +369,15 @@ export function figures(items) {
     const valEl = h("span", { class: "figure-value" },
       fracMatch ? [fracMatch[1], h("span", { class: "figure-frac-denom" }, fracMatch[2])] : rawVal,
       f.unit ? h("span", { class: "unit" }, f.unit) : null);
-    return h(tag, { class: `figure${f.dim ? " dim" : ""}${f.kind ? ` ${f.kind}` : ""}${f.ring ? " has-ring" : ""}`, role: "listitem", title: metaText || null,
+    const sparkEl = f.spark?.length ? kpiSpark(f.spark, { kind: f.kind || "", label: f.label }) : null;
+    const rightEl = f.ring ? progressRing(f.ring.pct, { kind: f.ring.kind || f.kind || "", label: f.ring.label }) : sparkEl;
+    return h(tag, { class: `figure${f.dim ? " dim" : ""}${f.kind ? ` ${f.kind}` : ""}${rightEl ? " has-ring" : ""}`, role: "listitem", title: metaText || null,
       type: f.onClick ? "button" : null, href: f.href || null, onclick: f.onClick || null,
       "aria-label": f.onClick ? `${f.label}: ${f.value}. Show how it is worked out` : null },
-      h("span", { class: "figure-label" }, f.label),
-      f.ring ? h("div", { class: "figure-main" }, valEl, progressRing(f.ring.pct, { kind: f.ring.kind || f.kind || "", label: f.ring.label })) : valEl,
+      h("div", { class: "figure-top" },
+        h("span", { class: "figure-label" }, f.label),
+        f.delta ? h("span", { class: `chip figure-delta ${f.deltaKind || ""}` }, f.delta) : null),
+      rightEl ? h("div", { class: "figure-main" }, valEl, rightEl) : valEl,
       f.meta?.length ? h("span", { class: "figure-meta", title: metaText }, f.meta.filter(Boolean).map((x, i, all) => h("span", {}, x, i < all.length - 1 ? h("span", { "aria-hidden": "true" }, ". ") : null))) : null);
   }));
   band.style.setProperty("--cols", String(Math.max(1, list.length)));
@@ -367,9 +388,13 @@ export function empty(title, text, action) {
   return h("div", { class: "empty" }, h("strong", {}, title), text ? h("p", {}, text) : null, action || null);
 }
 
-export function meter(pct, kind = "") {
+export function meter(pct, kind = "", opts = {}) {
   const v = Math.max(0, Math.min(100, Number(pct) || 0));
-  return h("div", { class: `meter ${kind}`, role: "img", "aria-label": `${Math.round(v)}%` }, h("span", { style: { width: `${v}%` } }));
+  const th = opts?.threshold !== undefined && opts?.threshold !== null ? Math.max(0, Math.min(100, Number(opts.threshold))) : null;
+  return h("div", { class: `meter ${kind}${th !== null ? " has-threshold" : ""}`, role: "img",
+    "aria-label": th !== null ? `${Math.round(v)}% (minimum threshold ${th}%)` : `${Math.round(v)}%` },
+    h("span", { class: "meter-fill", style: { width: `${v}%` } }),
+    th !== null ? h("i", { class: "meter-tick", style: { left: `${th}%` }, "aria-hidden": "true", title: `Minimum threshold: ${th}%` }) : null);
 }
 
 export function verdict(state, title, detail) {

@@ -1680,7 +1680,7 @@ body.is-navigating::before {
 }
 .home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr);
   gap: 18px;
   align-items: start;
 }
@@ -2188,54 +2188,55 @@ h1:focus:not(:focus-visible) {
   background: color-mix(in srgb, var(--sec-fill) 18%, var(--surface)) !important;
 }
 
-/* ---------------- Light, Thin Hairline Bordered Tabs (Clean Segregation) */
+/* ---------------- Tab Hierarchy Segregation (v15.3): L1 Underline Strip vs L2 Sub-View Container */
 .tabs {
-  gap: 6px;
+  gap: 4px;
   border-bottom: 1px solid var(--hairline);
-  padding-bottom: 8px;
+  padding-bottom: 0;
   margin-top: -2px;
 }
 .tabs a, .tabs button {
-  padding: 6px 13px;
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  margin-bottom: 0;
-  background: var(--surface);
+  position: relative;
+  padding: 8px 14px 10px;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: -1px;
+  background: transparent;
   color: var(--muted);
   font-size: 13px;
   font-weight: 550;
   transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 .tabs a:hover, .tabs button:hover {
-  background: color-mix(in srgb, var(--sp-1-fill) 18%, var(--surface));
-  border-color: color-mix(in srgb, var(--sp-1-ink) 40%, transparent);
+  background: color-mix(in srgb, var(--well) 85%, transparent);
   color: var(--ink);
 }
 .tabs a[aria-current="page"], .tabs button[aria-selected="true"], .tabs a.active {
-  background: color-mix(in srgb, var(--sp-1-fill) 24%, var(--surface));
-  border-color: color-mix(in srgb, var(--sp-1-ink) 42%, transparent);
-  border-bottom: 2px solid var(--sp-1-ink);
+  background: color-mix(in srgb, var(--sp-1-fill) 14%, var(--surface));
+  border-bottom-color: var(--sp-1-ink);
   color: var(--ink);
   font-weight: 650;
 }
 .tabs .tab-ink { display: none; }
 
 .wb-tabs {
-  gap: 6px;
-  padding: 9px 18px;
+  gap: 4px;
+  padding: 7px 14px;
   border-bottom: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--well) 50%, var(--surface));
+  background: var(--well);
 }
 .wb-tabs button {
   all: unset;
   cursor: pointer;
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
   color: var(--muted);
   font-size: 13px;
   font-weight: 550;
@@ -2243,16 +2244,16 @@ h1:focus:not(:focus-visible) {
   transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 .wb-tabs button:hover {
-  background: color-mix(in srgb, var(--sp-1-fill) 18%, var(--surface));
-  border-color: color-mix(in srgb, var(--sp-1-ink) 40%, transparent);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
   color: var(--ink);
 }
 .wb-tabs button[aria-selected="true"] {
-  background: color-mix(in srgb, var(--sp-1-fill) 24%, var(--surface));
-  border-color: color-mix(in srgb, var(--sp-1-ink) 42%, transparent);
+  background: var(--surface);
+  border-color: var(--hairline-strong);
   border-bottom: 2px solid var(--sp-1-ink);
   color: var(--ink);
   font-weight: 650;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 :root[data-theme="dark"] .tabs a[aria-current="page"],
 :root[data-theme="dark"] .wb-tabs button[aria-selected="true"] {
@@ -2734,6 +2735,62 @@ table.freeze-first thead th:first-child {
 .num, .figure-value, .hash, code {
   font-variant-numeric: tabular-nums slashed-zero;
 }
+/* v15.3 Sovereign Craft: Archival Brass Seal, Threshold Ticks & KPI Micro-Sparklines */
+.chip.heritage {
+  background: var(--heritage-tint);
+  color: var(--heritage-gold);
+  border-color: var(--heritage-edge);
+  font-weight: 650;
+}
+.figure-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.figure-delta {
+  font-size: 13px;
+  padding: 1px 7px;
+  line-height: 1.45;
+}
+.kpi-spark {
+  flex: none;
+  color: var(--sp-1-ink);
+}
+.kpi-spark polyline { stroke: currentColor; }
+.kpi-spark circle { fill: currentColor; }
+.kpi-spark.ok { color: var(--ok); }
+.kpi-spark.warn { color: var(--warn); }
+.kpi-spark.bad { color: var(--bad); }
+
+.meter {
+  position: relative;
+  overflow: visible;
+}
+.meter > span, .meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.meter-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.72;
+}
+.bento-meter-row {
+  display: grid;
+  grid-template-columns: minmax(180px, auto) minmax(140px, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 640px) { .bento-meter-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
 :target {
   outline: 2px solid var(--sp-1-ink);
   outline-offset: 3px;

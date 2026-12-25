@@ -146,11 +146,12 @@ function binaryPanel(bin) {
   const statusKind = bin.meets_threshold ? "ok" : "warn";
   return h("div", { class: "stack-lg" },
     h("div", { class: "binary-head-summary" },
-      h("div", {},
+      h("div", { class: "stack", style: { gap: "6px", flex: "1 1 280px" } },
         h("strong", {}, `${bin.category_label} norm: ${bin.evidenced_indicators} of ${bin.required_indicators} indicators (${bin.achieved_pct}%)`),
-        h("p", { class: "small muted" }, `${bin.reference}. Threshold for eligibility: ${bin.pass_threshold_pct}%.`)),
+        h("p", { class: "small muted" }, `${bin.reference}. Statutory eligibility floor: ${bin.pass_threshold_pct}%.`),
+        meter(bin.achieved_pct, statusKind, { threshold: bin.pass_threshold_pct })),
       h("div", { class: "actions" },
-        bin.mbgl_level ? h("span", { class: "chip seal", title: bin.mbgl_tier || "" }, `MBGL ${bin.mbgl_level}`) : null,
+        bin.mbgl_level ? h("span", { class: "chip heritage", title: bin.mbgl_tier || "" }, `MBGL ${bin.mbgl_level}`) : null,
         h("span", { class: `chip ${statusKind}` }, bin.meets_threshold ? "Above threshold" : "Below threshold"))),
     h("div", { class: "binary-attr-list" },
       (bin.attributes || []).map((a) => h("div", { class: "binary-attr-row" },
@@ -160,7 +161,7 @@ function binaryPanel(bin) {
             h("strong", {}, a.name),
             h("span", { class: "small muted" }, `${a.tier} attribute · ${a.evidenced_metrics} of ${a.total_metrics} evidenced`))),
         h("div", { class: "ba-bar" },
-          meter(a.pct, a.pct >= 75 ? "ok" : a.pct >= 50 ? "warn" : "bad"),
+          meter(a.pct, a.pct >= 75 ? "ok" : a.pct >= bin.pass_threshold_pct ? "warn" : "bad", { threshold: bin.pass_threshold_pct }),
           h("span", { class: "num small" }, `${a.pct}%`))))));
 }
 

@@ -3,90 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statutory Executive Console, live demonstration</title>
-<meta name="claude:search" content="A live, working demonstration of the Statutory Executive Console, a university administration system for councils, accreditation, returns, students and data custody. Its own server code runs inside the browser on sample records, so a visitor can sign in by role, open every screen and try real actions. It resembles an enterprise ERP or governance dashboard.">
+<title>Statutory Executive Console — Sovereign Institutional OS v15.3</title>
+<meta name="claude:search" content="A live, working demonstration of the Statutory Executive Console, a university administration system for councils, accreditation, returns, students and data custody. Its own server code runs inside the browser on sample records, so a visitor can sign in by role, open every screen and try real actions.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="design/tokens.css?v=15.2.3">
-<link rel="stylesheet" href="design/components.css?v=15.2.3">
+<link rel="stylesheet" href="design/tokens.css?v=15.3.0">
+<link rel="stylesheet" href="design/components.css?v=15.3.0">
 <style>
-#boot{position:fixed;inset:0;z-index:2000;background:var(--bg,#F1F3F5);color:var(--ink,#0F172A);overflow:auto;font-family:"IBM Plex Sans",system-ui,sans-serif;transition:opacity .35s}
-#boot.gone{opacity:0}
-.bw{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;max-width:1120px;margin:0 auto;padding:48px 32px}
-@media(max-width:880px){.bw{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 18px}}
-.bi .mark{width:44px;height:44px}
-.bi .inst{margin:20px 0 4px;color:var(--muted,#3F4B5A);font-size:15px}
-.bi h1{font-size:40px;line-height:1.08;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
-.bi .lead{font-size:17px;line-height:1.55;margin:0 0 26px;max-width:52ch;color:var(--ink)}
-.bi ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
-.bi li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.5}
-.bi li b{display:block;font-weight:600}
-.bi li span{color:var(--muted)}
-.bi li svg{width:22px;height:22px;color:var(--seal,#4A3AA8);margin-top:2px}
-.bi .by{font-size:14px;color:var(--muted);border-top:1px solid var(--rule,#DDE2E5);padding-top:16px;margin:0}
-.card{background:var(--surface,#fff);border:1px solid var(--edge,#E2E8F0);border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.10);padding:28px}
-.card h2{font-size:20px;margin:0 0 6px;font-weight:600}
-.card .hint{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5}
-.steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
-.steps .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--control,#6B7785);margin-top:2px;box-sizing:border-box}
-.steps li[data-state=run] .dot{border-color:var(--seal);border-top-color:transparent;animation:spin 0.9s linear infinite}
-.steps li[data-state=done] .dot{background:var(--ok,#064E3B);border-color:var(--ok)}
+#boot{position:fixed;inset:0;z-index:2000;background:var(--bg,#F1F3F5);color:var(--ink,#0F172A);overflow:auto;font-family:"IBM Plex Sans",system-ui,sans-serif;transition:opacity .3s ease;display:flex;flex-direction:column}
+#boot.gone{opacity:0;pointer-events:none}
+.gate-bar{width:100%;background:var(--surface,#fff);border-bottom:1px solid var(--hairline,rgba(15,23,42,.12));padding:10px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.gate-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.gate-brand .mark{width:28px;height:28px;flex:none}
+.gate-brand-txt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--ink)}
+.gate-seal{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600;border:1px solid var(--heritage-edge,#D7C492);background:var(--heritage-tint,#FBF7EC);color:var(--heritage-gold,#8A6A1C)}
+.gate-meta-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;color:var(--muted,#3F4B5A)}
+.gate-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:4px;background:var(--well,#F8FAFC);border:1px solid var(--hairline,rgba(15,23,42,.1));color:var(--ink);font-size:13px;font-weight:500}
+.gate-pill .gdot{width:7px;height:7px;border-radius:999px;background:var(--ok,#047857)}
+.gate-back{color:var(--sp-1-ink,#2563B8);font-weight:600;text-decoration:none;font-size:13px}
+.gate-back:hover{text-decoration:underline}
+
+.bw{width:min(1360px,100%);flex:1 0 auto;margin:0 auto;padding:26px 28px 28px;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:28px;align-items:start}
+@media(max-width:960px){.bw{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 16px 24px}.gate-bar{padding:10px 16px}}
+
+.bi{display:grid;gap:14px;min-width:0}
+.bi-eyebrow{font-size:13px;font-weight:600;color:var(--sp-1-ink,#2563B8);letter-spacing:.01em;margin:0}
+.bi h1{font-size:clamp(30px,3vw,42px);line-height:1.1;margin:0;font-weight:680;letter-spacing:-.015em;color:var(--ink)}
+.bi .lead{font-size:15px;line-height:1.55;margin:0;max-width:66ch;color:var(--muted,#3F4B5A)}
+.cap-strip{display:flex;flex-wrap:wrap;gap:6px}
+.cap-tag{font-size:13px;font-weight:550;padding:4px 10px;border-radius:4px;background:var(--surface,#fff);border:1px solid var(--hairline,rgba(15,23,42,.11));color:var(--ink)}
+
+/* Pre-Flight Interactive Tabbed Panel (usable during 10-25s boot wait) */
+.pf-box{background:var(--surface,#fff);border:1px solid var(--hairline-strong,rgba(15,23,42,.16));border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.pf-tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--hairline,rgba(15,23,42,.12));background:var(--well,#F8FAFC);overflow-x:auto}
+.pf-tab{position:relative;appearance:none;background:none;border:0;padding:10px 12px;min-height:40px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;flex:none}
+.pf-tab:hover{color:var(--ink)}
+.pf-tab[aria-selected="true"]{color:var(--sp-1-ink,#2563B8)}
+.pf-tab[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 0;border-block-end:2.5px solid var(--sp-1-ink,#2563B8)}
+.pf-panels{padding:14px 16px}
+.pf-table{width:100%;border-collapse:collapse;font-size:13px}
+.pf-table th,.pf-table td{padding:8px 8px;border-bottom:1px solid var(--hairline,rgba(15,23,42,.09));text-align:left;vertical-align:top;line-height:1.4}
+.pf-table th{font-weight:650;color:var(--muted);background:var(--well,#F8FAFC)}
+.pf-table tr:last-child td{border-bottom:0}
+.pf-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.pf-stack{grid-template-columns:minmax(0,1fr)}}
+.pf-node{padding:10px 12px;border-radius:4px;border:1px solid var(--hairline,rgba(15,23,42,.1));background:var(--well,#F8FAFC);display:grid;gap:3px}
+.pf-node strong{font-size:13px;font-weight:650;color:var(--ink)}
+.pf-node span{font-size:13px;color:var(--muted);line-height:1.4}
+.by{font-size:13px;color:var(--muted);margin:0;padding-top:4px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
+
+/* Right Sovereign Launch & Desk Access Card */
+.card{background:var(--surface,#fff);border:1px solid var(--hairline-strong,rgba(15,23,42,.16));border-top:3px solid var(--heritage-gold,#8A6A1C);border-radius:6px;box-shadow:0 4px 18px rgba(15,23,42,.06);padding:20px 22px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.card h2{font-size:19px;margin:0;font-weight:650;color:var(--ink)}
+.rt-badge{font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;background:color-mix(in srgb,var(--sp-1-fill,#A9C8FF) 26%,var(--surface));color:var(--sp-1-ink,#2563B8)}
+.card .hint{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.45}
+.steps{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;padding:7px 9px;border-radius:4px;border:1px solid var(--hairline,rgba(15,23,42,.08));background:var(--well,#F8FAFC)}
+.steps .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--control,#6B7785);margin-top:2px;box-sizing:border-box}
+.steps li[data-state=run]{background:var(--surface,#fff);border-color:color-mix(in srgb,var(--sp-1-ink,#2563B8) 38%,transparent)}
+.steps li[data-state=run] .dot{border-color:var(--sp-1-ink,#2563B8);border-top-color:transparent;animation:spin .85s linear infinite}
+.steps li[data-state=done] .dot{background:var(--ok,#047857);border-color:var(--ok,#047857)}
 .steps li[data-state=wait]{color:var(--muted)}
-.steps .sub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.steps .sub{display:block;font-size:13px;color:var(--muted);margin-top:1px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .track{height:6px;border-radius:3px;background:var(--rule-soft,#ECEFF2);overflow:hidden}
-#boot-bar{height:100%;width:4%;background:var(--seal);transition:width .5s}
-.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
-.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
-.roles button,.go{font:inherit;font-size:15px;text-align:left;border:1px solid var(--control);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
-.roles button:hover,.go:hover{background:var(--hover,#F7F9FB)}
-.go.primary{display:block;width:100%;background:var(--primary,#5B4BC4);border-color:var(--primary);color:var(--on-primary,#fff);padding:14px 16px}
-.go.primary:hover{filter:brightness(1.07);background:var(--primary)}
-.go.primary small{display:block;font-size:13px;opacity:.9;margin-top:2px}
-.go.tour{display:block;width:100%;margin-top:10px}
-.linkish{background:none;border:0;padding:6px 0;color:var(--seal);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px}
-.fine{font-size:13px;color:var(--muted);line-height:1.5;margin:14px 0 0}
-#enter-error{color:var(--bad,#7F1D1D);font-size:14px;margin:8px 0 0}
-#boot :focus-visible,#dv :focus-visible,#about :focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+#boot-bar{height:100%;width:4%;background:var(--sp-1-ink,#2563B8);transition:width .4s ease}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:9px;font-variant-numeric:tabular-nums slashed-zero}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 8px}
+@media(max-width:480px){.roles{grid-template-columns:minmax(0,1fr)}}
+.roles button,.go{font:inherit;font-size:14px;text-align:left;border:1px solid var(--hairline-strong,rgba(15,23,42,.2));background:var(--surface);color:var(--ink);border-radius:5px;padding:10px 12px;min-height:44px;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease}
+.roles button:hover,.go:hover{border-color:var(--sp-1-ink,#2563B8);background:color-mix(in srgb,var(--sp-1-fill,#A9C8FF) 14%,var(--surface))}
+.roles button strong{display:block;font-size:14px;font-weight:650}
+.roles button span{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.go.primary{display:block;width:100%;background:#0F172A;border-color:#0F172A;color:#fff;padding:12px 14px;font-weight:600}
+.go.primary:hover{background:#1E293B;border-color:#1E293B}
+.go.primary small{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:3px;line-height:1.4}
+.go.tour{display:block;width:100%;margin-top:4px;font-weight:600;text-align:center}
+.linkish{background:none;border:0;padding:6px 0;color:var(--sp-1-ink,#2563B8);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;min-height:36px}
+.fine{font-size:13px;color:var(--muted);line-height:1.48;margin:10px 0 0}
+#enter-error{color:var(--bad,#B91C1C);font-size:13px;margin:8px 0 0}
+#boot :focus-visible,#dv :focus-visible,#about :focus-visible{outline:2.5px solid var(--sp-1-ink,#2563B8);outline-offset:2px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.shots img{width:100%;border:1px solid var(--edge);border-radius:8px}
-/* the reader for generated files */
-#dv,#about{position:fixed;inset:0;z-index:3000;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:24px}
+.shots img{width:100%;border:1px solid var(--edge);border-radius:6px}
+
+/* the reader for generated files & About dialog */
+#dv,#about{position:fixed;inset:0;z-index:3000;background:rgba(15,23,42,.5);display:grid;place-items:center;padding:24px}
 #dv[hidden],#about[hidden],#boot[hidden]{display:none}
-.dvbox{background:var(--raised,#fff);color:var(--ink);border-radius:14px;width:min(1000px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,23,42,.3);font-family:"IBM Plex Sans",system-ui,sans-serif}
-.dvhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--rule)}
-.dvhead h2{font-size:18px;margin:0;font-weight:600}
+.dvbox{background:var(--raised,#fff);color:var(--ink);border-radius:6px;border:1px solid var(--hairline-strong);width:min(1000px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,23,42,.3);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.dvhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.dvhead h2{font-size:18px;margin:0;font-weight:650}
 #dv-meta{font-size:13px;color:var(--muted);margin:4px 0 0}
 .dvhead .acts{display:flex;gap:8px;flex:none}
-.dvhead button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer}
+.dvhead button{font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:5px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:600}
 #dv-body{padding:16px 20px;overflow:auto}
-.dv-frame{width:100%;height:68vh;border:1px solid var(--edge);border-radius:8px;background:#fff}
+.dv-frame{width:100%;height:68vh;border:1px solid var(--edge);border-radius:5px;background:#fff}
 .dv-page{display:block;margin:0 auto 14px;box-shadow:0 2px 10px rgba(15,23,42,.15);background:#fff}
 .dv-pdfhost{overflow:auto;max-height:70vh;padding:8px;background:var(--well,#F8FAFC)}
 .dv-pre{white-space:pre-wrap;font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace;margin:0}
-.dv-scroll{overflow:auto;max-height:60vh;border:1px solid var(--edge);border-radius:8px}
+.dv-scroll{overflow:auto;max-height:60vh;border:1px solid var(--edge);border-radius:5px}
 .dv-table{border-collapse:collapse;font-size:13px;width:100%}
 .dv-table th,.dv-table td{border-bottom:1px solid var(--rule-soft);padding:6px 10px;text-align:left;vertical-align:top}
 .dv-table th{position:sticky;top:0;background:var(--well);font-weight:600}
 .dv-h{font-size:15px;margin:14px 0 8px}
-.dv-note{font-size:14px;color:var(--muted)}
+.dv-note{font-size:13px;color:var(--muted)}
 .dv-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule-soft);padding-top:10px;margin:16px 0 0}
 .dv-img{max-width:100%}
-.dv-try{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);cursor:pointer;margin:0 0 12px}
-.dv-pulse{box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 35%,transparent)}
-#dv-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:3100;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font:14px "IBM Plex Sans",system-ui,sans-serif}
-#about-pill{position:fixed;right:16px;bottom:16px;z-index:1500;font:500 13px "IBM Plex Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--edge-strong,#CBD5E1);background:var(--surface);color:var(--ink);padding:8px 14px;min-height:36px;box-shadow:0 6px 18px rgba(15,23,42,.12);cursor:pointer}
-.ab{background:var(--raised,#fff);color:var(--ink);border-radius:14px;width:min(620px,100%);padding:24px;font-family:"IBM Plex Sans",system-ui,sans-serif;max-height:calc(100vh - 48px);overflow:auto}
-.ab h2{margin:0 0 8px;font-size:20px;font-weight:600}
-.ab p,.ab li{font-size:15px;line-height:1.55}
+.dv-try{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:5px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);cursor:pointer;margin:0 0 12px}
+#dv-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:3100;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:6px;font:13px "IBM Plex Sans",system-ui,sans-serif}
+.ab{background:var(--raised,#fff);color:var(--ink);border-radius:6px;border:1px solid var(--hairline-strong);border-top:3px solid var(--heritage-gold,#8A6A1C);width:min(660px,100%);padding:22px 24px;font-family:"IBM Plex Sans",system-ui,sans-serif;max-height:calc(100vh - 48px);overflow:auto}
+.ab h2{margin:0 0 8px;font-size:19px;font-weight:650}
+.ab p,.ab li{font-size:14px;line-height:1.55}
 .ab ul{padding-left:20px}
-.ab .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.ab .row button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer}
-.ab .row button.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ab .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ab .row button{font:inherit;font-size:13px;font-weight:600;min-height:38px;padding:0 14px;border-radius:5px;border:1px solid var(--control);background:var(--surface);color:var(--ink);cursor:pointer}
+.ab .row button.primary{background:#0F172A;border-color:#0F172A;color:#fff}
 @media print{
-  #boot,#about,#about-pill,#dv-toast{display:none!important}
+  #boot,#about,#dv-toast{display:none!important}
   body:has(#dv:not([hidden])) #app{display:none!important}
   body:has(#dv:not([hidden])) #dv{position:static!important;background:#fff!important;padding:0!important;display:block!important}
   body:has(#dv:not([hidden])) .dvbox{width:auto!important;max-height:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
@@ -102,48 +137,117 @@
 <div id="app" hidden></div>
 
 <div id="boot" role="main">
+  <header class="gate-bar">
+    <div class="gate-brand">
+      <img class="mark" src="assets/mark.svg" alt="">
+      <div class="gate-brand-txt">
+        <span>Bhartiya Sovereign Institutional OS</span>
+        <span class="gate-seal">v15.3 · Statutory Release</span>
+      </div>
+    </div>
+    <div class="gate-meta-strip">
+      <span class="gate-pill"><span class="gdot" aria-hidden="true"></span>Zero Cloud Egress</span>
+      <span class="gate-pill">SQLite WAL + Merkle SHA-256</span>
+      <span class="gate-pill">EN · ગુ · हि</span>
+      <a class="gate-back" href="../index.html">Back to portfolio →</a>
+    </div>
+  </header>
+
   <div class="bw">
     <section class="bi" aria-labelledby="boot-title">
-      <img class="mark" src="assets/mark.svg" alt="">
-      <p class="inst">Bhartiya University, a demonstration institution</p>
+      <p class="bi-eyebrow">DEMONSTRATION INSTITUTION · IN-BROWSER FASTAPI + PYTHON 3.14</p>
       <h1 id="boot-title">Statutory Executive Console</h1>
-      <p class="lead">A working university administration system: councils, accreditation, statutory returns, students, records and data custody, with every figure traced to its source.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><div><b>The real console, not a recording</b><span>Its own server code starts inside this browser tab. Every screen, number and button works on sample records.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Nothing is installed, nothing is kept</b><span>No sign-up. Changes you make stay in this tab and disappear when you close it.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M16 5.5a3 3 0 010 5.6M18.5 19c-.3-1.8-1-3.2-2-4.2"/></svg><div><b>See it from any desk</b><span>Enter as Head, Institutional Effectiveness &amp; Digital Governance (shown in the prototype as Chief AI Officer), the Registrar, the Vice-Chancellor, the IQAC Director or the auditor, and each sees its own work.</span></div></li>
-      </ul>
-      <p class="by">Conceived and designed by Ankit Prajapati, Ahmedabad. Version 15.2, December 2026. <a href="../index.html">Back to the portfolio</a></p>
+      <p class="lead">Single-source-of-truth university governance command: councils, accreditation readiness, statutory returns, student records and cryptographic custody executed live inside this browser tab with zero remote server dependency.</p>
+
+      <div class="cap-strip" aria-label="Integrated frameworks">
+        <span class="cap-tag">NAAC Binary (IRBA/10) + MBGL L1–L5</span>
+        <span class="cap-tag">NIRF Decimal + Retraction Controls</span>
+        <span class="cap-tag">AISHE One-Data Lock</span>
+        <span class="cap-tag">ABC / APAAR 7-Yr Guard</span>
+        <span class="cap-tag">DPDP Rules 2025</span>
+      </div>
+
+      <div class="pf-box" aria-label="Architecture pre-flight overview">
+        <div class="pf-tabs" role="tablist" aria-label="Pre-flight platform specifications">
+          <button type="button" class="pf-tab" id="pf-t1" role="tab" aria-selected="true" tabindex="0" data-panel="pf-p1">Statutory Coverage</button>
+          <button type="button" class="pf-tab" id="pf-t2" role="tab" aria-selected="false" tabindex="-1" data-panel="pf-p2">Cryptographic Stack</button>
+          <button type="button" class="pf-tab" id="pf-t3" role="tab" aria-selected="false" tabindex="-1" data-panel="pf-p3">Governance Desks</button>
+        </div>
+        <div class="pf-panels">
+          <div id="pf-p1" role="tabpanel" aria-labelledby="pf-t1" tabindex="0">
+            <table class="pf-table">
+              <thead><tr><th>Framework / Mandate</th><th>Engine Logic Enforced</th></tr></thead>
+              <tbody>
+                <tr><td><strong>NAAC Binary &amp; MBGL</strong></td><td>Category norms (University 55 · Autonomous 50 · Affiliated 40 indicators), Input/Process/Outcome split &amp; MBGL L1–L5 tiering.</td></tr>
+                <tr><td><strong>NIRF 2025–26 Methodology</strong></td><td>Exact Python <code>Decimal</code> arithmetic, MIR (MEME/IKS) + PSDG tagging, and automatic −1.50 / −0.25 retraction penalties.</td></tr>
+                <tr><td><strong>One Nation, One Data</strong></td><td>AISHE, NAAC, and NIRF figures share a single ledger; strict export blocks (HTTP 409) prevent contradictory filing.</td></tr>
+                <tr><td><strong>DPDP Act &amp; Rules 2025</strong></td><td>Under-18 verified parental consent gate (Rule 10), 48-hour prior notice + <code>UGC_DEGREE_RECORD_EXEMPTION</code> (Rule 8).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="pf-p2" role="tabpanel" aria-labelledby="pf-t2" hidden>
+            <div class="pf-stack">
+              <div class="pf-node"><strong>1. In-Tab Python Server</strong><span>FastAPI, Starlette, Pydantic &amp; openpyxl compiled modules start inside Pyodide WASM with zero network egress.</span></div>
+              <div class="pf-node"><strong>2. SQLite WAL + Triggers</strong><span>Append-only audit ledger, foreign-key guards, and engine-level triggers blocking 7-year expired ABC credit reuse.</span></div>
+              <div class="pf-node"><strong>3. SHA-256 Chain &amp; HMAC</strong><span>Every council sitting, correction, and consent links to the previous entry hash and updates the Merkle tree root.</span></div>
+              <div class="pf-node"><strong>4. Browser Tamper Verifier</strong><span>Recomputes hashes client-side in WebCrypto and proves 1-bit tamper rejection inside Records → Ledger.</span></div>
+            </div>
+          </div>
+          <div id="pf-p3" role="tabpanel" aria-labelledby="pf-t3" hidden>
+            <table class="pf-table">
+              <thead><tr><th>Executive Desk</th><th>Statutory Authority &amp; Scope</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Head, Institutional Effectiveness</strong></td><td>Cross-office oversight (prototype CAIO seat): assigns directives, monitors audit cadence &amp; verifies data lineage.</td></tr>
+                <tr><td><strong>Registrar</strong></td><td>Council sittings, resolutions, gazetting, statutes, compliance disclosures &amp; institutional custody.</td></tr>
+                <tr><td><strong>Vice-Chancellor</strong></td><td>Executive approval, strategic governance standing, multi-year brief &amp; resolution monitoring.</td></tr>
+                <tr><td><strong>Director, IQAC</strong></td><td>NAAC Binary/SSR readiness, DVV evidence sign-off, NIRF projections, DPDP privacy &amp; cross-portal reconciliation.</td></tr>
+                <tr><td><strong>Statutory Auditor</strong></td><td>Read-only inspection across evidence files, Merkle inclusion proofs, security logs &amp; tamper verification drills.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="by">
+        <span>Conceived and designed by Ankit Prajapati, Ahmedabad · Version 15.3, December 2026</span>
+        <span>Installed campus server runs FastAPI + SQLite WAL · Tab sandbox clears on close</span>
+      </p>
     </section>
 
     <section class="card" aria-live="polite">
       <div id="progress">
-        <h2>Starting the console</h2>
-        <p class="hint">The first start downloads Python for the browser and takes about 10 to 25 seconds.</p>
+        <div class="card-head">
+          <h2>Initializing Console</h2>
+          <span class="rt-badge">In-Tab WASM</span>
+        </div>
+        <p class="hint">First cold start downloads Python 3.14 and compiled server modules into browser memory (~10 to 25 s).</p>
         <ol class="steps">
-          <li data-step="1" data-state="run"><span class="dot" aria-hidden="true"></span><span>Downloading Python<span class="sub">Python 3.14 for the browser</span></span></li>
-          <li data-step="2" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Loading the web framework<span class="sub">FastAPI, Starlette, Pydantic and openpyxl</span></span></li>
-          <li data-step="3" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Loading the console<span class="sub">Its server code and seed data</span></span></li>
-          <li data-step="4" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Opening the university<span class="sub">Sample councils, students, metrics and a signed ledger</span></span></li>
+          <li data-step="1" data-state="run"><span class="dot" aria-hidden="true"></span><span>Downloading Python<span class="sub">Python 3.14 runtime for the browser</span></span></li>
+          <li data-step="2" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Loading web framework<span class="sub">FastAPI, Starlette, Pydantic and openpyxl</span></span></li>
+          <li data-step="3" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Loading sovereign core<span class="sub">Compiled Python server &amp; statutory modules</span></span></li>
+          <li data-step="4" data-state="wait"><span class="dot" aria-hidden="true"></span><span>Seeding institution ledger<span class="sub">Councils, students, metrics &amp; Merkle chain</span></span></li>
         </ol>
         <div class="track" aria-hidden="true"><div id="boot-bar"></div></div>
-        <div class="meta"><span>Runs entirely in this tab</span><span id="boot-clock">0 s</span></div>
+        <div class="meta"><span>Runs 100% client-side in this tab</span><span id="boot-clock">0 s</span></div>
       </div>
 
       <div id="enter" hidden>
-        <h2>The console is running</h2>
-        <p class="hint">Choose a desk to enter. To change desk later, select the Demonstration label at the top left of the console.</p>
-        <button class="go primary" type="button" data-role="caio">Enter as Head, Institutional Effectiveness &amp; Digital Governance<small>Prototype desk label: Chief AI Officer — the data-custodian post that sees every office, corresponding to the office proposed in the application</small></button>
-        <button class="go tour" type="button" data-role="caio" data-go="#/portfolio">Take the ten-minute walkthrough</button>
-        <div class="roles" role="group" aria-label="Other desks">
-          <button type="button" data-role="registrar">Registrar</button>
-          <button type="button" data-role="chair">Vice-Chancellor</button>
-          <button type="button" data-role="iqac">Director, IQAC</button>
-          <button type="button" data-role="auditor">Statutory auditor</button>
+        <div class="card-head">
+          <h2>Console Ready</h2>
+          <span class="rt-badge">Select Desk</span>
         </div>
-        <button class="linkish" type="button" id="enter-signin">Show the console's own sign-in page instead</button>
+        <p class="hint">Choose an institutional desk below. Switch desks anytime via the <strong>Demonstration</strong> pill at top left.</p>
+        <button class="go primary" type="button" data-role="caio">Enter as Head, Institutional Effectiveness &amp; Digital Governance<small>Full institutional oversight seat (CAIO prototype role) · assign work &amp; audit all offices</small></button>
+        <div class="roles" role="group" aria-label="Other executive desks">
+          <button type="button" data-role="registrar"><strong>Registrar</strong><span>Councils, statutes &amp; gazette</span></button>
+          <button type="button" data-role="chair"><strong>Vice-Chancellor</strong><span>Apex sign-off &amp; brief</span></button>
+          <button type="button" data-role="iqac"><strong>Director, IQAC</strong><span>NAAC Binary, NIRF &amp; DPDP</span></button>
+          <button type="button" data-role="auditor"><strong>Statutory Auditor</strong><span>Read-only ledger &amp; proofs</span></button>
+        </div>
+        <button class="go tour" type="button" data-role="caio" data-go="#/portfolio">Take the ten-minute guided walkthrough →</button>
+        <button class="linkish" type="button" id="enter-signin">Or open the console's own credential sign-in screen</button>
         <p id="enter-error" role="alert"></p>
-        <p class="fine">The sample institution is a health-sciences university built from published NAAC Self Study Report records; councils, people, students and tasks are sample records. The framework files and registers change per institution; for a host university they would be the university manual, NBA for engineering and AICTE norms. AI drafting is off, so the console drafts with its built-in templates.</p>
+        <p class="fine">Synthetic &amp; published Cycle 1 benchmark records are loaded locally in this tab. AI drafting uses built-in deterministic templates (no cloud API calls).</p>
       </div>
 
       <div id="fail" hidden>
@@ -174,7 +278,7 @@
 <div id="about" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
   <div class="ab">
     <h2 id="about-title">About this demonstration</h2>
-    <p>This is the Statutory Executive Console, version 15.2, running its own server code inside your browser on sample records of a demonstration institution.</p>
+    <p>This is the Statutory Executive Console, version 15.3, running its own server code inside your browser on sample records of a demonstration institution.</p>
     <ul>
       <li>Every action works and is written to the console's signed, hash-chained ledger, in this tab only.</li>
       <li>Closing or reloading the tab starts again with fresh records.</li>
@@ -201,8 +305,35 @@
   </div>
 </div>
 
+<script>
+// Pre-flight accessible tabs with ArrowLeft/Right/Home/End roving focus
+{
+  const tabs = [...document.querySelectorAll(".pf-tab")];
+  const pick = (tab, moveFocus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.dataset.panel);
+      if (panel) panel.hidden = !on;
+    });
+    if (moveFocus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t, false));
+    t.addEventListener("keydown", (e) => {
+      let n = -1;
+      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      if (n >= 0) { e.preventDefault(); pick(tabs[n], true); }
+    });
+  });
+}
+</script>
 <script>window.__DEMO = {"base": "runtime/", "packages": ["runtime/fastapi-0.136.1-py3-none-any.whl", "runtime/starlette-1.0.0-py3-none-any.whl", "runtime/pydantic-2.14.4-py3-none-any.whl", "runtime/pydantic_core-2.50.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl", "runtime/anyio-4.13.0-py3-none-any.whl", "runtime/sniffio-1.3.1-py3-none-any.whl", "runtime/typing_extensions-4.16.0-py3-none-any.whl", "runtime/annotated_types-0.7.0-py3-none-any.whl", "runtime/typing_inspection-0.4.5-py3-none-any.whl", "runtime/idna-3.11-py3-none-any.whl", "runtime/annotated_doc-0.0.7-py3-none-any.whl", "runtime/python_multipart-0.0.34-py3-none-any.whl", "runtime/openpyxl-3.1.5-py2.py3-none-any.whl", "runtime/et_xmlfile-2.0.0-py3-none-any.whl", "runtime/segno-1.6.6-py3-none-any.whl"], "later": ["runtime/pypdf-7.3.1-py3-none-any.whl"], "pdfjs": "runtime/"};</script>
 <script src="runtime/pyodide.js"></script>
-<script src="shim.js?v=15.2.3"></script>
+<script src="shim.js?v=15.3.0"></script>
 </body>
 </html>

@@ -24,11 +24,12 @@ const KIND_LABEL = {
 };
 
 export async function homeView(ctx) {
-  const [d, w, a, pulse] = await Promise.all([
+  const [d, w, a, pulse, brief] = await Promise.all([
     api(`/api/home?${ctx.lensQuery()}`),
     api("/api/mywork"),
     api("/api/warnings").catch(() => []),
     api("/api/system/pulse").catch(() => null),
+    api("/api/brief").catch(() => null),
   ]);
 
   const today = w.today || new Date().toISOString().slice(0, 10);
@@ -158,7 +159,7 @@ export async function homeView(ctx) {
     const box = h("section", { class: `panel pulse-banner is-${tone}` },
       h("div", { class: "pulse-top" },
         h("div", { class: "pulse-title-wrap" },
-          h("span", { class: `chip ${tone}` }, br.state_label || "Watch"),
+          h("span", { class: `chip ${tone === "ok" ? "heritage" : tone}` }, tone === "ok" ? "Verified clear" : (br.state_label || "Watch")),
           h("strong", {}, t("Proactive pulse")),
           h("span", { class: "small muted" }, `${sc.cadence || "weekly"} cadence · ${sc.horizon_days || 21}-day lookahead · next ${fmtDate(sc.next_due_on || today)}`)),
         h("div", { class: "pulse-actions" },
@@ -183,6 +184,8 @@ export async function homeView(ctx) {
       {
         value: String(items.length),
         label: t("Waiting on your desk"),
+        delta: overdueItems.length ? `${overdueItems.length} overdue` : "Clear",
+        deltaKind: overdueItems.length ? "bad" : "heritage",
         meta: [overdueItems.length ? `${overdueItems.length} overdue` : "None overdue", `${w.summary?.signatures || 0} signatures, ${w.summary?.approvals || 0} reviews`],
         href: ctx.href("inbox"),
         kind: overdueItems.length ? "bad" : "",
@@ -190,6 +193,8 @@ export async function homeView(ctx) {
       {
         value: `${d.decisions.closed} of ${d.decisions.total}`,
         label: t("Resolutions acted on"),
+        delta: `${resPct}% closed`,
+        deltaKind: d.decisions.overdue ? "warn" : "ok",
         meta: [d.decisions.overdue ? `${d.decisions.overdue} action reports overdue` : "On schedule for 90-day closure", "Dual-key council loop"],
         href: ctx.href("councils/actions"),
         kind: d.decisions.overdue ? "warn" : "ok",
@@ -198,12 +203,17 @@ export async function homeView(ctx) {
       {
         value: String(d.work.open),
         label: t("Open institutional tasks"),
+        spark: brief?.governance?.closed,
+        delta: brief?.governance?.closed ? `${d.work.closed_30} closed (30d)` : null,
+        deltaKind: "seal",
         meta: [`${d.work.awaiting} awaiting verification`, `${d.work.closed_30} closed in 30 days`],
         href: ctx.href("team"),
       },
       {
         value: `${d.figures.recorded} / ${d.figures.used}`,
         label: `${t("Shared figures")}, AQAR ${d.aqar.year}`,
+        delta: figPct >= 80 ? "Ready" : "Tracking",
+        deltaKind: figPct >= 80 ? "heritage" : "seal",
         meta: [`Due ${fmtDate(d.aqar.due_on)}`, `${d.duties?.count || 0} statutory duties ahead`],
         href: ctx.href("quality/aqar"),
         ring: { pct: figPct, kind: figPct >= 80 ? "ok" : "seal", label: `${figPct}% shared figures recorded` },
@@ -241,7 +251,7 @@ export async function homeView(ctx) {
                   s.overdue ? h("span", { class: "chip bad" }, `${s.overdue} overdue`) : null,
                   s.awaiting ? h("span", { class: "chip warn" }, `${s.awaiting} verifying`) : null,
                   h("span", { class: "small muted" }, s.total ? `${s.open} open, ${pct}% closed` : "No open tasks"))),
-              meter(s.total ? pct : 0, ""));
+              meter(s.total ? pct : 0, pct >= 75 ? "ok" : pct >= 40 ? "warn" : "bad", { threshold: 75 }));
           })) : empty("No school task activity yet.")),
         h("section", { class: "panel home-card stack" },
           h("div", { class: "panel-head" },
@@ -254,14 +264,18 @@ export async function homeView(ctx) {
                 h("strong", {}, x.title)),
               x.detail ? h("p", { class: "small muted" }, x.detail) : null),
             x.route ? h("a", { class: "btn small", href: x.route }, t("Inspect")) : null))) : empty("No early warnings active.")))),
-    h("section", { class: "panel home-card stack" },
+    h("section", { class: "panel home-card stack home-pulse-bento" },
       h("div", { class: "panel-head" },
         h("div", {}, h("h2", {}, t("Accreditation & quality pulse")),
           h("p", {}, `Live projection: ${qData.naac_cgpa != null ? `${qData.naac_cgpa.toFixed(2)} CGPA (${qData.naac_band || "Estimate"})` : "Not scored yet"} · NEP 2020: ${qData.nep_ready ?? 0} of ${qData.nep_total ?? 187} parameters backed (${nepPct}%).`)),
         h("div", { class: "actions" },
+          qData.naac_band ? h("span", { class: "chip heritage" }, `Band ${qData.naac_band}`) : null,
           h("a", { class: "btn small", href: ctx.href("brief") }, icon("chart", 15), t("Trends & analytics")),
           h("a", { class: "btn small", href: ctx.href("quality/projection") }, "What-if simulator"),
-          h("a", { class: "btn small", href: ctx.href("academics/nep") }, "NEP 2020 return")))),
+          h("a", { class: "btn small", href: ctx.href("academics/nep") }, "NEP 2020 return"))),
+      h("div", { class: "bento-meter-row" },
+        h("span", { class: "small muted" }, `NEP 2020 backing (${nepPct}% vs. 50% milestone)`),
+        meter(nepPct, nepPct >= 50 ? "ok" : "warn", { threshold: 50 }))),
     h("section", { class: "panel home-card stack" },
       h("div", { class: "panel-head" },
         h("div", {}, h("h2", {}, t("Upcoming statutory horizon")), h("p", {}, "Next scheduled council sittings and compliance due dates.")),
