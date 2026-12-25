@@ -77,24 +77,30 @@ async function overview(ctx, r, m) {
   const year = ctx.lens.year;
   const [contra, bridge, mx] = await Promise.all([api("/api/contradictions"), api("/api/data-bridge"), api(`/api/naac/readiness${year ? `?year=${year}` : ""}`)]);
   const matrix = h("div", { class: "stack-lg" },
-    h("div", { class: "readiness-bento", role: "region", "aria-label": `NAAC readiness by school and criterion, ${mx.year}` },
+    h("div", { class: "readiness-ledger", role: "region", "aria-label": `NAAC readiness by school and criterion, ${mx.year}` },
+      h("div", { class: "rl-head-row" },
+        h("span", { class: "rl-col-crit" }, "Criterion & input scope"),
+        h("span", { class: "rl-col-schools" }, "School readiness across faculties"),
+        h("span", { class: "rl-col-univ", title: "University-wide readiness" }, "Univ.")),
       mx.criteria.map((c) => {
         const hasSchools = Boolean(c.metrics);
-        return h("article", { class: `readiness-block ${hasSchools ? "is-wide" : "is-compact"}`, "data-crit": String(c.n) },
-          h("header", { class: "rb-head" },
-            h("div", { class: "rb-title-row" },
-              h("span", { class: "rb-code" }, `C${c.n}`),
-              h("h3", { class: "rb-title" }, c.name)),
-            h("div", { class: "rb-meta-row" },
-              h("span", { class: "rb-sub" }, c.metrics ? `${c.metrics} metrics · ${c.required} school inputs` : "University-wide judgement"),
-              c.university ? h("span", { class: "rb-univ" }, h("span", { class: "rb-univ-lbl" }, "Univ"), heat(c.university.pct, { suffix: "%" })) : null)),
-          hasSchools ? h("div", { class: "rb-schools" },
-            mx.schools.map((x) => {
-              const cell = c.cells[x.code];
-              return h("div", { class: "rb-school", title: `${x.name}: ${cell?.filled ?? 0} of ${c.required} inputs` },
-                h("span", { class: "rb-school-code" }, x.code),
-                heat(cell?.pct, { suffix: "%", title: `${x.name}: ${cell?.filled ?? 0} of ${c.required} inputs` }));
-            })) : null);
+        return h("div", { class: `rl-row ${hasSchools ? "has-schools" : "univ-only"}`, "data-crit": String(c.n) },
+          h("div", { class: "rl-crit" },
+            h("span", { class: "rl-code" }, `C${c.n}`),
+            h("div", { class: "rl-crit-text" },
+              h("strong", { class: "rl-title" }, c.name),
+              h("span", { class: "rl-sub" }, c.metrics ? `${c.metrics} metrics · ${c.required} school inputs` : "University-wide judgement"))),
+          h("div", { class: "rl-schools" },
+            hasSchools
+              ? mx.schools.map((x) => {
+                  const cell = c.cells[x.code];
+                  return h("div", { class: "rl-cell", title: `${x.name}: ${cell?.filled ?? 0} of ${c.required} inputs` },
+                    h("span", { class: "rl-cell-code" }, x.code),
+                    heat(cell?.pct, { suffix: "%", title: `${x.name}: ${cell?.filled ?? 0} of ${c.required} inputs` }));
+                })
+              : h("span", { class: "rl-inst-note" }, "Evaluated at institutional level (no per-faculty split)")),
+          h("div", { class: "rl-univ" },
+            c.university ? heat(c.university.pct, { suffix: "%" }) : h("span", { class: "muted" }, "–")));
       })),
     h("p", { class: "small muted" }, `${mx.rule} Inputs are entered under `, h("a", { href: ctx.href("quality/naac") }, "Metrics by criterion"),
       ", by school or for the institution; the examination loop writes its own."));

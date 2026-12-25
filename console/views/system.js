@@ -4,6 +4,7 @@ import { hub, tabOf } from "./shared.js";
 
 const TABS = [
   { id: "setup", label: "Set-up" },
+  { id: "pulse", label: "Audit cadence" },
   { id: "accounts", label: "Accounts" },
   { id: "devices", label: "Devices" },
   { id: "backups", label: "Backups" },
@@ -22,6 +23,7 @@ export async function systemView(ctx) {
   const s = await api("/api/system");
   let body;
   if (tab === "setup") body = setupTab(ctx, s);
+  else if (tab === "pulse") body = await pulseTab(ctx, s);
   else if (tab === "accounts") body = await accountsTab(ctx, s);
   else if (tab === "devices") body = await devicesTab(ctx, s);
   else if (tab === "backups") body = await backupsTab(ctx, s);
@@ -359,6 +361,97 @@ function realDataPanel(ctx, real) {
       : "This console shows demonstration councils. Load the real-data pack read from the institution's signed documents to replace them."),
     h("div", { class: "row" }, input, h("button", { class: "btn", type: "button", onclick: check }, "Check the pack")),
     out);
+}
+
+// ------------------------------------------------ audit cadence & proactive brief
+async function pulseTab(ctx, s) {
+  const data = await api("/api/system/pulse");
+  const sched = data.schedule || {};
+  const brief = data.brief || {};
+  const hist = data.history || [];
+  const counts = brief.counts || {};
+  const canEdit = s.can_manage || ["caio", "iqac", "chair", "registrar"].includes(ctx.user.role);
+
+  const cadSel = select("cadence", [["weekly", "Weekly (every 7 days)"], ["fortnightly", "Fortnightly (every 14 days)"],
+    ["monthly", "Monthly (every 30 days)"], ["quarterly", "Quarterly (every 90 days)"]], sched.cadence || "weekly");
+  const horIn = h("input", { name: "horizon_days", type: "number", min: 7, max: 90, value: String(sched.horizon_days || 21) });
+  const chk = (name, label, checked) => h("label", { class: "check" },
+    h("input", { type: "checkbox", name, checked: Boolean(checked) }), h("span", {}, label));
+
+  const schedPanel = h("section", { class: "panel stack" },
+    h("div", { class: "panel-head" },
+      h("div", {}, h("h2", {}, "Periodic self-audit cadence"),
+        h("p", {}, "Define how often the console audits warnings, data health, crosswalk parity, and ledger integrity proactively.")),
+      h("span", { class: `chip ${sched.is_due_now ? "warn" : "ok"}` }, sched.is_due_now ? "Review due" : `Next: ${fmtDate(sched.next_due_on)}`)),
+    canEdit ? h("form", {
+      class: "stack",
+      onsubmit: async (e) => {
+        e.preventDefault();
+        const f = e.currentTarget;
+        try {
+          await api("/api/system/pulse/schedule", {
+            method: "PUT",
+            body: {
+              enabled: f.elements.enabled.checked,
+              cadence: cadSel.value,
+              horizon_days: Number(horIn.value) || 21,
+              include_warnings: f.elements.include_warnings.checked,
+              include_health: f.elements.include_health.checked,
+              include_crosswalk: f.elements.include_crosswalk.checked,
+              include_ledger: f.elements.include_ledger.checked,
+              auto_banner: f.elements.auto_banner.checked,
+            },
+          });
+          toast("Audit cadence updated and recorded in ledger.");
+          ctx.reload();
+        } catch (err) { toast(err.message, "bad"); }
+      },
+    },
+    h("div", { class: "cols" }, field("Audit period", cadSel), field("Advance lookahead (days)", horIn, "Warns before Council/NAAC/DPDP deadlines hit.")),
+    h("div", { class: "stack", style: { gap: "6px" } },
+      chk("enabled", "Enable scheduled proactive self-audit", sched.enabled !== false),
+      chk("auto_banner", "Surface proactive digest on Executive Home", sched.auto_banner !== false),
+      chk("include_warnings", "Early warnings & deadline horizon", sched.include_warnings !== false),
+      chk("include_health", "Data health & DPDP SLA checks", sched.include_health !== false),
+      chk("include_crosswalk", "Cross-portal figure crosswalk parity", sched.include_crosswalk !== false),
+      chk("include_ledger", "Hash-chained ledger signature verification", sched.include_ledger !== false)),
+    h("div", { class: "actions" },
+      h("button", { class: "btn primary", type: "submit" }, "Save cadence"),
+      h("button", { class: "btn", type: "button", onclick: async () => {
+        try { await api("/api/system/pulse/run", { method: "POST", body: { note: "Manual scheduled checkpoint" } }); toast("Self-audit brief generated."); ctx.reload(); }
+        catch (err) { toast(err.message, "bad"); }
+      } }, "Run self-audit & save brief"),
+      h("button", { class: "btn", type: "button", onclick: () => window.print() }, icon("print", 15), "Print digest")))
+      : h("p", { class: "notice" }, `Current cadence: ${sched.cadence} · ${sched.horizon_days}-day horizon.`));
+
+  const tone = brief.overall_state === "clear" ? "ok" : brief.overall_state === "action_needed" ? "bad" : "warn";
+  const briefPanel = h("section", { class: "panel stack" },
+    h("div", { class: "panel-head" },
+      h("div", {}, h("h2", {}, "Current proactive status brief"),
+        h("p", {}, `Live status across ${brief.horizon_days || 21}-day planning window.`)),
+      h("span", { class: `chip ${tone}` }, brief.state_label || "Watch")),
+    h("div", { class: "check-grid" },
+      h("div", { class: "audit-step " + (counts.high_warnings ? "diff" : "agree") }, h("span", { class: "k" }, "High warnings"), h("span", { class: "v" }, String(counts.high_warnings ?? 0))),
+      h("div", { class: "audit-step " + (counts.health_high ? "diff" : "agree") }, h("span", { class: "k" }, "High health gaps"), h("span", { class: "v" }, String(counts.health_high ?? 0))),
+      h("div", { class: "audit-step " + (counts.crosswalk_mismatches ? "diff" : "agree") }, h("span", { class: "k" }, "Crosswalk conflicts"), h("span", { class: "v" }, String(counts.crosswalk_mismatches ?? 0))),
+      h("div", { class: "audit-step " + (counts.ledger_ok ? "agree" : "diff") }, h("span", { class: "k" }, "Ledger check"), h("span", { class: "v" }, counts.ledger_ok ? `${num(counts.ledger_entries)} valid` : "Check failed"))),
+    (brief.recommendations || []).length ? h("ul", { class: "worklist" }, brief.recommendations.map((r) => h("li", {},
+      h("div", { class: "what" },
+        h("div", { class: "meta" }, h("span", { class: `chip ${r.priority === "high" ? "bad" : r.priority === "medium" ? "warn" : "ok"}` }, r.source), h("strong", {}, r.title)),
+        h("span", { class: "sub" }, r.why)),
+      r.route ? h("div", { class: "end" }, h("a", { class: "btn small", href: r.route }, "Open")) : null))) : empty("All checkpoints clear."),
+    hist.length ? h("div", { class: "stack" },
+      h("h3", {}, "Recorded periodic audit checkpoints"),
+      dataTable({ caption: "Audit history", rows: hist, columns: [
+        { key: "at", label: "Recorded", render: (r) => fmtTime(r.at) },
+        { key: "cadence", label: "Cadence" },
+        { key: "state_label", label: "Verdict", render: (r) => chip(r.overall_state === "clear" ? "ok" : r.overall_state === "action_needed" ? "bad" : "warn", r.state_label) },
+        { key: "by", label: "Triggered by" },
+        { key: "top_action", label: "Priority note", title: true }] })) : null);
+
+  return h("div", { class: "workstation" },
+    h("div", { class: "main" }, briefPanel),
+    h("div", { class: "side" }, schedPanel));
 }
 
 // ------------------------------------------------ pilot measures

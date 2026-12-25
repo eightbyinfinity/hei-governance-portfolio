@@ -69,7 +69,7 @@ export const MENU = [
   { code: "admin", label: "Administration", icon: "settings", pages: [
     P("Organisation", [R("team/organisation", "Organisation")]),
     P("Accounts and access", [R("system/accounts", "Accounts"), R("system/devices", "Devices")]),
-    P("Institution settings", [R("system/setup", "Set-up")]),
+    P("Institution settings", [R("system/setup", "Set-up"), R("system/pulse", "Audit cadence")]),
     P("Imports and backups", [R("records/import", "Import"), R("system/backups", "Backups"), R("system/health", "Data health")]),
   ] },
 ];

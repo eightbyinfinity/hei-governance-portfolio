@@ -70,7 +70,7 @@
     mark(2, "run", "FastAPI, Starlette, Pydantic and openpyxl");
     await py.loadPackage(PKGS, { messageCallback: () => {}, errorCallback: (m) => console.warn(m) });
     mark(3, "run", "Reading the console's code");
-    const files = await fetchJSONWithProgress("py-core.json?v=15.1.1", (n) => {
+    const files = await fetchJSONWithProgress("py-core.json?v=15.1.2", (n) => {
       steps[2].querySelector(".sub").textContent = `Reading the console's code, ${kb(n)}`;
     });
     writeFiles(files);

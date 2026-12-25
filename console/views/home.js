@@ -24,10 +24,11 @@ const KIND_LABEL = {
 };
 
 export async function homeView(ctx) {
-  const [d, w, a] = await Promise.all([
+  const [d, w, a, pulse] = await Promise.all([
     api(`/api/home?${ctx.lensQuery()}`),
     api("/api/mywork"),
     api("/api/warnings").catch(() => []),
+    api("/api/system/pulse").catch(() => null),
   ]);
 
   const today = w.today || new Date().toISOString().slice(0, 10);
@@ -148,6 +149,34 @@ export async function homeView(ctx) {
   const qData = d.quality || {};
   const nepPct = qData.nep_total ? Math.round((100 * (qData.nep_ready || 0)) / qData.nep_total) : 0;
 
+  const pulseEl = (() => {
+    if (!pulse || pulse.schedule?.auto_banner === false) return null;
+    const br = pulse.brief || {};
+    const sc = pulse.schedule || {};
+    const tone = br.overall_state === "clear" ? "ok" : br.overall_state === "action_needed" ? "bad" : "warn";
+    const recs = (br.recommendations || []).slice(0, 3);
+    const box = h("section", { class: `panel pulse-banner is-${tone}` },
+      h("div", { class: "pulse-top" },
+        h("div", { class: "pulse-title-wrap" },
+          h("span", { class: `chip ${tone}` }, br.state_label || "Watch"),
+          h("strong", {}, t("Proactive pulse")),
+          h("span", { class: "small muted" }, `${sc.cadence || "weekly"} cadence · ${sc.horizon_days || 21}-day lookahead · next ${fmtDate(sc.next_due_on || today)}`)),
+        h("div", { class: "pulse-actions" },
+          h("button", { class: "btn small", type: "button", onclick: async (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            try { await api("/api/system/pulse/run", { method: "POST", body: { note: "Quick Home review" } }); toast("Self-audit brief updated and stamped to ledger."); ctx.reload(); }
+            catch (err) { toast(err.message, "bad"); btn.disabled = false; }
+          } }, "Run self-audit"),
+          h("a", { class: "btn small", href: ctx.href("system/pulse") }, "Cadence setup"))),
+      recs.length ? h("div", { class: "pulse-recs" }, recs.map((r) =>
+        h("a", { class: `pulse-rec prio-${r.priority}`, href: r.route || "#/system/pulse" },
+          h("span", { class: "pr-src" }, r.source),
+          h("strong", { class: "pr-txt" }, r.title),
+          h("span", { class: "pr-go" }, "Open →")))) : null);
+    return box;
+  })();
+
   return h("div", { class: "page home-page" },
     pageHead(t("The institution at a glance"), lensLabel, actions),
     figures([
@@ -180,6 +209,7 @@ export async function homeView(ctx) {
         ring: { pct: figPct, kind: figPct >= 80 ? "ok" : "seal", label: `${figPct}% shared figures recorded` },
       },
     ]),
+    pulseEl,
     h("div", { class: "home-grid" },
       h("section", { class: "panel home-card stack" },
         h("div", { class: "panel-head" },

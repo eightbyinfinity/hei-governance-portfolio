@@ -371,7 +371,7 @@ function renderShell() {
     { area: "", route: "", icon: "home", label: t("Desk") },
     { area: "inbox", route: "inbox", icon: "inbox", label: t("Tasks") },
     { area: "quality", route: "quality/overview", icon: "quality", label: t("Readiness") },
-    { area: "data", route: "data/intake", icon: "records", label: t("Intake") },
+    { area: "intake", route: "intake", icon: "up", label: t("Intake") },
   ].filter((x) => !x.area || areaOk(x.area)).map((x) => h("a", {
     class: "top-tab",
     href: makeHref(null)(x.route),
@@ -387,18 +387,18 @@ function renderShell() {
     u.demo ? h("span", { class: "demo-pill", title: t("Demonstration mode: sample records, signed in by role, on this computer only."), tabindex: "0" }, t("Demonstration")) : null,
     topTabs,
     h("span", { class: "bar-spacer" }),
-    u.must_change ? null : h("button", { class: "bar-btn", type: "button", onclick: openPalette, "aria-keyshortcuts": "Control+K", "aria-label": t("Search") },
-      icon("search", 18), h("span", { class: "search-label" }, t("Search")), h("span", { class: "kbd" }, "Ctrl K")),
+    u.must_change ? null : h("button", { class: "bar-btn icon-ghost", type: "button", onclick: openPalette, "aria-keyshortcuts": "Control+K", "aria-label": `${t("Search")} (Ctrl+K)`, title: `${t("Search")} (Ctrl+K)` },
+      icon("search", 17), h("span", { class: "sr-only" }, t("Search"))),
+    u.must_change ? null : h("button", { class: "bar-btn icon-ghost ask-btn", type: "button", onclick: () => askDialog({}), "aria-label": t("Ask"), title: t("Ask") },
+      icon("spark", 17), h("span", { class: "sr-only" }, t("Ask"))),
     !canDispatch() ? null : h("a", { class: "bar-btn accent", href: "#/assign", "aria-keyshortcuts": "Alt+A",
-      title: `${t("Assign a task")} (Alt+A)` }, icon("plus", 18), h("span", { class: "search-label" }, t("Assign a task"))),
-    u.must_change ? null : h("button", { class: "bar-btn ask-btn", type: "button", onclick: () => askDialog({}), "aria-label": t("Ask") },
-      icon("spark", 18), h("span", { class: "search-label" }, t("Ask"))),
+      title: `${t("Assign a task")} (Alt+A)` }, icon("plus", 16), h("span", { class: "search-label" }, t("Assign"))),
     u.must_change ? null : ledgerEl,
     u.must_change || !u.post ? null : bellEl,
     langSel,
-    u.must_change ? null : h("button", { class: "bar-btn help-btn", type: "button", "aria-label": t("Help"), title: t("Help"), onclick: openHelp }, icon("help", 18)),
+    u.must_change ? null : h("button", { class: "bar-btn icon-ghost help-btn", type: "button", "aria-label": t("Help"), title: t("Help"), onclick: openHelp }, icon("help", 17)),
     themeBtn,
-    h("a", { class: "bar-btn", href: "#/account", title: t("Your account") }, icon("user", 18), h("span", { class: "user-label" }, u.post ? u.post.short : u.display_name.split(",")[0])));
+    h("a", { class: "bar-btn account-pill", href: "#/account", title: t("Your account") }, icon("user", 16), h("span", { class: "user-label" }, u.post ? u.post.short : u.display_name.split(",")[0])));
   shellEl = h("div", {},
     h("a", { class: "skip", href: "#main", onclick: (e) => { e.preventDefault(); mainEl.focus(); } }, t("Skip to content")),
     header,
@@ -572,7 +572,7 @@ function updateShell(areaCode, scope) {
     const activeTop = (areaCode === "" || areaCode === "home") ? target === "home" : areaCode === target;
     if (activeTop) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
-    const routeMap = { home: "", inbox: "inbox", quality: "quality/overview", data: "data/intake" };
+    const routeMap = { home: "", inbox: "inbox", quality: "quality/overview", intake: "intake" };
     if (routeMap[target] !== undefined) a.href = makeHref(scope)(routeMap[target]);
   });
   const counts = menuCounts();
@@ -718,7 +718,7 @@ watchEdges(document.body);
 
 // Installable on phones and tablets; works only over HTTPS or on this computer (a browser rule).
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => { /* the console works without it */ }));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => { /* the console works without it */ }));
 }
 
 // Live refresh: when another officer changes something, an open page updates itself within half a minute,
