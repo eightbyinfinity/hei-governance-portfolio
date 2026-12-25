@@ -432,7 +432,7 @@
       }
       location.hash = hash || "#/";
       document.getElementById("app").hidden = false;
-      await import("./app.js?v=15.2.2");
+      await import("./app.js?v=15.2.3");
       bootEl.classList.add("gone");
       setTimeout(() => { bootEl.hidden = true; }, 400);
     } catch (e) {

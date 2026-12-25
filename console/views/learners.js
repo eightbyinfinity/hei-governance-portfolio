@@ -401,8 +401,13 @@ export async function retentionTab(ctx) {
       r.flags.length ? dataTable({ caption: "Records flagged for erasure", rows: r.flags, columns: [
         { key: "label", label: "Record", title: true, render: (f) => titleCell(f.label, f.what) },
         { key: "due_on", label: "Due since", sort: (f) => f.due_on, render: (f) => fmtDate(f.due_on) },
-        { key: "held", label: "State", render: (f) => f.held ? h("span", {}, chip("warn", "On hold"), h("span", { class: "sub" }, f.held)) : chip("bad", "Due") },
+        { key: "held", label: "State", render: (f) => f.held ? h("span", {}, chip("warn", "On hold"), h("span", { class: "sub" }, f.held))
+          : h("span", {}, chip("bad", "Due"), h("span", { class: "sub" }, f.notice_sent_at ? `48h notice: ${fmtDate(f.notice_sent_at)}` : "48h Rule 8(3) notice pending")) },
         { key: "act", label: "", render: (f) => h("div", { class: "actions nowrap" },
+          priv && !f.held && !f.notice_sent_at ? h("button", { class: "btn small", type: "button", onclick: async () => {
+            try { await api(`/api/retention/${f.entity}/${f.id}/notice`, { method: "POST" }); toast("DPDP 48-hour pre-erasure notice recorded."); ctx.reload(); }
+            catch (err) { toast(err.message, "bad"); }
+          } }, "48h notice") : null,
           r.can_erase && !f.held ? h("button", { class: "btn small", type: "button", onclick: () => eraseDrawer(ctx, f) }, "Erase") : null,
           priv ? h("button", { class: "btn small", type: "button", onclick: () => holdDrawer(ctx, f) }, f.held ? "Release" : "Hold") : null) }] })
         : h("div", { style: { padding: "0 24px 24px" } }, empty("Nothing is past its retention period.", "Records appear here on the day their period ends."))),
@@ -417,9 +422,10 @@ export async function retentionTab(ctx) {
 
 function eraseDrawer(ctx, f) {
   const { close } = drawer(`Erase: ${f.label}`, form([
-    h("p", {}, f.entity === "student" ? "The email, phone and parent or guardian details are erased. The academic record, grades and transcripts are kept, because degrees must stay verifiable."
+    h("p", {}, f.entity === "student" ? "The email, phone and parent or guardian details are erased. The academic record, grades and transcripts are preserved under UGC_DEGREE_RECORD_EXEMPTION, because degrees must stay verifiable."
       : "The enquirer's details are erased. The enquiry is still counted for outreach returns."),
-    h("p", { class: "notice warn" }, "This cannot be undone. The ledger records which fields were erased, not their contents."),
+    h("p", { class: "notice warn" }, f.notice_sent_at ? `DPDP Rule 8(3) 48-hour notice recorded (${fmtDate(f.notice_sent_at)}). Erasure cannot be undone.`
+      : "DPDP Rules 2025 Rule 8(3) recommends recording a 48-hour prior notice before erasing contact details. The ledger records which fields were erased, not their contents."),
   ], "Erase now", async () => {
     await api(`/api/retention/${f.entity}/${f.id}/erase`, { method: "POST" });
     close(); toast("Erased and recorded in the ledger."); ctx.reload();

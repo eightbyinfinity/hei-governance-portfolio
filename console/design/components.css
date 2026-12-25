@@ -2730,10 +2730,28 @@ table.freeze-first thead th:first-child {
   scroll-behavior: auto !important;
 }
 
-/* Boardroom Print A4 Formalism */
+/* Boardroom Print A4 Formalism + Tabular Zero Precision + Target Highlight */
+.num, .figure-value, .hash, code {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+:target {
+  outline: 2px solid var(--sp-1-ink);
+  outline-offset: 3px;
+}
 @media print {
   @page { size: A4 portrait; margin: 14mm 12mm; }
   .topbar, .menu, .ribbon, .menu-backdrop, .pager, .wb-queue, .btn, .da-seg { display: none !important; }
+  main::before {
+    content: "STATUTORY EXECUTIVE RECORD · AUDIT-TRACEABLE PRINT PACKET";
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0F172A;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid #0F172A;
+  }
   .zero-variance-seal, .panel, .readiness-ledger {
     break-inside: avoid;
     box-shadow: none !important;

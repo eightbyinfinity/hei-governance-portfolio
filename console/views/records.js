@@ -1,6 +1,6 @@
 // Records: the dispatch register, the evidence vault, the signed ledger and the security log.
 // The ledger is checked twice: by the server (signatures) and in this browser (hashes, links, Merkle proof).
-import { hashText, api, clear, fileSize, dataTable, drawer, empty, field, figures, fmtDate, fmtTime, h, icon, merkleRootFromProof, previewFile, select, sha256Hex, statusChip, titleCell, toast, verdict } from "../ui.js";
+import { hashText, api, clear, fileSize, dataTable, drawer, empty, field, figures, fmtDate, fmtTime, h, icon, merkleRootFromProof, previewFile, provenanceChip, select, sha256Hex, statusChip, titleCell, toast, verdict } from "../ui.js";
 import { evidenceDrawer, hub, office, registerSection, tabOf } from "./shared.js";
 import { inspectorPane, kv, queuePane, workbench } from "../kit.js";
 
@@ -161,7 +161,10 @@ async function ledgerTab(ctx, merkle) {
     ],
     tabs: [
       { id: "v", label: "Checks", render: () => h("div", { class: "stack" }, h("div", { class: "cols" }, serverOut, browserOut), tamperOut,
-        h("p", { class: "small muted" }, `Merkle root over ${merkle.leaves} entries: `, hashText(merkle.root))) },
+        h("div", { class: "row", style: { alignItems: "center", gap: "8px", flexWrap: "wrap" } },
+          h("span", { class: "small muted" }, `Merkle root (${merkle.leaves} entries):`),
+          provenanceChip(merkle.root, "Merkle"),
+          hashText(merkle.root))) },
       { id: "l", label: "Latest 200, checked here", render: () => h("div", { class: "stack" },
         h("p", { class: "small muted" }, "The browser check recomputes these 200 hashes and links. Select one for its payload and proof. Sign-ins are in the security log."), tableHost) },
     ] });

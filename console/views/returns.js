@@ -427,7 +427,7 @@ export async function projectionTab(ctx) {
         numIn(state.nirf.inputs[i.key] ?? i.value, (v) => { state.nirf.inputs[i.key] = v; }, { min: 0, max: 100, step: 0.01, placeholder: "0 to 100" }), `${i.from}${i.note ? `. ${i.note}` : ""}`))),
       dataTable({ caption: "NIRF sub-parameters", rows: r.parts, pageSize: 15, columns: [
         { key: "code", label: "Part", render: (x) => [h("strong", {}, x.code), h("span", { class: "sub" }, x.param)] },
-        { key: "how", label: "How it is scored now", title: true, render: (x) => titleCell(x.how_now, Object.entries(x.used || {}).map(([k, v]) => `${k}: ${num(v.value)} (${v.source}${v.year ? `, ${v.year}` : ""})`).join("; ") || x.why) },
+        { key: "how", label: "How it is scored now", title: true, render: (x) => titleCell(x.how_now, [Object.entries(x.used || {}).map(([k, v]) => `${k}: ${num(v.value)} (${v.source}${v.year ? `, ${v.year}` : ""})`).join("; ") || x.why, (x.framework_tags || []).join(" · ")].filter(Boolean).join(" | ")) },
         { key: "max", label: "Out of", num: true },
         { key: "score", label: "Score", num: true, render: (x) => x.score === null ? h("span", { class: "chip warn" }, "Awaiting") : num(x.score) },
         { key: "est", label: "Estimate", render: (x) => x.how === "estimate" || x.code in state.nirf.marks ? numIn(state.nirf.marks[x.code], (v) => { state.nirf.marks[x.code] = v; }, { min: 0, max: x.max, step: 0.01, placeholder: `0 to ${x.max}`, "aria-label": `Marks for ${x.code}` }) : "" },
