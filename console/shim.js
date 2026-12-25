@@ -70,7 +70,7 @@
     mark(2, "run", "FastAPI, Starlette, Pydantic and openpyxl");
     await py.loadPackage(PKGS, { messageCallback: () => {}, errorCallback: (m) => console.warn(m) });
     mark(3, "run", "Reading the console's code");
-    const files = await fetchJSONWithProgress("py-core.json", (n) => {
+    const files = await fetchJSONWithProgress("py-core.json?v=15.1.1", (n) => {
       steps[2].querySelector(".sub").textContent = `Reading the console's code, ${kb(n)}`;
     });
     writeFiles(files);
@@ -469,6 +469,7 @@
     clearInterval(tick);
     $("#progress").hidden = true;
     $("#fail").hidden = false;
-    $("#fail-reason").textContent = String(e && e.message ? e.message : e).split("\n")[0].slice(0, 240);
+    const lines = String(e && e.message ? e.message : e).split("\n").map((l) => l.trim()).filter(Boolean);
+    $("#fail-reason").textContent = (lines.length ? lines[lines.length - 1] : String(e)).slice(0, 240);
   });
 }
