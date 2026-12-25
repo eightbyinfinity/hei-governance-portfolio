@@ -301,7 +301,7 @@ export function provenanceChip(sha, label = "SHA") {
   const short = full.length > 12 ? `${full.slice(0, 6)}…${full.slice(-4)}` : full;
   const btn = h("button", { class: "prov-chip", type: "button", title: `Copy ${label} digest: ${full}`,
     "aria-label": `Copy ${label} digest ${full}` },
-    icon("lock", 14), h("span", { class: "prov-lbl" }, `${label}:`), h("code", { class: "hash" }, short));
+    icon("shield", 14), h("span", { class: "prov-lbl" }, `${label}:`), h("code", { class: "hash" }, short));
   let timer = null;
   btn.addEventListener("click", async (e) => {
     e.stopPropagation();
